@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { siteConfig } from '@/site.config'
 import { buildMetadata } from '@/seo/metadata'
-import { faqJsonLd, organizationJsonLd } from '@/seo/jsonld'
+import { articleJsonLd, faqJsonLd, organizationJsonLd } from '@/seo/jsonld'
 import { JsonLd } from '@/seo/JsonLd'
-import { sitemapEntries } from '@/app/sitemap'
+import { contentEntries, sitemapEntries } from '@/seo/sitemap'
 
 const u = siteConfig.url
 
@@ -34,7 +34,43 @@ describe('jsonld', () => {
 })
 
 describe('sitemap', () => {
-  it('adds language alternates', () => {
-    expect(sitemapEntries(['/'])[0].alternates?.languages).toEqual({ th: `${u}/`, en: `${u}/en` })
+  it('lists both locales with alternates and x-default; the root has no trailing slash', () => {
+    const e = sitemapEntries(['/'])
+    expect(e.map((x) => x.url)).toEqual([u, `${u}/en`])
+    expect(e[0].alternates?.languages).toEqual({ th: u, en: `${u}/en`, 'x-default': u })
+  })
+  it('content entries keep only the locales that exist, with lastModified', () => {
+    const e = contentEntries([{ th: '/blog/b-th', lastModified: '2026-12-01T00:00:00.000Z' }])
+    expect(e).toEqual([{ url: `${u}/blog/b-th`, lastModified: '2026-12-01T00:00:00.000Z', alternates: { languages: { th: `${u}/blog/b-th`, 'x-default': `${u}/blog/b-th` } } }])
+    expect(contentEntries([{ en: '/en/blog/x', lastModified: 'z' }])[0].alternates?.languages).toEqual({ en: `${u}/en/blog/x`, 'x-default': `${u}/en/blog/x` })
+  })
+})
+
+describe('per-document alternates', () => {
+  it('lists only the locales present', () => {
+    const m = buildMetadata({ locale: 'th', alternates: { th: '/blog/b-th' }, title: 'T', description: 'D' })
+    expect(m.alternates?.canonical).toBe(`${u}/blog/b-th`)
+    expect(m.alternates?.languages).toEqual({ th: `${u}/blog/b-th`, 'x-default': `${u}/blog/b-th` })
+  })
+  it('canonical is the current locale path', () => {
+    const m = buildMetadata({ locale: 'en', alternates: { th: '/blog/a', en: '/en/blog/b' }, title: 'T', description: 'D', type: 'article' })
+    expect(m.alternates?.canonical).toBe(`${u}/en/blog/b`)
+    expect(m.openGraph).toMatchObject({ type: 'article', url: `${u}/en/blog/b` })
+  })
+})
+
+describe('articleJsonLd', () => {
+  it('describes a post', () => {
+    const a = articleJsonLd({
+      post: { title: 'SEO คืออะไร', excerpt: 'E', publishedAt: '2026-12-01T00:00:00.000Z', updatedAt: '2026-12-02T00:00:00.000Z', author: null, cover: null },
+      locale: 'th',
+      path: '/blog/x',
+    })
+    expect(a).toMatchObject({
+      '@type': 'Article', headline: 'SEO คืออะไร', description: 'E', inLanguage: 'th',
+      datePublished: '2026-12-01T00:00:00.000Z', dateModified: '2026-12-02T00:00:00.000Z',
+      author: { '@type': 'Organization', name: 'ทีม Koon10' }, publisher: { '@id': `${u}/#org` },
+      mainEntityOfPage: `${u}/blog/x`,
+    })
   })
 })

@@ -631,5 +631,24 @@
       "rate": "Too many attempts. Please try again later, or message us on LINE.",
       "server": "Something went wrong. Please try again, or message us on LINE."
     }
+  },
+  "blog": {
+    "home": "Home",
+    "title": "Insights",
+    "metaTitle": "SEO, AEO and website insights | Koon10",
+    "intro": "Articles on SEO, AEO and websites that get found, written for business owners.",
+    "empty": "No articles yet. Coming soon.",
+    "readMore": "Read more",
+    "published": "Published",
+    "updated": "Updated",
+    "by": "By",
+    "defaultAuthor": "Koon10 team",
+    "faqTitle": "Frequently asked questions",
+    "ctaTitle": "Want customers to find you on Google and in AI answers?",
+    "ctaButton": "Get a free audit",
+    "work": "Work",
+    "challenge": "The challenge",
+    "approach": "What we did",
+    "results": "Results"
   }
 }

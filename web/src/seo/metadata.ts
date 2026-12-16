@@ -5,19 +5,26 @@ import { siteConfig } from '@/site.config'
 
 const abs = (p: string) => siteConfig.url + p
 
-export function buildMetadata({ locale, path, title, description, image = '/og-default.webp' }: {
-  locale: Locale; path: string; title: string; description: string; image?: string
+/**
+ * `path` pairs the same path in both locales (static pages). CMS documents pass `alternates`
+ * instead: only the locales they exist in, each with its own (percent-encoded) path.
+ */
+export function buildMetadata({ locale, path, alternates, title, description, image = '/og-default.webp', type = 'website' }: {
+  locale: Locale; path?: string; alternates?: { th?: string; en?: string }; title: string; description: string; image?: string
+  type?: 'website' | 'article'
 }): Metadata {
-  const th = abs(localizePath(path, 'th'))
-  const en = abs(localizePath(path, 'en'))
-  const canonical = locale === 'th' ? th : en
+  const pair = alternates ?? { th: localizePath(path ?? '/', 'th'), en: localizePath(path ?? '/', 'en') }
+  const languages: Record<string, string> = {}
+  for (const l of ['th', 'en'] as const) if (pair[l]) languages[l] = abs(pair[l]!)
+  languages['x-default'] = languages.th ?? languages.en
+  const canonical = languages[locale] ?? languages['x-default']
   return {
     metadataBase: new URL(siteConfig.url),
     title,
     description,
-    alternates: { canonical, languages: { th, en, 'x-default': th } },
+    alternates: { canonical, languages },
     openGraph: {
-      title, description, url: canonical, siteName: siteConfig.name, type: 'website',
+      title, description, url: canonical, siteName: siteConfig.name, type,
       locale: locale === 'th' ? 'th_TH' : 'en_US',
       images: [{ url: image, width: 1200, height: 630 }],
     },

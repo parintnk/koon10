@@ -48,3 +48,25 @@ export function breadcrumbJsonLd(locale: Locale, crumbs: { name: string; path: s
     itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: url + localizePath(c.path, locale) })),
   }
 }
+
+type ArticleSource = {
+  title: string; excerpt: string; publishedAt: string; updatedAt: string
+  author?: string | null; cover?: { url?: string | null } | number | string | null
+}
+
+export function articleJsonLd({ post, locale, path }: { post: ArticleSource; locale: Locale; path: string }) {
+  const image = typeof post.cover === 'object' && post.cover?.url ? url + post.cover.url : `${url}/og-default.webp`
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    inLanguage: locale,
+    author: { '@type': 'Organization', name: post.author || (locale === 'th' ? 'ทีม Koon10' : 'Koon10 team') },
+    publisher: { '@id': `${url}/#org` },
+    image,
+    mainEntityOfPage: url + path,
+  }
+}

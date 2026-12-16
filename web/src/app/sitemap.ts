@@ -1,14 +1,10 @@
 import type { MetadataRoute } from 'next'
-import { localizePath } from '@/i18n/routing'
-import { siteConfig } from '@/site.config'
+import { sitemapContent } from '@/lib/cms'
+import { contentEntries, sitemapEntries } from '@/seo/sitemap'
 
-export function sitemapEntries(paths: string[]): MetadataRoute.Sitemap {
-  return paths.map((p) => {
-    const th = siteConfig.url + localizePath(p, 'th')
-    return { url: th, alternates: { languages: { th, en: siteConfig.url + localizePath(p, 'en') } } }
-  })
-}
+// built on request from cached CMS data: the Docker build has no database
+export const dynamic = 'force-dynamic'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return sitemapEntries(['/'])
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  return [...sitemapEntries(['/', '/blog']), ...contentEntries(await sitemapContent())]
 }

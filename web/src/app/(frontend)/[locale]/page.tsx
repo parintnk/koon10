@@ -1,7 +1,18 @@
 import type { Metadata } from 'next'
 import { getDictionary } from '@/i18n/dictionaries'
 import type { Locale } from '@/i18n/config'
+import { localizePath } from '@/i18n/routing'
 import { buildMetadata } from '@/seo/metadata'
+import { JsonLd } from '@/seo/JsonLd'
+import { faqJsonLd, websiteJsonLd } from '@/seo/jsonld'
+import { Hero } from '@/components/home/Hero'
+import { Services } from '@/components/home/Services'
+import { AeoBand } from '@/components/home/AeoBand'
+import { How } from '@/components/home/How'
+import { Work } from '@/components/home/Work'
+import { Plans } from '@/components/home/Plans'
+import { Faq } from '@/components/home/Faq'
+import { FinalCta } from '@/components/home/FinalCta'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
@@ -13,7 +24,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Home({ params }: Props) {
   const { locale } = await params
-  const dict = await getDictionary(locale)
-  // ponytail: tall placeholder until Task 5 ports the sections
-  return <main style={{ minHeight: 3000 }}><h1>{dict.home.h1}</h1></main>
+  const d = await getDictionary(locale)
+  const audit = (locale === 'th' ? '' : localizePath('/', locale)) + '#audit'
+  return (
+    <main>
+      <Hero t={d.hero} />
+      <Services t={d.services} />
+      <AeoBand t={d.aeo} audit={audit} />
+      <How t={d.how} />
+      <Work t={d.work} />
+      <Plans t={d.plans} audit={audit} />
+      <Faq t={d.faq} />
+      <FinalCta t={d.final} form={d.hero.form} />
+      <JsonLd data={websiteJsonLd(locale)} />
+      <JsonLd data={faqJsonLd(d.faq.items)} />
+    </main>
+  )
 }

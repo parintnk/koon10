@@ -7,7 +7,9 @@ const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   images: {
+    formats: ['image/webp'],
     localPatterns: [
       {
         pathname: '/api/media/file/**',

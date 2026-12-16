@@ -16,7 +16,8 @@
     "test": "vitest run --project unit",
     "e2e": "playwright test",
     "perf": "node scripts/lighthouse.mjs",
-    "test:int": "vitest run --project int"
+    "test:int": "vitest run --project int",
+    "seed:posts": "tsx scripts/seed-posts.ts"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.6",

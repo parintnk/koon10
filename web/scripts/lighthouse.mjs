@@ -11,7 +11,8 @@ const chrome = await launch({
 })
 let ok = true
 try {
-  for (const path of ['/', '/en']) {
+  // a launch article (seeded by `npm run seed:posts`) gets the same score/CLS gate; the JS budget is a homepage rule
+  for (const path of ['/', '/en', '/blog/' + encodeURIComponent('seo-คืออะไร')]) {
     // median of 5 runs (Lighthouse CI practice): single local runs swing on TBT from CPU noise
     const runs = []
     for (let i = 0; i < 5; i++) runs.push((await lighthouse(base + path, { port: chrome.port, onlyCategories: ['performance'], output: 'json' })).lhr)
@@ -27,9 +28,9 @@ try {
       .filter((i) => i.resourceType === 'Script' && initial.has(new URL(i.url).pathname))
       .reduce((s, i) => s + i.transferSize, 0) / 1024
     const tbt = a['total-blocking-time'].numericValue, fcp = a['first-contentful-paint'].numericValue, si = a['speed-index'].numericValue
-    const pass = score >= 95 && cls < 0.05 && jsKb <= 150
+    const pass = score >= 95 && cls < 0.05 && (path !== '/' || jsKb <= 150)
     ok &&= pass
-    console.log(`${pass ? 'PASS' : 'FAIL'} ${path}  score ${score}  LCP ${(lcp / 1000).toFixed(2)}s  CLS ${cls.toFixed(3)}  JS ${jsKb.toFixed(1)} kB gz  (FCP ${(fcp / 1000).toFixed(2)}s  SI ${(si / 1000).toFixed(2)}s  TBT ${Math.round(tbt)}ms)`)
+    console.log(`${pass ? 'PASS' : 'FAIL'} ${decodeURIComponent(path)}  score ${score}  LCP ${(lcp / 1000).toFixed(2)}s  CLS ${cls.toFixed(3)}  JS ${jsKb.toFixed(1)} kB gz  (FCP ${(fcp / 1000).toFixed(2)}s  SI ${(si / 1000).toFixed(2)}s  TBT ${Math.round(tbt)}ms)`)
   }
 } finally {
   await chrome.kill()

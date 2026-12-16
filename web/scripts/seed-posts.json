@@ -1,0 +1,500 @@
+[
+  {
+    "category": "seo",
+    "publishedAt": "2026-12-16T03:00:00.000Z",
+    "th": {
+      "title": "SEO คืออะไร? คู่มือฉบับเข้าใจง่ายสำหรับธุรกิจ",
+      "slug": "seo-คืออะไร",
+      "excerpt": "SEO (Search Engine Optimization) คือการปรับเว็บไซต์และเนื้อหาให้ Google เข้าใจ และเลือกแสดงเว็บของคุณเมื่อมีคนค้นหาสิ่งที่คุณขาย ต่างจากโฆษณาตรงที่ไม่ต้องจ่ายต่อคลิก ผลลัพธ์ค่อย ๆ สะสม และพาลูกค้าที่ตั้งใจหาสินค้าหรือบริการแบบคุณอยู่แล้วเข้ามาหาคุณ",
+      "metaTitle": "SEO คืออะไร? อธิบายแบบเข้าใจง่ายสำหรับเจ้าของธุรกิจ",
+      "metaDescription": "SEO คือการทำให้เว็บไซต์ติดผลค้นหา Google โดยไม่ต้องจ่ายต่อคลิก อ่านว่า SEO ทำงานอย่างไร มีกี่ส่วน ใช้เวลานานแค่ไหน และธุรกิจเล็กเริ่มเองได้อย่างไร",
+      "body": [
+        {
+          "h2": "SEO ทำงานอย่างไร"
+        },
+        {
+          "p": "ทุกครั้งที่มีคนพิมพ์คำค้นใน Google เช่น \"ร้านซ่อมแอร์ใกล้ฉัน\" หรือ \"รับทำเว็บไซต์โรงแรม\" Google ต้องเลือกว่าจะแสดงเว็บไหนก่อน การเลือกนั้นมี 3 ขั้นตอนหลัก"
+        },
+        {
+          "ol": [
+            "**ค้นพบ (Crawl):** บอทของ Google ตามลิงก์ไปเจอหน้าเว็บของคุณ ถ้าบอทเข้าไม่ได้ หน้านั้นก็ไม่มีโอกาสถูกแสดงเลย",
+            "**จัดเก็บ (Index):** Google อ่านหน้า แล้วบันทึกว่าหน้านี้พูดเรื่องอะไร สำหรับใคร อยู่ที่ไหน",
+            "**จัดอันดับ (Rank):** เมื่อมีคนค้นหา Google เลือกหน้าที่ตอบคำถามได้ดีที่สุดและน่าเชื่อถือที่สุดขึ้นมาก่อน"
+          ]
+        },
+        {
+          "p": "งาน SEO คือการทำให้ทั้ง 3 ขั้นนี้ราบรื่นสำหรับเว็บของคุณ ให้บอทเข้าถึงได้ ให้ Google เข้าใจได้ชัด และให้ทั้ง Google และคนอ่านเห็นว่าคุณเป็นตัวเลือกที่ดี"
+        },
+        {
+          "h2": "SEO มี 3 ส่วนหลัก"
+        },
+        {
+          "h3": "1. SEO ด้านเทคนิค"
+        },
+        {
+          "p": "คือพื้นฐานของเว็บ เว็บต้องโหลดเร็ว ใช้งานบนมือถือได้ดี มีโครงสร้างลิงก์ที่บอทเดินตามได้ ไม่มีหน้าที่เสียหรือซ้ำกัน และบอก Google ได้ว่าหน้าไหนคือหน้าหลัก ถ้าพื้นฐานไม่ดี เนื้อหาดีแค่ไหนก็ไปได้ไม่ไกล"
+        },
+        {
+          "h3": "2. เนื้อหาบนหน้าเว็บ"
+        },
+        {
+          "p": "คือการมีหน้าที่ตอบสิ่งที่ลูกค้าค้นหาจริง เช่น หน้าแยกสำหรับแต่ละบริการ หน้าที่บอกราคาและขั้นตอนชัดเจน และบทความที่ตอบคำถามที่ลูกค้าถามคุณบ่อย ๆ ชื่อหน้า (title) และคำอธิบาย (meta description) ต้องบอกให้รู้ทันทีว่าหน้านั้นเกี่ยวกับอะไร"
+        },
+        {
+          "h3": "3. ความน่าเชื่อถือ"
+        },
+        {
+          "p": "Google ดูด้วยว่าคนอื่นพูดถึงคุณอย่างไร เช่น มีเว็บอื่นลิงก์มาหา มีรีวิวจริงใน Google Business Profile และมีชื่อธุรกิจปรากฏในแหล่งที่น่าเชื่อถือ ส่วนนี้ใช้เวลาสร้าง และซื้อแบบทางลัดไม่ได้"
+        },
+        {
+          "h2": "SEO ต่างจากโฆษณา Google อย่างไร"
+        },
+        {
+          "p": "โฆษณา Google (Google Ads) ให้ผลเร็ว จ่ายเงินแล้วขึ้นได้ทันที แต่หยุดจ่ายเมื่อไหร่ ลูกค้าก็หยุดมาเมื่อนั้น ส่วน SEO ใช้เวลาเริ่มต้นนานกว่า แต่เมื่อหน้าเว็บติดอันดับแล้ว ลูกค้าจะเข้ามาต่อเนื่องโดยไม่ต้องจ่ายต่อคลิก"
+        },
+        {
+          "p": "หลายธุรกิจใช้ทั้งสองอย่างคู่กัน ใช้โฆษณาเพื่อให้มีลูกค้าตั้งแต่วันแรก แล้วค่อย ๆ สร้าง SEO ให้เป็นช่องทางหลักในระยะยาว"
+        },
+        {
+          "h2": "SEO ใช้เวลานานแค่ไหนกว่าจะเห็นผล"
+        },
+        {
+          "p": "ตอบตรง ๆ คือขึ้นกับการแข่งขัน คำค้นเฉพาะทางหรือคำที่ระบุพื้นที่ เช่น ชื่อบริการตามด้วยชื่ออำเภอ มักเห็นผลเร็วกว่าคำกว้าง ๆ ที่มีคู่แข่งรายใหญ่ โดยทั่วไปควรวางแผนเป็นหลักเดือน ไม่ใช่หลักวัน"
+        },
+        {
+          "p": "ถ้ามีใคร **รับประกันอันดับ 1** ภายในเวลาสั้น ๆ ให้ระวัง ไม่มีใครควบคุมอันดับของ Google ได้ สิ่งที่วัดได้จริงคือจำนวนคนที่เห็นเว็บคุณในผลค้นหา จำนวนคลิก และจำนวนลูกค้าที่ติดต่อเข้ามา"
+        },
+        {
+          "h2": "สิ่งที่ธุรกิจเล็กเริ่มเองได้วันนี้"
+        },
+        {
+          "ul": [
+            "**เปิดและกรอก Google Business Profile ให้ครบ:** ที่อยู่ เวลาเปิดปิด เบอร์โทร รูปจริง และตอบรีวิวทุกอัน ทั้งหมดนี้ฟรี",
+            "**ติดตั้ง Google Search Console:** ฟรีเช่นกัน ใช้ดูว่าคนค้นด้วยคำอะไรแล้วเจอเว็บคุณ และ Google เจอปัญหาอะไรในเว็บบ้าง",
+            "**ทำหน้าแยกสำหรับแต่ละบริการ:** หน้าเดียวที่รวมทุกอย่างทำให้ Google ไม่แน่ใจว่าควรแสดงหน้านี้กับคำค้นไหน",
+            "**เขียนชื่อหน้าให้ชัด:** บอกว่าทำอะไร ให้ใคร ที่ไหน เช่น \"รับออกแบบเว็บไซต์โรงแรม เชียงใหม่\"",
+            "**ตอบคำถามที่ลูกค้าถามบ่อย:** เอาคำถามจริงจาก LINE หรือโทรศัพท์มาเขียนเป็นหน้าหรือบทความ",
+            "**ให้ข้อมูลตรงกันทุกที่:** ชื่อ ที่อยู่ เบอร์โทร และราคา บนเว็บ บน Google และบนโซเชียลควรตรงกัน"
+          ]
+        },
+        {
+          "h2": "สิ่งที่ควรหลีกเลี่ยง"
+        },
+        {
+          "ul": [
+            "**ยัดคีย์เวิร์ด:** เขียนคำเดิมซ้ำ ๆ จนอ่านไม่รู้เรื่อง ได้ผลเสียมากกว่าผลดี",
+            "**สร้างหน้าจำนวนมากที่เนื้อหาเกือบเหมือนกัน:** Google มองว่าเป็นสแปมได้",
+            "**ซื้อลิงก์จำนวนมาก:** เสี่ยงโดนลดอันดับ และลิงก์คุณภาพต่ำแทบไม่ช่วยอะไร",
+            "**ทำเว็บสวยแต่ช้า:** ลูกค้าบนมือถือจะออกไปก่อนที่หน้าจะโหลดเสร็จ"
+          ]
+        },
+        {
+          "h2": "SEO เกี่ยวกับการถูก AI แนะนำอย่างไร"
+        },
+        {
+          "p": "ทุกวันนี้หลายคนถาม ChatGPT, Gemini หรือ Perplexity แทนการค้นหาเอง ผู้ช่วย AI เหล่านี้หลายตัวค้นเว็บก่อนตอบ เว็บที่ทำ SEO ดีจึงมีโอกาสถูกหยิบไปใช้ตอบมากกว่า คู่มือของ Google เองก็ระบุว่าการทำให้ติดในคำตอบ AI ของ Google ก็ยังคือ SEO"
+        },
+        {
+          "p": "การทำให้ AI แนะนำธุรกิจของคุณมีชื่อเรียกว่า **AEO (Answer Engine Optimization)** ซึ่งต่อยอดจาก SEO อีกขั้น เราอธิบายไว้ละเอียดในบทความ AEO คืออะไร"
+        }
+      ],
+      "faq": [
+        {
+          "question": "SEO ย่อมาจากอะไร",
+          "answer": "SEO ย่อมาจาก Search Engine Optimization หมายถึงการปรับเว็บไซต์ให้ติดผลการค้นหาของ search engine อย่าง Google โดยไม่ต้องจ่ายค่าโฆษณา"
+        },
+        {
+          "question": "ทำ SEO เองได้ไหม",
+          "answer": "ทำพื้นฐานเองได้ เช่น กรอก Google Business Profile ให้ครบ ติดตั้ง Google Search Console และเขียนหน้าบริการให้ชัด ส่วนงานเทคนิคและการวางโครงสร้างเนื้อหาทั้งเว็บ มักคุ้มกว่าถ้าให้ผู้เชี่ยวชาญช่วย"
+        },
+        {
+          "question": "SEO ต้องจ่ายเงินให้ Google ไหม",
+          "answer": "ไม่ต้อง อันดับในผลค้นหาปกติซื้อจาก Google ไม่ได้ ค่าใช้จ่ายของ SEO คือเวลาหรือค่าจ้างคนทำเว็บและเนื้อหาให้ดีขึ้น"
+        },
+        {
+          "question": "SEO กับ Google Ads ควรเลือกอะไร",
+          "answer": "ถ้าต้องการลูกค้าทันทีให้เริ่มจากโฆษณา ถ้าต้องการช่องทางระยะยาวที่ไม่ต้องจ่ายต่อคลิกให้ลงทุน SEO หลายธุรกิจใช้ทั้งสองอย่างคู่กัน"
+        },
+        {
+          "question": "รู้ได้อย่างไรว่า SEO ได้ผล",
+          "answer": "ดูใน Google Search Console ว่าจำนวนครั้งที่เว็บถูกแสดงและถูกคลิกเพิ่มขึ้นไหม แล้วเทียบกับจำนวนลูกค้าที่ติดต่อเข้ามาจากเว็บ อันดับคำค้นคำเดียวไม่ใช่ตัววัดที่ดี"
+        }
+      ]
+    },
+    "en": {
+      "title": "What is SEO? A plain-English guide for business owners",
+      "slug": "what-is-seo",
+      "excerpt": "SEO (Search Engine Optimization) is the work of shaping your website and content so Google understands it and shows it when people search for what you sell. Unlike ads, you don't pay per click: the results build up over time and bring in customers who are already looking for a business like yours.",
+      "metaTitle": "What is SEO? A plain-English guide for business owners",
+      "metaDescription": "SEO gets your website into Google's results without paying per click. How it works, how long it takes, and what a small business can do today.",
+      "body": [
+        {
+          "h2": "How SEO works"
+        },
+        {
+          "p": "Every time someone types a search into Google, such as \"aircon repair near me\" or \"hotel website design\", Google has to decide which sites to show first. That decision happens in three steps."
+        },
+        {
+          "ol": [
+            "**Crawl:** Google's bot follows links and finds your pages. If the bot can't reach a page, that page can never be shown.",
+            "**Index:** Google reads the page and records what it is about, who it is for and where the business is.",
+            "**Rank:** when someone searches, Google puts first the pages that answer best and look most trustworthy."
+          ]
+        },
+        {
+          "p": "SEO is the work of making all three steps go smoothly for your site: the bot can get in, Google understands the page clearly, and both Google and the reader can see you are a good choice."
+        },
+        {
+          "h2": "The three parts of SEO"
+        },
+        {
+          "h3": "1. Technical SEO"
+        },
+        {
+          "p": "This is the foundation. The site has to load fast, work well on a phone, have links the bot can follow, avoid broken or duplicate pages, and tell Google which page is the main version. With a weak foundation, even great content doesn't get far."
+        },
+        {
+          "h3": "2. On-page content"
+        },
+        {
+          "p": "This means having pages that answer what customers actually search for: a separate page for each service, pages that state prices and steps clearly, and articles that answer the questions customers keep asking you. The page title and meta description should say at a glance what the page is about."
+        },
+        {
+          "h3": "3. Trust"
+        },
+        {
+          "p": "Google also looks at what others say about you: other sites linking to you, genuine reviews on your Google Business Profile, and your business name appearing in reputable places. This takes time to build, and there is no shortcut you can buy."
+        },
+        {
+          "h2": "How SEO differs from Google Ads"
+        },
+        {
+          "p": "Google Ads work fast: you pay and you appear right away. But the moment you stop paying, the customers stop coming. SEO takes longer to get going, but once your pages rank, customers keep arriving without a cost per click."
+        },
+        {
+          "p": "Many businesses use both: ads to win customers from day one, and SEO built up steadily to become the main channel over time."
+        },
+        {
+          "h2": "How long does SEO take?"
+        },
+        {
+          "p": "The honest answer is that it depends on the competition. Specific or local searches, such as a service plus a district name, usually move faster than broad terms dominated by large competitors. In general, plan in months, not days."
+        },
+        {
+          "p": "Be wary of anyone who **guarantees the number one spot** within a short time. Nobody controls Google's rankings. What you can actually measure is how often your site appears in search results, how many people click, and how many customers get in touch."
+        },
+        {
+          "h2": "What a small business can start doing today"
+        },
+        {
+          "ul": [
+            "**Set up your Google Business Profile completely:** address, opening hours, phone number, real photos, and a reply to every review. All of it is free.",
+            "**Install Google Search Console:** also free. It shows which searches lead people to your site and what problems Google found.",
+            "**Give each service its own page:** a single page covering everything leaves Google unsure which search it should show that page for.",
+            "**Write clear page titles:** say what you do, for whom and where, for example \"Hotel website design, Chiang Mai\".",
+            "**Answer the questions customers ask:** turn real questions from LINE chats and phone calls into pages or articles.",
+            "**Keep your details consistent everywhere:** name, address, phone number and prices should match on your site, on Google and on social media."
+          ]
+        },
+        {
+          "h2": "What to avoid"
+        },
+        {
+          "ul": [
+            "**Keyword stuffing:** repeating the same phrase until the text stops making sense does more harm than good.",
+            "**Lots of near-identical pages:** Google can treat them as spam.",
+            "**Buying links in bulk:** it risks a ranking penalty, and low-quality links barely help anyway.",
+            "**A beautiful but slow site:** mobile visitors leave before the page finishes loading."
+          ]
+        },
+        {
+          "h2": "How SEO relates to being recommended by AI"
+        },
+        {
+          "p": "Many people now ask ChatGPT, Gemini or Perplexity instead of searching themselves. Several of these assistants search the web before answering, so a site with good SEO is more likely to be used in the answer. Google's own guidance says that showing up in Google's AI answers is still SEO."
+        },
+        {
+          "p": "Getting AI assistants to recommend your business is called **AEO (Answer Engine Optimization)**, and it builds one step further on SEO. We explain it in detail in our article on what AEO is."
+        }
+      ],
+      "faq": [
+        {
+          "question": "What does SEO stand for?",
+          "answer": "SEO stands for Search Engine Optimization: improving a website so it appears in the results of search engines like Google without paying for ads."
+        },
+        {
+          "question": "Can I do SEO myself?",
+          "answer": "You can do the basics yourself, such as completing your Google Business Profile, installing Google Search Console and writing clear service pages. Technical work and planning the content structure of a whole site are usually worth handing to a specialist."
+        },
+        {
+          "question": "Do I have to pay Google for SEO?",
+          "answer": "No. You cannot buy a place in Google's regular results. The cost of SEO is the time, or the fee, for making the website and its content better."
+        },
+        {
+          "question": "Should I choose SEO or Google Ads?",
+          "answer": "If you need customers right away, start with ads. If you want a long-term channel without a cost per click, invest in SEO. Many businesses use both together."
+        },
+        {
+          "question": "How do I know SEO is working?",
+          "answer": "Check in Google Search Console whether the number of times your site is shown and clicked is growing, then compare that with the number of customers who contact you through the site. A single keyword's rank is not a good measure."
+        }
+      ]
+    }
+  },
+  {
+    "category": "aeo",
+    "publishedAt": "2026-12-16T04:00:00.000Z",
+    "th": {
+      "title": "AEO คืออะไร? ทำให้ AI แนะนำธุรกิจของคุณ",
+      "slug": "aeo-คืออะไร",
+      "excerpt": "AEO (Answer Engine Optimization) คือการทำให้ธุรกิจของคุณถูกหยิบไปตอบ เมื่อมีคนถามผู้ช่วย AI อย่าง ChatGPT, Gemini หรือ Perplexity ว่าควรใช้บริการใคร หัวใจของ AEO คือให้ AI ค้นเจอเว็บคุณ เข้าใจว่าคุณทำอะไร ให้ใคร และเห็นว่ามีแหล่งอื่นพูดถึงคุณด้วย",
+      "metaTitle": "AEO คืออะไร? วิธีทำให้ ChatGPT และ Gemini แนะนำธุรกิจคุณ",
+      "metaDescription": "AEO คือการทำให้ AI อย่าง ChatGPT, Gemini และ Perplexity แนะนำธุรกิจของคุณ อ่านว่า AI เลือกธุรกิจอย่างไร อะไรได้ผลตามหลักฐาน อะไรยังไม่มีหลักฐาน และวัดผลอย่างไร",
+      "body": [
+        {
+          "h2": "ทำไม AEO ถึงสำคัญตอนนี้"
+        },
+        {
+          "p": "พฤติกรรมการหาข้อมูลกำลังเปลี่ยน คนจำนวนมากไม่ได้พิมพ์คำค้นแล้วเปิดดูทีละเว็บอีกต่อไป แต่ถามผู้ช่วย AI ตรง ๆ เช่น \"แนะนำโรงแรมเงียบ ๆ ในเชียงใหม่หน่อย\" หรือ \"บริษัททำเว็บไซต์ร้านอาหารที่ไหนดี\""
+        },
+        {
+          "p": "ความต่างที่สำคัญคือ หน้าผลค้นหาของ Google มีให้เลือกหลายสิบเว็บ แต่คำตอบของ AI มักเอ่ยชื่อธุรกิจเพียงไม่กี่ราย ถ้าชื่อคุณไม่อยู่ในคำตอบ ลูกค้ากลุ่มนี้ก็อาจไม่รู้เลยว่าคุณมีอยู่"
+        },
+        {
+          "h2": "AI เลือกธุรกิจที่จะแนะนำอย่างไร"
+        },
+        {
+          "p": "ผู้ช่วย AI แต่ละเจ้าทำงานต่างกัน แต่เมื่อถูกถามเรื่องที่ต้องใช้ข้อมูลล่าสุด หลายตัวทำคล้ายกันดังนี้"
+        },
+        {
+          "ol": [
+            "**ค้นเว็บ:** AI ค้นหาข้อมูลก่อนตอบ เว็บที่ถูก index และบอทเข้าถึงได้เท่านั้นจึงมีโอกาสถูกเลือก",
+            "**อ่านหน้าที่ค้นเจอ:** AI ดึงส่วนที่ตอบคำถามได้ตรงที่สุดมาใช้ หน้าที่บอกชัดว่าทำอะไร ให้ใคร ที่ไหน ราคาเท่าไหร่ จึงใช้ง่ายกว่า",
+            "**เทียบกับแหล่งอื่น:** AI มักอ้างอิงรีวิว บทความจัดอันดับ เว็บจอง หรือวิดีโอที่พูดถึงธุรกิจนั้น ไม่ได้อ่านแค่เว็บของธุรกิจเอง"
+          ]
+        },
+        {
+          "p": "ข้อ 3 สำคัญกว่าที่หลายคนคิด Ahrefs ศึกษาแบรนด์ราว 75,000 แบรนด์ และพบว่าการถูกแนะนำโดย AI สัมพันธ์กับการถูกพูดถึงใน YouTube และการที่ชื่อแบรนด์ปรากฏบนเว็บอื่นค่อนข้างสูง ส่วนจำนวน backlink สัมพันธ์อ่อนมาก ข้อควรระวังคือเป็นความสัมพันธ์ ไม่ได้พิสูจน์ว่าเป็นเหตุ และแบรนด์ใหญ่ได้เปรียบอยู่แล้ว"
+        },
+        {
+          "h2": "AEO ต่างจาก SEO อย่างไร"
+        },
+        {
+          "p": "AEO ไม่ได้มาแทน SEO แต่ต่อยอดจากมัน คู่มือของ Google ระบุว่าการทำให้ติดในคำตอบ AI ของ Google ก็ยังคือ SEO ไม่ต้องมีไฟล์พิเศษหรือเขียนเนื้อหาใหม่เพื่อ AI โดยเฉพาะ"
+        },
+        {
+          "p": "สิ่งที่ AEO เน้นเพิ่มขึ้นมีสามเรื่อง"
+        },
+        {
+          "ul": [
+            "**ชื่อของคุณนอกเว็บตัวเอง:** รีวิว บทความจัดอันดับ เว็บพาร์ตเนอร์ และวิดีโอ",
+            "**เนื้อหาที่ตอบคำถามตรง ๆ:** ประโยคแรกของหน้าควรตอบได้เลย ไม่ต้องอ่านทั้งหน้า",
+            "**ข้อมูลที่ตรงกันทุกแหล่ง:** ราคา เวลาเปิดปิด และนโยบาย บนเว็บ บน Google และบนแพลตฟอร์มอื่นต้องไม่ขัดกัน"
+          ]
+        },
+        {
+          "h2": "สิ่งที่หลักฐานหนุนว่าได้ผล"
+        },
+        {
+          "ul": [
+            "**ให้ AI และ Google เข้าเว็บได้:** เป็นเงื่อนไขขั้นต่ำ ถ้าบอทเข้าไม่ได้ วิธีอื่นก็ไม่มีความหมาย",
+            "**เนื้อหาตรงคำถาม จากประสบการณ์จริง:** ทั้งงานวิจัยและคำแนะนำของ Google ชี้ไปทางเดียวกัน",
+            "**ระบุราคาและลงวันที่อัปเดต:** ทำง่ายและมีหลักฐานหนุนในระดับหนึ่ง",
+            "**Google Business Profile ที่ครบถ้วน:** Google ระบุว่าช่วยให้ธุรกิจปรากฏในคำตอบ AI ของ Google และทำได้ฟรี",
+            "**ถูกพูดถึงในแหล่งที่ AI อ้างจริง:** เช่น บทความรีวิว รายชื่อแนะนำ และเว็บในอุตสาหกรรมของคุณ ใช้แรงมากที่สุด แต่มีความสัมพันธ์สูงที่สุดเช่นกัน"
+          ]
+        },
+        {
+          "h2": "สิ่งที่ยังไม่มีหลักฐานว่าช่วย"
+        },
+        {
+          "p": "มีคำแนะนำ AEO จำนวนมากที่ฟังดูดี แต่ข้อมูลยังไม่หนุน ก่อนจ่ายเงินให้ใคร ควรรู้เรื่องเหล่านี้"
+        },
+        {
+          "ul": [
+            "**ไฟล์ llms.txt:** ข้อมูลเท่าที่มีชี้ว่าแทบไม่มีบอทเรียกอ่าน และ Google บอกว่าไม่ได้ใช้",
+            "**หน้าเว็บแยกสำหรับบอท AI โดยเฉพาะ:** ตัวแทนของทั้ง Google และ Bing ไม่แนะนำ ฝั่ง Bing เรียกการทำแบบนี้ว่า cloaking ซึ่งเป็นการแสดงเนื้อหาต่างกันให้บอทกับคน",
+            "**Schema markup เพื่อให้ AI อ้างอิงมากขึ้น:** การทดลองที่มีกลุ่มควบคุมยังไม่เห็นผลเพิ่มที่ชัดเจน แต่ schema ยังมีประโยชน์กับ SEO ปกติ จึงควรใส่ด้วยเหตุผลนั้น",
+            "**สร้างหน้าจำนวนมากตามคำถามแตกแขนง:** Google เตือนว่าอาจถูกมองเป็นสแปม"
+          ]
+        },
+        {
+          "h2": "วัดผล AEO อย่างไรไม่ให้หลอกตัวเอง"
+        },
+        {
+          "p": "คำตอบของ AI แกว่งมาก ถามคำถามเดิมวันละครั้งอาจได้ชื่อธุรกิจไม่เหมือนกัน การวัดที่เชื่อถือได้จึงต้องทำอย่างเป็นระบบ"
+        },
+        {
+          "ul": [
+            "ใช้คำถามหลายสำนวน ราว 3–5 แบบต่อหนึ่งเรื่อง",
+            "ถามซ้ำหลายครั้ง หลายวัน และกับ AI หลายเจ้า",
+            "นับรวมครั้งที่ AI ไม่ได้ค้นเว็บหรือไม่ได้อ้างอิงอะไรเลยด้วย",
+            "เก็บค่าก่อนเริ่มงานอย่างน้อย 2 สัปดาห์ และถ้าทำได้ ให้ติดตามคู่แข่งไว้เป็นตัวเทียบ"
+          ]
+        },
+        {
+          "p": "ถ้าใครรายงานผลว่า \"เพิ่มขึ้นหลายเท่า\" โดยไม่บอกวิธีวัดและไม่มีตัวเทียบ ยังสรุปไม่ได้ว่าเกิดจากงานที่ทำ"
+        },
+        {
+          "h2": "เริ่มต้นวันนี้"
+        },
+        {
+          "ol": [
+            "**เช็กว่าบอท AI เข้าเว็บคุณได้:** บริการอย่าง Cloudflare อาจบล็อกบอท AI โดยที่เจ้าของเว็บไม่รู้ แม้ robots.txt จะอนุญาตไว้",
+            "**ถาม AI ดูเอง:** ลองถามแบบที่ลูกค้าถาม แล้วจดว่าชื่อคุณขึ้นไหม และ AI อ้างเว็บไหน",
+            "**กรอกข้อมูลให้ครบและตรงกัน:** ทั้งบนเว็บ Google Business Profile และแพลตฟอร์มที่ลูกค้าใช้",
+            "**เขียนหน้าที่ตอบคำถามจริง:** น้อยแต่ดี ดีกว่าปั่นบทความรายวัน"
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "AEO ย่อมาจากอะไร",
+          "answer": "AEO ย่อมาจาก Answer Engine Optimization หมายถึงการทำให้ธุรกิจถูกเลือกไปใช้ในคำตอบของผู้ช่วย AI เช่น ChatGPT, Gemini และ Perplexity"
+        },
+        {
+          "question": "ทำ AEO แล้วต้องเลิกทำ SEO ไหม",
+          "answer": "ไม่ต้อง AEO ต่อยอดจาก SEO ผู้ช่วย AI หลายตัวค้นเว็บก่อนตอบ เว็บที่ทำ SEO ดีจึงมีโอกาสถูกหยิบไปตอบมากกว่า"
+        },
+        {
+          "question": "ต้องมีไฟล์ llms.txt ไหม",
+          "answer": "ไม่จำเป็น ข้อมูลเท่าที่มีชี้ว่าแทบไม่มีบอทอ่านไฟล์นี้ และ Google บอกว่าไม่ได้ใช้ ควรเอาแรงไปทำเรื่องที่มีหลักฐานหนุนมากกว่า"
+        },
+        {
+          "question": "AEO ใช้เวลานานแค่ไหนกว่าจะเห็นผล",
+          "answer": "ขึ้นกับว่าบอทเข้าเว็บได้หรือยัง และธุรกิจถูกพูดถึงนอกเว็บตัวเองมากแค่ไหน การแก้พื้นฐานเห็นผลได้เร็วกว่า ส่วนการถูกพูดถึงในแหล่งอื่นต้องใช้เวลาสะสม ควรวัดผลอย่างเป็นระบบก่อนและหลัง"
+        },
+        {
+          "question": "ซื้อโฆษณาใน ChatGPT แล้ว AI จะแนะนำเราไหม",
+          "answer": "ไม่ โฆษณาแสดงแยกจากคำตอบและไม่มีผลต่อสิ่งที่ AI แนะนำ ใช้เป็นช่องทางเสริมได้ แต่ไม่ใช่ AEO"
+        }
+      ]
+    },
+    "en": {
+      "title": "What is AEO? Getting AI to recommend your business",
+      "slug": "what-is-aeo",
+      "excerpt": "AEO (Answer Engine Optimization) gets your business into the answer when people ask ChatGPT, Gemini or Perplexity who to use. At its core, the AI must find your website, understand what you do and for whom, and see that other sources talk about you too.",
+      "metaTitle": "What is AEO? How to get ChatGPT and Gemini to recommend you",
+      "metaDescription": "AEO gets ChatGPT, Gemini and Perplexity to recommend your business. What the evidence supports, what it doesn't, and how to measure it honestly.",
+      "body": [
+        {
+          "h2": "Why AEO matters now"
+        },
+        {
+          "p": "The way people look things up is changing. Many no longer type a search and open site after site. They ask an AI assistant directly, for example \"recommend a quiet hotel in Chiang Mai\" or \"who builds good restaurant websites?\""
+        },
+        {
+          "p": "The key difference: a Google results page offers dozens of sites to choose from, but an AI answer usually names only a handful of businesses. If your name isn't in that answer, these customers may never learn you exist."
+        },
+        {
+          "h2": "How AI chooses which businesses to recommend"
+        },
+        {
+          "p": "Each AI assistant works differently, but when a question needs current information, many of them follow a similar pattern."
+        },
+        {
+          "ol": [
+            "**Search the web:** the AI looks for information before answering. Only sites that are indexed and reachable by bots stand a chance.",
+            "**Read the pages it finds:** the AI takes the parts that answer the question most directly. Pages that state clearly what you do, for whom, where and at what price are easier to use.",
+            "**Cross-check other sources:** the AI often cites reviews, ranking articles, booking sites or videos about the business, not just the business's own website."
+          ]
+        },
+        {
+          "p": "That third step matters more than many people expect. Ahrefs studied around 75,000 brands and found that being recommended by AI correlates fairly strongly with being mentioned on YouTube and with the brand name appearing on other websites, while the number of backlinks correlates only weakly. The caveat: this is correlation, not proof of cause, and big brands start with an advantage."
+        },
+        {
+          "h2": "How AEO differs from SEO"
+        },
+        {
+          "p": "AEO doesn't replace SEO; it builds on it. Google's guidance states that showing up in Google's AI answers is still SEO, with no special files and no need to rewrite content just for AI."
+        },
+        {
+          "p": "What AEO adds is emphasis on three things."
+        },
+        {
+          "ul": [
+            "**Your name beyond your own site:** reviews, ranking articles, partner sites and videos.",
+            "**Content that answers directly:** the first sentence of a page should answer the question, without reading the whole page.",
+            "**Consistent information everywhere:** prices, opening hours and policies must not contradict each other across your site, Google and other platforms."
+          ]
+        },
+        {
+          "h2": "What the evidence supports"
+        },
+        {
+          "ul": [
+            "**Letting AI and Google into your site:** the minimum requirement. If bots can't get in, nothing else matters.",
+            "**Content that answers questions, from real experience:** research and Google's own guidance point the same way.",
+            "**Stating prices and showing an updated date:** easy to do, and backed by some evidence.",
+            "**A complete Google Business Profile:** Google says it helps businesses appear in Google's AI answers, and it is free.",
+            "**Being mentioned where AI actually looks:** review articles, recommendation lists and sites in your industry. It takes the most effort, and it also shows the strongest correlation."
+          ]
+        },
+        {
+          "h2": "What has no evidence behind it yet"
+        },
+        {
+          "p": "Plenty of AEO advice sounds good but isn't backed by the data so far. Know these before you pay anyone."
+        },
+        {
+          "ul": [
+            "**An llms.txt file:** the available data suggests almost no bots request it, and Google says it doesn't use it.",
+            "**Separate pages just for AI bots:** representatives of both Google and Bing advise against it. Bing calls it cloaking: showing bots different content from people.",
+            "**Schema markup to get cited more by AI:** controlled experiments have not shown a clear lift. Schema is still useful for regular SEO, so add it for that reason.",
+            "**Mass-producing pages for every variation of a question:** Google warns this can be treated as spam."
+          ]
+        },
+        {
+          "h2": "How to measure AEO without fooling yourself"
+        },
+        {
+          "p": "AI answers vary a lot. Ask the same question once a day and you may get different businesses each time. Reliable measurement has to be systematic."
+        },
+        {
+          "ul": [
+            "Use several phrasings, around 3 to 5 per topic.",
+            "Ask repeatedly, over several days, across several AI assistants.",
+            "Count the times the AI didn't search the web or cite anything at all.",
+            "Record a baseline for at least two weeks before starting, and if possible track a competitor for comparison."
+          ]
+        },
+        {
+          "p": "If someone reports results as \"many times higher\" without explaining how they measured or what they compared against, you can't conclude the work caused it."
+        },
+        {
+          "h2": "Start today"
+        },
+        {
+          "ol": [
+            "**Check that AI bots can reach your site:** services such as Cloudflare can block AI bots without the site owner knowing, even when robots.txt allows them.",
+            "**Ask AI yourself:** ask the way your customers would, and note whether your name comes up and which sites the AI cites.",
+            "**Make your details complete and consistent:** on your site, your Google Business Profile and the platforms your customers use.",
+            "**Write pages that answer real questions:** a few good pages beat churning out daily articles."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "What does AEO stand for?",
+          "answer": "AEO stands for Answer Engine Optimization: making your business the one AI assistants such as ChatGPT, Gemini and Perplexity use in their answers."
+        },
+        {
+          "question": "Do I stop doing SEO if I do AEO?",
+          "answer": "No. AEO builds on SEO. Many AI assistants search the web before answering, so a site with good SEO is more likely to be picked for the answer."
+        },
+        {
+          "question": "Do I need an llms.txt file?",
+          "answer": "No. The available data suggests almost no bots read it, and Google says it doesn't use it. Your effort is better spent on things the evidence supports."
+        },
+        {
+          "question": "How long does AEO take to show results?",
+          "answer": "It depends on whether bots can already reach your site and how much your business is mentioned elsewhere. Fixing the basics shows results sooner; being mentioned by other sources builds up over time. Measure systematically before and after."
+        },
+        {
+          "question": "If I buy ads in ChatGPT, will the AI recommend me?",
+          "answer": "No. Ads appear separately from the answer and don't affect what the AI recommends. They can be an extra channel, but they aren't AEO."
+        }
+      ]
+    }
+  }
+]

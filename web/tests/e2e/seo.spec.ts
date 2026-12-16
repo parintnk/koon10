@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 
 for (const path of ['/', '/en']) {
   test(`${path} has canonical, hreflang and org JSON-LD`, async ({ page }) => {
@@ -25,15 +25,22 @@ test('llms.txt and sitemap are served', async ({ request }) => {
   expect(sm).toContain('hreflang="en"')
 })
 
+const thaiOnPage = (page: Page) => page.evaluate(() => {
+  const clone = document.body.cloneNode(true) as HTMLElement
+  clone.querySelectorAll('script, [hreflang]').forEach((e) => e.remove())
+  return clone.innerText.match(/[ก-ฺเ-๛]+/g) ?? []
+})
+
 test('/en is a real English page', async ({ page }) => {
   await page.goto('/')
   const thTitle = await page.title()
   await page.goto('/en')
   expect(await page.title()).not.toBe(thTitle)
-  const thai = await page.evaluate(() => {
-    const clone = document.body.cloneNode(true) as HTMLElement
-    clone.querySelectorAll('script, [hreflang]').forEach((e) => e.remove())
-    return clone.innerText.match(/[ก-ฺเ-๛]+/g) ?? []
-  })
-  expect(thai).toEqual([])
+  expect(await thaiOnPage(page)).toEqual([])
+})
+
+test('seeded English article has no Thai', async ({ page }) => {
+  const res = await page.goto('/en/blog/what-is-seo')
+  test.skip(res?.status() === 404, 'launch articles not seeded (npm run seed:posts)')
+  expect(await thaiOnPage(page)).toEqual([])
 })

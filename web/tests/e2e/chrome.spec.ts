@@ -7,7 +7,7 @@ test.describe('mobile', () => {
   test.skip(({ isMobile }) => !isMobile, 'mobile only')
 
   test('nav hides on scroll down, shows on scroll up', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/', { waitUntil: 'networkidle' })
     await page.evaluate(() => window.scrollTo(0, 600))
     await expect.poll(() => headerBottom(page)).toBeLessThanOrEqual(0)
     await page.evaluate(() => window.scrollTo(0, 400))
@@ -15,7 +15,7 @@ test.describe('mobile', () => {
   })
 
   test('nav stays while menu open', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/', { waitUntil: 'networkidle' })
     await page.locator('#menu').evaluate((el: HTMLInputElement) => (el.checked = true))
     await page.evaluate(() => window.scrollTo(0, 600))
     await page.waitForTimeout(400)
@@ -25,14 +25,14 @@ test.describe('mobile', () => {
 
 test('desktop nav never hides', async ({ page, isMobile }) => {
   test.skip(isMobile, 'desktop only')
-  await page.goto('/')
+  await page.goto('/', { waitUntil: 'networkidle' })
   await page.evaluate(() => window.scrollTo(0, 600))
   await page.waitForTimeout(400)
   expect(await headerBottom(page)).toBeGreaterThan(0)
 })
 
 test('fab opens and closes on outside tap', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/', { waitUntil: 'networkidle' })
   await page.locator('.fab summary').click()
   await expect(page.locator('details.fab[open]')).toHaveCount(1)
   await page.mouse.click(50, 300)
@@ -40,7 +40,7 @@ test('fab opens and closes on outside tap', async ({ page }) => {
 })
 
 test('fab links use site config', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/', { waitUntil: 'networkidle' })
   const hrefs = await page.locator('.fab a').evaluateAll((as) => as.map((a) => a.getAttribute('href')))
   expect(hrefs).toEqual([siteConfig.contacts.lineUrl, `tel:${siteConfig.contacts.phone}`, `mailto:${siteConfig.contacts.email}`])
 })
@@ -48,13 +48,13 @@ test('fab links use site config', async ({ page }) => {
 test('no Google Fonts requests', async ({ page }) => {
   const urls: string[] = []
   page.on('request', (r) => urls.push(r.url()))
-  await page.goto('/')
+  await page.goto('/', { waitUntil: 'networkidle' })
   await page.waitForLoadState('networkidle')
   expect(urls.filter((u) => /fonts\.(googleapis|gstatic)\.com/.test(u))).toEqual([])
 })
 
 test('tailwind tokens compiled', async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/', { waitUntil: 'networkidle' })
   const bg = await page.evaluate(() => {
     const el = document.createElement('div')
     el.className = 'bg-navy'

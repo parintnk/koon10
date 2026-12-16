@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import type { Dictionary } from '@/i18n/dictionaries'
 import { img, type ImgKey } from './images'
+import { ServiceTabs } from './ServiceTabs'
+import { MobileServiceCards } from './MobileServiceCards'
 
 export function Services({ t }: { t: Dictionary['services'] }) {
   return (
@@ -37,6 +39,8 @@ export function Services({ t }: { t: Dictionary['services'] }) {
             </div>
           </div>
         </div></div>
+        <ServiceTabs />
+        <MobileServiceCards />
       </div>
     </section>
   )

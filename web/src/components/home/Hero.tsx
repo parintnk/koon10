@@ -3,6 +3,7 @@ import type { Dictionary } from '@/i18n/dictionaries'
 import { html } from '@/lib/html'
 import { img, type ImgKey } from './images'
 import { AuditForm } from './AuditForm'
+import { HeroSlider } from './HeroSlider'
 
 export function Hero({ t }: { t: Dictionary['hero'] }) {
   const n = t.slides.length
@@ -33,6 +34,7 @@ export function Hero({ t }: { t: Dictionary['hero'] }) {
           <p className="cap" aria-live="polite"><b>{first.name}</b><span>{first.cat}</span></p>
           <button className="next" aria-label={t.next}>→</button>
         </div>
+        <HeroSlider />
         <div className="dots">
           {t.slides.map((s, j) => <button key={s.name} aria-label={t.dotLabel + (j + 1)} aria-current={j === 0} />)}
         </div>

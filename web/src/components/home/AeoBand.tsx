@@ -1,5 +1,6 @@
 import type { Dictionary } from '@/i18n/dictionaries'
 import { html } from '@/lib/html'
+import { ChatToggle } from './ChatToggle'
 
 export function AeoBand({ t, audit }: { t: Dictionary['aeo']; audit: string }) {
   return (
@@ -38,6 +39,7 @@ export function AeoBand({ t, audit }: { t: Dictionary['aeo']; audit: string }) {
             </div>
             <div className="chat-input">{t.input}<span>↑</span></div>
           </div>
+          <ChatToggle />
         </div>
       </div>
     </div>

@@ -13,6 +13,7 @@ import { Work } from '@/components/home/Work'
 import { Plans } from '@/components/home/Plans'
 import { Faq } from '@/components/home/Faq'
 import { FinalCta } from '@/components/home/FinalCta'
+import { ScrollReveal } from '@/components/home/ScrollReveal'
 
 type Props = { params: Promise<{ locale: Locale }> }
 
@@ -36,6 +37,7 @@ export default async function Home({ params }: Props) {
       <Plans t={d.plans} audit={audit} />
       <Faq t={d.faq} />
       <FinalCta t={d.final} form={d.hero.form} />
+      <ScrollReveal />
       <JsonLd data={websiteJsonLd(locale)} />
       <JsonLd data={faqJsonLd(d.faq.items)} />
     </main>

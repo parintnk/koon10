@@ -35,6 +35,11 @@ test('homepage matches the prototype per section', async ({ browser }, info) => 
   await prep(app, '/')
   const results: Record<string, number> = {}
   for (const sel of SECTIONS) {
+    // scrolling in starts lazy images; under load the shot could beat them (flaked #services up to 0.032)
+    for (const p of [proto, app]) {
+      await p.locator(sel).first().scrollIntoViewIfNeeded()
+      await p.locator(sel).first().evaluate((el) => Promise.all([...el.querySelectorAll('img')].map((i) => (i.loading = 'eager', i.decode().catch(() => {})))))
+    }
     const [a, b] = [await proto.locator(sel).first().screenshot(), await app.locator(sel).first().screenshot()]
     results[sel] = Number(ratio(a, b).toFixed(4))
   }

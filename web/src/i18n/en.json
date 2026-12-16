@@ -1,1 +1,25 @@
-{ "meta": { "title": "Koon10", "description": "" }, "home": { "h1": "Koon10" } }
+{
+  "meta": {
+    "title": "Koon10 — Website, SEO และ AEO ที่ทำให้ลูกค้าเจอคุณ",
+    "description": "Koon10 สร้างเว็บไซต์ที่เร็วและสวย แล้วทำให้ลูกค้าเจอคุณบน Google และในคำตอบของ AI อย่าง ChatGPT, Gemini และ Perplexity"
+  },
+  "home": {
+    "h1": "Koon10"
+  },
+  "services": {
+    "items": [
+      {
+        "t": "ออกแบบเว็บไซต์",
+        "d": "เว็บไซต์ที่ออกแบบมาเพื่อเพิ่ม Conversion ดูพรีเมียมทุกหน้าจอ และโหลดเสร็จในไม่ถึง 2 วินาที"
+      },
+      {
+        "t": "SEO",
+        "d": "แก้ปัญหา Technical ทำ Content และลิงก์ เพื่อดัน Keyword ที่สร้างยอดขายได้จริง"
+      },
+      {
+        "t": "AEO",
+        "d": "Answer Engine Optimization: จัดโครงสร้างข้อมูลแบรนด์ ให้ AI อ้างอิงและแนะนำคุณ"
+      }
+    ]
+  }
+}

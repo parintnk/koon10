@@ -1,0 +1,50 @@
+import type { Locale } from '@/i18n/config'
+import { localizePath } from '@/i18n/routing'
+import { siteConfig } from '@/site.config'
+
+const { url, contacts, org, socials, name } = siteConfig
+
+export function organizationJsonLd(locale: Locale) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': `${url}/#org`,
+    name,
+    legalName: org.legalName,
+    url: url + localizePath('/', locale),
+    logo: url + org.logo,
+    email: contacts.email,
+    telephone: contacts.phone,
+    areaServed: org.areaServed,
+    ...(org.foundingYear ? { foundingDate: String(org.foundingYear) } : {}),
+    sameAs: [contacts.lineUrl, ...socials.map((s) => s.url)],
+  }
+}
+
+export function websiteJsonLd(locale: Locale) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${url}/#website`,
+    name,
+    url: url + localizePath('/', locale),
+    inLanguage: locale,
+    publisher: { '@id': `${url}/#org` },
+  }
+}
+
+export function faqJsonLd(items: { q: string; a: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+  }
+}
+
+export function breadcrumbJsonLd(locale: Locale, crumbs: { name: string; path: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: url + localizePath(c.path, locale) })),
+  }
+}

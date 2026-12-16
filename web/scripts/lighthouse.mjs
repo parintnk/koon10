@@ -12,10 +12,10 @@ const chrome = await launch({
 let ok = true
 try {
   for (const path of ['/', '/en']) {
-    // median of 3 runs (Lighthouse CI practice): single local runs swing on TBT from CPU noise
+    // median of 5 runs (Lighthouse CI practice): single local runs swing on TBT from CPU noise
     const runs = []
-    for (let i = 0; i < 3; i++) runs.push((await lighthouse(base + path, { port: chrome.port, onlyCategories: ['performance'], output: 'json' })).lhr)
-    const lhr = runs.sort((x, y) => x.categories.performance.score - y.categories.performance.score)[1]
+    for (let i = 0; i < 5; i++) runs.push((await lighthouse(base + path, { port: chrome.port, onlyCategories: ['performance'], output: 'json' })).lhr)
+    const lhr = runs.sort((x, y) => x.categories.performance.score - y.categories.performance.score)[2]
     const a = lhr.audits
     const score = Math.round(lhr.categories.performance.score * 100)
     const cls = a['cumulative-layout-shift'].numericValue

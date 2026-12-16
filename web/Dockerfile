@@ -15,7 +15,7 @@ ARG NEXT_PUBLIC_GA_ID=
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build
+RUN echo "Building for NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL" && npm run build
 
 FROM base AS runner
 WORKDIR /app

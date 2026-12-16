@@ -8,4 +8,4 @@ export function proxy(req: NextRequest) {
   return NextResponse.next()
 }
 
-export const config = { matcher: ['/((?!_next|admin|api).*)'] }
+export const config = { matcher: ['/((?!_next/|admin(?:/|$)|api(?:/|$)).*)'] }  // anchored: /apis, /administration still get Thai routing

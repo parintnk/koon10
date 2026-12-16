@@ -5,7 +5,7 @@ import { siteConfig } from '@/site.config'
 
 export function Footer({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const home = localizePath('/', locale)
-  const a = (hash: string) => (hash === '#' ? '#' : home === '/' ? hash : home + hash)
+  const a = (hash: string) => (hash === '#' ? '#' : home + hash) // '/#x' for th: works from any page
   const f = dict.footer
   const { contacts, socials } = siteConfig
   return (

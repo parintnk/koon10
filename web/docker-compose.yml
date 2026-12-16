@@ -1,13 +1,16 @@
-# Local production stack. Dev DB lives in docker-compose.dev.yml (port 5433).
+# Production stack. Always run with its own env file (never the dev .env):
+#   docker compose --env-file .env.prod up -d --build      (template: .env.prod.example)
+# NEXT_PUBLIC_* are baked into the static pages at build time — rebuild after changing them.
+# Dev DB lives in docker-compose.dev.yml (port 5433).
 name: koon10-prod
 services:
   app:
     build:
       context: .
       args:
-        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://localhost}
-        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
-    env_file: .env
+        NEXT_PUBLIC_SITE_URL: ${SITE_URL:?set SITE_URL in .env.prod, e.g. https://koon10.com}
+        NEXT_PUBLIC_GA_ID: ${GA_ID:-}
+    env_file: .env.prod
     environment:
       DATABASE_URL: postgres://koon10:${POSTGRES_PASSWORD:-koon10}@db:5432/koon10
     volumes:

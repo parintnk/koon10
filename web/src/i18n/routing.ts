@@ -6,7 +6,8 @@ export type RouteResult =
   | { action: 'redirect'; to: string; status: 301 }
 
 const PASSTHROUGH = /^\/(admin|api|_next)(\/|$)/
-const HAS_EXTENSION = /\/[^/]+\.[a-z0-9]+$/i
+// real static files only, so slugs like /blog/v1.2 still route
+const HAS_EXTENSION = /\.(?:txt|xml|ico|png|jpe?g|webp|avif|gif|svg|webmanifest|js|css|map|woff2?)$/i
 
 export function routeRequest(pathname: string, search: string): RouteResult {
   if (PASSTHROUGH.test(pathname) || HAS_EXTENSION.test(pathname)) return { action: 'next' }

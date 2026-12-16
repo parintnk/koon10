@@ -7,6 +7,8 @@ import { MobileServiceCards } from './MobileServiceCards'
 export function Services({ t }: { t: Dictionary['services'] }) {
   return (
     <section id="services">
+      {/* no JS = tabs can't open: show every service body (no CLS for JS users, unlike a JS-added class) */}
+      <noscript><style>{'.svc-body{grid-template-rows:1fr!important}'}</style></noscript>
       <div className="wrap">
         <div className="sec-head">
           <div><h2>{t.h2}</h2></div>

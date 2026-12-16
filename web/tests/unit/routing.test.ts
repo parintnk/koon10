@@ -35,3 +35,13 @@ describe('localizePath', () => {
     expect(localizePath('/', 'th')).toBe('/')
   })
 })
+
+describe('review fixes', () => {
+  it('rewrites dotted slugs and look-alike api/admin prefixes to Thai', () => {
+    expect(routeRequest('/blog/v1.2', '')).toEqual({ action: 'rewrite', to: '/th/blog/v1.2' })
+    expect(routeRequest('/apis', '')).toEqual({ action: 'rewrite', to: '/th/apis' })
+    expect(routeRequest('/administrator-guide', '')).toEqual({ action: 'rewrite', to: '/th/administrator-guide' })
+    expect(routeRequest('/robots.txt', '')).toEqual({ action: 'next' })
+    expect(routeRequest('/logo.png', '')).toEqual({ action: 'next' })
+  })
+})

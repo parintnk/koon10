@@ -6,7 +6,7 @@ import { LangSwitch } from './LangSwitch'
 
 export function Header({ dict, locale }: { dict: Dictionary; locale: Locale }) {
   const home = localizePath('/', locale)
-  const a = (hash: string) => (hash === '#' ? '#' : home === '/' ? hash : home + hash)
+  const a = (hash: string) => (hash === '#' ? '#' : home + hash) // '/#x' for th: works from any page
   const { nav } = dict
   return (
     <header>

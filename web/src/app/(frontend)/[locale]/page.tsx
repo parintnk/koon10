@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Home({ params }: Props) {
   const { locale } = await params
   const d = await getDictionary(locale)
-  const audit = (locale === 'th' ? '' : localizePath('/', locale)) + '#audit'
+  const audit = localizePath('/', locale) + '#audit'
   return (
     <main>
       <Hero t={d.hero} locale={locale} />

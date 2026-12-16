@@ -5,3 +5,5 @@ node_modules
 web/media
 *.dump
 .superpowers
+web/test-results
+web/playwright-report

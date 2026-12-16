@@ -11,3 +11,4 @@ web/x
 web/.next-ga
 web/backups
 web/.env.prod
+.claude/

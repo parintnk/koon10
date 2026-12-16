@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Koon10 — Website, SEO และ AEO ที่ทำให้ลูกค้าเจอคุณ</title>
+<meta name="description" content="Koon10 สร้างเว็บไซต์ที่เร็วและสวย แล้วทำให้ลูกค้าเจอคุณบน Google และในคำตอบของ AI อย่าง ChatGPT, Gemini และ Perplexity">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B1F3A; --muted: #5B6B82; --line: #E3E8EF; --bg: #fff;
+    --brand: #0B1F3A; --brand-dark: #1E3A5F; --soft: #EEF2F7;
+    --green: #12A06B; --green-soft: #E8F6EF; /* green = results only */
+    --radius: 20px; --max: 1200px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Noto Sans Thai", system-ui, sans-serif; font-optical-sizing: auto; color: var(--ink); background: var(--bg); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Buttons — one CTA style everywhere (fixes Wix's blue/black mismatch) */
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; min-height: 48px; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 700; text-decoration: none; border: 0; font: inherit; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
+  .btn:hover { background: var(--brand-dark); transform: translateY(-1px); }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid #1E3A5F; outline-offset: 3px; }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+  .link { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Header — floating pill. JS adds .scrolled (stronger shadow) and .on to the link of the section in view. */
+  html { scroll-padding-top: 96px; }
+  header { position: sticky; top: 12px; z-index: 10; padding: 0 16px; }
+  .nav { max-width: calc(var(--max) - 48px); margin: 0 auto; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 8px 0 24px;
+    background: rgba(255,255,255,.78); backdrop-filter: saturate(1.6) blur(16px); -webkit-backdrop-filter: saturate(1.6) blur(16px);
+    border: 1px solid rgba(227,232,239,.9); border-radius: 999px; box-shadow: 0 8px 24px -16px rgba(11,31,58,.18); transition: box-shadow .3s, background .3s; }
+  header.scrolled .nav { background: rgba(255,255,255,.92); box-shadow: 0 14px 40px -18px rgba(11,31,58,.35); }
+  .logo { font-weight: 800; font-size: 24px; letter-spacing: -1px; text-decoration: none; margin-right: auto; }
+  .logo span { color: var(--green); }
+  .nav ul { display: flex; gap: 2px; list-style: none; padding: 4px; margin: 0; background: var(--soft); border-radius: 999px; font-weight: 600; font-size: 15px; }
+  .nav ul a { display: block; text-decoration: none; padding: 8px 16px; border-radius: 999px; color: var(--muted); transition: color .2s, background .2s, box-shadow .2s; }
+  .nav ul a:hover { color: var(--ink); }
+  .nav ul a.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(11,31,58,.12); }
+  .nav ul .dot::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 6px; border-radius: 50%; background: var(--green); vertical-align: 2px; }
+  .nav .btn { margin-left: auto; padding: 10px 20px; min-height: 46px; font-size: 15px; }
+  .nav .btn span { transition: transform .2s; } .nav .btn:hover span { transform: translateX(3px); }
+  .menu-btn { display: none; }
+  .mobile-menu, .mm-backdrop { display: none; }
+
+  /* Hero */
+  /* Aura behind hero tints to the active project's colour (like Wix). --glow is set by the carousel JS. */
+  @property --glow { syntax: '<color>'; inherits: true; initial-value: #EEF2F7; }
+  .hero { text-align: center; padding: 88px 0 40px; --glow: #EEF2F7; transition: --glow .8s ease;
+    background:
+      radial-gradient(45% 45% at 22% 78%, color-mix(in srgb, var(--glow) 85%, transparent), transparent 70%),
+      radial-gradient(45% 45% at 78% 78%, color-mix(in srgb, var(--glow) 85%, transparent), transparent 70%),
+      radial-gradient(80% 70% at 50% 75%, var(--glow) 0%, color-mix(in srgb, var(--glow) 60%, transparent) 40%, transparent 78%), #fff; }
+  @media (prefers-reduced-motion: reduce) { .hero, .mobile-menu, .mobile-menu > *, .mm-backdrop { transition: none !important; } }
+  .eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; font-weight: 600; margin-bottom: 24px; }
+  h1 { font-size: clamp(40px, 7vw, 84px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; max-width: 960px; margin: 0 auto; }
+  h1 em { font-style: normal; }
+  .lead { font-size: clamp(17px, 2vw, 20px); color: var(--muted); max-width: 640px; margin: 24px auto 32px; }
+  .hero-form { display: flex; gap: 8px; max-width: 520px; margin: 0 auto; padding: 6px; background: #fff; border: 1.5px solid var(--ink); border-radius: 999px; }
+  .hero-form input { flex: 1; border: 0; padding: 0 18px; font: inherit; font-size: 16px; background: transparent; min-width: 0; }
+  .hero-form input:focus { outline: none; }
+  .micro { font-size: 14px; color: var(--muted); margin-top: 14px; }
+  /* Project showcase slider (Wix-style hero) */
+  .show { --w: min(880px, 76vw); position: relative; margin-top: 56px; overflow: hidden; padding: 0 0 8px; }
+  .stage { position: relative; height: calc(var(--w) * 9 / 16 + 36px + 48px); touch-action: pan-y; }
+  .slide { position: absolute; top: 0; left: 50%; width: var(--w); border-radius: 16px; background: #fff; box-shadow: 0 30px 70px -30px rgba(11,31,58,.4); border: 1px solid var(--line); transition: transform .55s cubic-bezier(.2,.7,.2,1), opacity .55s, filter .55s; opacity: 0; transform: translateX(-50%) scale(.5); pointer-events: none; z-index: 1; }
+  .slide[data-pos="0"] { transform: translateX(-50%) scale(1); opacity: 1; z-index: 3; pointer-events: auto; }
+  /* stacked deck: neighbours tuck behind the centre card, like Wix */
+  .slide[data-pos="1"], .slide[data-pos="-1"] { opacity: .9; filter: blur(1px); z-index: 2; pointer-events: auto; cursor: pointer; }
+  .slide[data-pos="1"] { transform: translateX(calc(-50% + 44%)) scale(.66); }
+  .slide[data-pos="-1"] { transform: translateX(calc(-50% - 44%)) scale(.66); }
+  .slide[data-pos="2"], .slide[data-pos="-2"] { opacity: .55; filter: blur(3px); z-index: 1; }
+  .slide[data-pos="2"] { transform: translateX(calc(-50% + 72%)) scale(.46); }
+  .slide[data-pos="-2"] { transform: translateX(calc(-50% - 72%)) scale(.46); }
+  .bar { height: 36px; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+  .bar i { width: 10px; height: 10px; border-radius: 50%; background: #e3e4ec; }
+  .bar span { margin: 0 auto; font-size: 12px; color: var(--muted); background: #f3f3f8; padding: 3px 14px; border-radius: 999px; }
+  .slide img { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 0 0 16px 16px; }
+  .chip { position: absolute; background: #fff; border-radius: 14px; padding: 12px 16px; box-shadow: 0 20px 40px -18px rgba(11,31,58,.45); text-align: left; font-size: 13px; color: var(--muted); opacity: 0; transform: translateY(12px); transition: .5s .35s; white-space: nowrap; }
+  .chip b { display: block; font-size: 22px; color: var(--ink); letter-spacing: -.02em; }
+  .chip.l { left: -36px; bottom: 28px; } .chip.r { right: -36px; top: 72px; }
+  .chip .up { color: var(--green); }
+  .slide[data-pos="0"] .chip { opacity: 1; transform: none; }
+  .show-ctrl { display: flex; align-items: center; justify-content: center; gap: 16px; position: relative; z-index: 3; }
+  .show-ctrl button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; font-size: 18px; }
+  .show-ctrl button:hover { border-color: var(--ink); }
+  .cap { min-width: 260px; font-size: 15px; } .cap b { display: block; font-size: 16px; color: var(--ink); }
+  .cap span { color: var(--muted); }
+  .dots { display: flex; gap: 6px; justify-content: center; margin-top: 14px; position: relative; z-index: 3; }
+  .dots button { width: 8px; height: 8px; padding: 0; border-radius: 999px; border: 0; background: #d5d6e2; cursor: pointer; transition: width .3s, background .3s; }
+  .dots button[aria-current="true"] { width: 28px; background: var(--brand); }
+
+  .stats { display: flex; justify-content: center; gap: 0; margin: 48px auto 0; max-width: 720px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+  .stats div { flex: 1; padding: 20px 12px; }
+  .stats div + div { border-left: 1px solid var(--line); }
+  .stats b { display: block; font-size: 30px; color: var(--brand); letter-spacing: -.02em; }
+  .stats span { font-size: 14px; color: var(--muted); }
+
+  /* Sections */
+  section { padding: 104px 0; }
+  .sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+  h2 { font-size: clamp(32px, 4.5vw, 52px); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; }
+  .sec-head p { color: var(--muted); font-size: 18px; }
+  .sec-head > :last-child { justify-self: end; text-align: right; max-width: 440px; }
+  .kicker { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand-dark); margin-bottom: 12px; display: block; }
+
+  /* Services — alternating image/text rows */
+  /* What we do — interactive service tabs (Wix "Solutions" pattern). Active row expands; image panel crossfades;
+     a progress line auto-advances on desktop (paused off-screen / on hover; off on mobile + reduced motion). */
+  /* What we do backdrop (no images): white with one soft green glow behind the service list */
+  #services { position: relative; isolation: isolate; overflow-x: clip; } /* clip, not hidden: hidden would break the sticky pin */
+  #services .svc-stick::before { content: ""; position: absolute; z-index: -1; width: 900px; height: 900px; left: -380px; top: 50%; transform: translateY(-50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(18,160,107,.16), transparent); pointer-events: none; }
+  .svcs { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: start; }
+  .svc-item { border-top: 1px solid var(--line); position: relative; }
+  .svc-item:last-child { border-bottom: 1px solid var(--line); }
+  .svc-tab { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 20px; padding: 26px 0; cursor: pointer; }
+  .svc-tab:focus-visible { outline: 3px solid var(--brand-dark); outline-offset: 4px; border-radius: 8px; }
+  .svc-tab .n { font-size: 14px; font-weight: 700; color: var(--muted); width: 24px; font-variant-numeric: tabular-nums; }
+  .svc-tab .t { font-size: clamp(24px, 2.6vw, 34px); font-weight: 700; letter-spacing: -.02em; color: #9AA6B8; transition: color .3s; }
+  .svc-item:hover .t, .svc-item.on .t { color: var(--ink); }
+  .svc-tab .ar { margin-left: auto; flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); transition: background .3s, color .3s, transform .4s, border-color .3s; }
+  .svc-item.on .ar { background: var(--ink); border-color: var(--ink); color: #fff; transform: rotate(45deg); }
+  .svc-item .bar { position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+  .svc-item.on .bar { animation: svcfill 6s linear forwards; }
+  .svcs.paused .svc-item.on .bar, .svcs:hover .svc-item.on .bar { animation-play-state: paused; }
+  .svcs.static .svc-item.on .bar { animation: none; transform: scaleX(1); }
+  @keyframes svcfill { to { transform: scaleX(1); } }
+  .svc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.4,0,.2,1); }
+  .svc-item.on .svc-body { grid-template-rows: 1fr; }
+  .svc-body > div { overflow: hidden; padding-left: 44px; }
+  .svc-body .link { display: inline-block; margin-bottom: 30px; }
+  .svc-body p { color: var(--muted); font-size: 17px; margin-bottom: 14px; max-width: 440px; }
+  .svc-body ul { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 8px; }
+  .svc-body li { font-size: 15px; font-weight: 500; padding-left: 28px; position: relative; } /* plain ✓ list, no grey pills */
+  .svc-body li::before { content: ""; position: absolute; left: 0; top: 50%; translate: 0 -50%; width: 18px; height: 18px; border-radius: 50%; background: var(--green-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312A06B' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat; }
+  .svc-mimg { display: none; }
+  /* Desktop: section pins while you scroll; scroll progress (thirds) also picks the active service. Track = stick height + 150vh. */
+  @media (min-width: 901px) {
+    .svc-pin { height: calc(100vh - 110px + 150vh); }
+    .svc-stick { position: sticky; top: 100px; height: calc(100vh - 110px); display: flex; align-items: center; }
+    .svc-stick .svcs { width: 100%; }
+    .svc-stick .svc-panel { position: relative; top: auto; align-self: center; } /* centred against the list, not stuck to its top */
+  }
+  .svc-panel { position: sticky; top: 110px; aspect-ratio: 4 / 3; margin-right: -24px; } /* mockups are cut-outs (transparent bg) floating on the section, no frame */
+  .svc-panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transform: scale(1.04); transition: opacity .6s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .svc-panel img.on { opacity: 1; transform: none; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; line-height: 1; padding: 6px 10px 6px 9px; border-radius: 999px; background: var(--green); color: #fff; margin-left: 10px; vertical-align: middle; box-shadow: 0 4px 12px -4px rgba(18,160,107,.6); }
+  .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: tagpulse 1.8s ease-in-out infinite; }
+  @keyframes tagpulse { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .tag::before { animation: none; } }
+
+  /* AEO explainer band */
+  .band { background: var(--ink); color: #fff; border-radius: 32px; padding: 72px 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .band h2 { color: #fff; }
+  .band .btn { background: #fff; color: var(--ink); }
+  .band .btn:hover { background: var(--soft); }
+  .band p { color: #C3CEDD; font-size: 18px; margin-top: 18px; }
+  /* Why AEO now — copy + an animated AI-chat demo. Toggle compares the answer without/with AEO.
+     Static by default; under .motion the chat plays once in view (question → typing → answer → brand highlight). */
+  .aeo { grid-template-columns: 1fr 1.05fr; align-items: center; position: relative; overflow: hidden; }
+  .aeo::before { content: ""; position: absolute; width: 520px; height: 520px; right: -120px; top: -160px; border-radius: 50%; background: radial-gradient(closest-side, rgba(18,160,107,.28), transparent); pointer-events: none; }
+  .aeo > * { position: relative; }
+  .shift { list-style: none; padding: 0; margin: 28px 0 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .shift li { border: 1px solid #24406A; border-radius: 16px; padding: 16px 18px; }
+  .shift li.now { border-color: var(--green); background: rgba(18,160,107,.12); }
+  .shift small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #9FB3CC; }
+  .shift .now small { color: #6FDDB0; }
+  .shift b { display: block; font-size: 20px; margin: 4px 0 2px; }
+  .shift span { font-size: 14px; color: #C3CEDD; }
+  .band .aeo-copy .btn span { transition: transform .2s; } .band .aeo-copy .btn:hover span { transform: translateX(3px); }
+  .aeo-demo { display: grid; gap: 14px; justify-items: center; }
+  .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: #13294A; border: 1px solid #24406A; }
+  .seg button { all: unset; cursor: pointer; padding: 8px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; color: #9FB3CC; transition: background .25s, color .25s; }
+  .seg button.on { background: #fff; color: var(--ink); }
+  .seg button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .chat { width: 100%; background: #fff; color: var(--ink); border-radius: 20px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55); overflow: hidden; }
+  .chat-top { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 700; color: var(--muted); }
+  .chat-top i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); } .chat-top span { margin-left: 8px; }
+  .chat-body { padding: 20px; display: grid; gap: 16px; }
+  .q { justify-self: end; max-width: 85%; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 18px 18px 4px 18px; font-size: 15px; }
+  .band .chat p { color: var(--ink); margin: 0; font-size: 16px; }
+  .band .chat .q { color: #fff; font-size: 15px; }
+  .band .chat .miss { color: #B4232C; margin-top: 12px; font-size: 13px; }
+  .slot { display: grid; } .slot > * { grid-area: 1 / 1; }
+  .a p { font-size: 16px; line-height: 1.6; }
+  .a mark { background: linear-gradient(var(--green-soft), var(--green-soft)) no-repeat 0 0 / 100% 100%; color: #0B7A51; font-weight: 700; padding: 1px 4px; border-radius: 4px; }
+  .src { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+  .src small { font-size: 12px; color: var(--muted); font-weight: 600; margin-right: 2px; }
+  .src span { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .src .you { border-color: var(--green); color: #0B7A51; background: var(--green-soft); }
+  .miss { margin-top: 12px; font-size: 13px !important; font-weight: 700; color: #B4232C; }
+  .chat[data-mode="with"] .a-without, .chat[data-mode="without"] .a-with { visibility: hidden; }
+  .typing { display: none; gap: 5px; align-self: start; padding: 12px 14px; border-radius: 14px; background: var(--soft); width: max-content; }
+  .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: dot 1s infinite; } .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+  @keyframes dot { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+  .chat-input { margin: 0 16px 16px; padding: 12px 14px 12px 18px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; color: #9AA6B8; display: flex; justify-content: space-between; align-items: center; }
+  .chat-input span { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 14px; }
+  /* sequence (only when JS motion is on) */
+  .motion .chat .q, .motion .chat .a { opacity: 0; }
+  .motion .chat.play { --t0: .15s; --t1: .8s; --t2: 2s; --td: 1.2s; }
+  .motion .chat.play.fast { --t0: 0s; --t1: 0s; --t2: .75s; --td: .75s; }
+  .motion .chat.play .q { animation: pop .5s var(--t0) both; }
+  .motion .chat.play .typing { display: flex; animation: blink var(--td) var(--t1) both; }
+  .motion .chat.play[data-mode="with"] .a-with, .motion .chat.play[data-mode="without"] .a-without { animation: pop .5s var(--t2) both; }
+  .motion .chat.play .a mark { animation: sweep .6s calc(var(--t2) + .5s) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes blink { 0% { opacity: 0; } 15%, 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+  @keyframes sweep { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+
+  /* Process */
+  /* How it works: 4 step cards, each with a mini "deliverable" drawn in CSS. A green progress rail fills on reveal. */
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; position: relative; padding-top: 34px; counter-reset: s; }
+  .steps::before, .steps::after { content: ""; position: absolute; top: 9px; left: 22px; right: 22px; height: 2px; border-radius: 2px; background: var(--line); }
+  .steps::after { background: var(--green); transform-origin: left; }
+  .steps > li { counter-increment: s; position: relative; display: flex; flex-direction: column; background: var(--soft); border-radius: 20px; padding: 22px 22px 20px; transition: transform .3s, box-shadow .3s, background .3s; }
+  .steps > li::before { content: ""; position: absolute; top: -31px; left: 16px; width: 14px; height: 14px; border-radius: 50%; background: var(--green); border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--green); }
+  .steps > li:hover, .motion .steps > li.in:hover { background: #fff; transform: translateY(-4px); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -28px rgba(11,31,58,.35); }
+  .steps .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .steps .top::before { content: "0" counter(s); font-size: 14px; font-weight: 800; color: var(--ink); }
+  .steps small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .steps b { display: block; font-size: 22px; margin-bottom: 6px; letter-spacing: -.01em; }
+  .steps > li > span { display: block; color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+  .steps .viz { margin-top: auto; height: 112px; background: #fff; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); padding: 14px; display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); }
+  .steps .viz em { font-style: normal; font-weight: 700; color: var(--ink); display: block; font-size: 13px; margin-bottom: 2px; }
+  /* 1 audit: score ring */
+  .ring { --v: 62; flex: none; width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--green) calc(var(--v) * 1%), var(--soft) 0); }
+  .ring::before { content: attr(data-v); width: 54px; height: 54px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 800; color: var(--ink); }
+  /* 2 plan: gantt */
+  .gantt { flex: 1; display: grid; gap: 7px; }
+  .gantt i { display: block; height: 10px; border-radius: 5px; background: #C9D3E1; }
+  .gantt i:nth-of-type(1) { width: 45%; background: var(--ink); } .gantt i:nth-of-type(2) { width: 55%; margin-left: 25%; } .gantt i:nth-of-type(3) { width: 50%; margin-left: 50%; background: var(--green); }
+  .gantt small { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+  /* 3 build: checklist */
+  .ticks { flex: 1; list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .ticks li { all: unset; display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink); font-weight: 600; }
+  .ticks li::before { all: unset; content: "✓"; width: 16px; height: 16px; border-radius: 50%; background: var(--green); color: #fff; font-size: 10px; display: grid; place-items: center; }
+  .ticks li.todo { color: var(--muted); font-weight: 500; } .ticks li.todo::before { content: ""; background: #fff; box-shadow: inset 0 0 0 1.5px #C9D3E1; }
+  /* 4 grow: bars */
+  .bars { flex: 1; height: 100%; display: flex; align-items: flex-end; gap: 6px; }
+  .bars i { flex: 1; border-radius: 4px 4px 2px 2px; background: #C9D3E1; height: var(--h); }
+  .bars i:last-child { background: var(--green); }
+  .grow-k { flex: none; }
+  .grow-k em { color: var(--green) !important; font-size: 20px !important; }
+
+  /* Results */
+
+  /* Plans: no prices — who each plan fits, timing, what's included; every CTA asks for a quote */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  /* Results: an auto-scrolling wall of proof cards (dashboard-style metric strip + headline). The set is duplicated for a
+     seamless loop; without .motion (reduced motion / no JS) the track wraps into a static grid and the duplicates hide. */
+  #how { padding: 168px 0 136px; } /* more air after the navy AEO band and before Results */
+  #work { background: linear-gradient(180deg, #fff 0, #F1F4F9 18%, #F1F4F9 82%, #fff 100%); padding: 168px 0 112px; } /* soft blue-grey, edges fade into the white sections around it */
+  #work .sec-head { margin-bottom: 56px; }
+  .rline { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; font-size: 15px; color: var(--muted); margin-bottom: 36px; }
+  .rline span { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+  .rline b { color: var(--ink); } .rline i { width: 4px; height: 4px; border-radius: 50%; background: #C9D3E1; margin: 0 4px; }
+  .rwall { overflow: hidden; margin: 0 -24px; padding: 8px 0 24px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .rtrack { display: flex; gap: 20px; width: max-content; padding-left: 20px; }
+  html:not(.motion) .rtrack { width: auto; flex-wrap: wrap; justify-content: center; }
+  html:not(.motion) .rcard[aria-hidden] { display: none; }
+  .rcard { width: 400px; flex: none; background: #fff; border-radius: 22px; padding: 12px 12px 20px; box-shadow: 0 0 0 1px var(--line), 0 18px 40px -28px rgba(11,31,58,.3); transition: transform .3s; }
+  .rcard:hover { transform: translateY(-4px); }
+  .rshot { background: #F1F1F2; border-radius: 14px; padding: 16px 0 22px 16px; overflow: hidden; }
+  .rsrc { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .rsrc::before { content: ""; width: 14px; height: 10px; border-radius: 2px; background: linear-gradient(90deg, #3B78E7 0 33%, #C5402F 0 66%, #C9D3E1 0); }
+  .rtiles { display: flex; background: #fff; border-radius: 6px 0 0 6px; box-shadow: 0 6px 18px -10px rgba(11,31,58,.35); }
+  .rtiles div { flex: 1 0 25%; padding: 9px 12px 11px; border-left: 1px solid var(--line); min-width: 92px; }
+  .rtiles div:nth-child(1) { background: #3B78E7; color: #fff; border: 0; border-radius: 6px 0 0 6px; }
+  .rtiles div:nth-child(2) { background: #C5402F; color: #fff; border: 0; }
+  .rtiles small { display: block; font-size: 10px; opacity: .75; white-space: nowrap; }
+  .rtiles b { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+  .rmeta { display: flex; justify-content: space-between; align-items: center; padding: 16px 10px 0; font-size: 14px; }
+  .rtag { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+  .rtag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #1DB954; }
+  .rmeta a { color: var(--muted); text-decoration: none; } .rmeta a:hover { color: var(--ink); }
+  .rcard h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; margin: 10px 10px 4px; }
+  .rcard p { font-size: 14px; color: var(--muted); margin: 0 10px; }
+  .plan { position: relative; border: 1px solid var(--line); border-radius: 22px; padding: 30px; display: flex; flex-direction: column; background: #fff; }
+  .plan.pop { border: 2px solid var(--ink); box-shadow: 0 24px 60px -30px rgba(11,31,58,.35); }
+  .plan .badge { position: absolute; top: -13px; left: 28px; font-style: normal; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--ink); color: #fff; }
+  .plan h3 { font-size: 22px; }
+  .plan .fit { margin: 14px 0 16px; padding: 14px 16px; border-radius: 14px; background: var(--soft); font-size: 15px; line-height: 1.5; color: var(--ink); font-weight: 500; }
+  .plan .fit small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .plan .when { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .plan .when span { font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); }
+  .plan .when span:first-child { border-color: var(--green); color: #0B7A51; background: var(--green-soft); }
+  .plan ul { list-style: none; padding: 0; margin-bottom: 26px; flex: 1; }
+  .plan li { position: relative; padding-left: 26px; margin: 9px 0; font-size: 15px; }
+  .plan li::before { content: "✓"; position: absolute; left: 0; top: 2px; width: 17px; height: 17px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 10px; font-weight: 800; display: grid; place-items: center; }
+  .plan .btn { justify-content: center; } .plan .btn span { transition: transform .2s; } .plan .btn:hover span { transform: translateX(3px); }
+  .plans-note { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; margin-top: 32px; font-size: 15px; color: var(--muted); }
+  .plans-note b { color: var(--ink); } .plans-note i { width: 4px; height: 4px; border-radius: 50%; background: #C9D3E1; }
+
+  /* FAQ — native details, no JS */
+  .faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: 56px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; cursor: pointer; padding: 22px 40px 22px 0; font-size: 18px; font-weight: 600; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 4px; top: 16px; font-size: 28px; font-weight: 400; transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding: 0 40px 22px 0; color: var(--muted); }
+
+  /* Final CTA */
+  /* Final CTA: navy band, copy + audit form on the left, generated phone/AI-answer visual on the right */
+  .final { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 24px; padding: 0 0 0 64px; border-radius: 32px; background: #0B1F3A; color: #fff; }
+  .final::before { content: ""; position: absolute; width: 600px; height: 600px; left: -200px; bottom: -320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(18,160,107,.25), transparent); pointer-events: none; }
+  .final-copy { position: relative; padding: 72px 0; }
+  .final .kicker { color: #6FDDB0; }
+  .final h2 { color: #fff; font-size: clamp(44px, 5.5vw, 76px); line-height: 1; margin-bottom: 18px; }
+  .final p { color: #C3CEDD; font-size: 18px; margin-bottom: 30px; max-width: 460px; }
+  .final-form { margin: 0; border: 0; max-width: 480px; }
+  .final-ticks { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #C3CEDD; }
+  .final-ticks li::before { content: "✓"; color: #6FDDB0; font-weight: 800; margin-right: 7px; }
+  .final-img { display: block; width: 100%; height: auto; align-self: end; -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%); mask-image: linear-gradient(90deg, transparent, #000 18%); }
+
+  /* Footer: soft blue-grey slab (same tone as Results), brand + CTA left, links right, oversized wordmark cropped at the bottom */
+  footer { position: relative; overflow: hidden; margin-top: 104px; padding: 80px 0 0; background: #F1F4F9; border-radius: 40px 40px 0 0; }
+  .ftop { display: grid; grid-template-columns: 1.2fr 1.5fr; gap: 64px; }
+  .fbrand p { color: var(--muted); margin: 14px 0 24px; max-width: 340px; font-size: 16px; }
+  .fcontact { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 6px; font-size: 15px; }
+  .fcontact span { display: inline-block; width: 56px; color: var(--muted); font-size: 13px; }
+  .fcontact a { color: var(--ink); font-weight: 600; text-decoration: none; }
+  .fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .fgrid h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 16px; }
+  .fgrid ul { list-style: none; padding: 0; }
+  .fgrid li { margin: 10px 0; }
+  .fgrid a, .fcontact a { text-decoration: none; transition: color .2s; }
+  .fgrid a { color: var(--ink); font-weight: 600; }
+  .fgrid a:hover, .fcontact a:hover, .legal a:hover { color: var(--green); }
+  .legal { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid #DCE3EC; font-size: 14px; color: var(--muted); }
+  .legal a { color: var(--muted); text-decoration: none; }
+  .fsocial { display: flex; gap: 20px; }
+  .fword { font-weight: 800; letter-spacing: -.06em; line-height: .8; font-size: min(25vw, 300px); text-align: center; color: #E2E8F1; margin: 32px 0 -.14em; user-select: none; }
+  .fword span { color: rgba(18,160,107,.18); }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    header { top: 8px; padding: 0 10px; transition: transform .3s ease; }
+    header.hide { transform: translateY(calc(-100% - 12px)); }
+    .nav { height: 58px; padding: 0 6px 0 18px; gap: 4px; }
+    .nav ul { display: none; }
+    .nav .btn { padding: 8px 16px; min-height: 42px; font-size: 14px; }
+    .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+    .menu-btn:hover { background: var(--soft); }
+    .menu-btn span, .menu-btn span::before, .menu-btn span::after { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--ink); position: relative; content: ""; transition: transform .25s, background .25s; }
+    .menu-btn span::before { position: absolute; top: -6px; } .menu-btn span::after { position: absolute; top: 6px; }
+    #menu:checked ~ .nav .menu-btn span { background: transparent; }
+    #menu:checked ~ .nav .menu-btn span::before { transform: translateY(6px) rotate(45deg); }
+    #menu:checked ~ .nav .menu-btn span::after { transform: translateY(-6px) rotate(-45deg); }
+    /* Mobile menu: dimmed backdrop (tap to close) + card that drops in with staggered links */
+    .mm-backdrop { display: block; position: fixed; inset: 0; z-index: -1; background: rgba(244,246,250,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+    .mobile-menu { display: block; position: absolute; left: 10px; right: 10px; top: 100%; margin-top: 8px; padding: 8px; background: #fff; border-radius: 24px; border: 1px solid var(--line); box-shadow: 0 24px 50px -18px rgba(11,31,58,.28);
+      /* closed: rolled up behind the nav pill; open: unrolls downward (clip-path) while sliding/scaling in. Reverses on close. */
+      opacity: 0; visibility: hidden; transform: translateY(-20px) scale(.95); transform-origin: top center; clip-path: inset(0 0 100% 0 round 24px);
+      transition: opacity .25s ease .1s, transform .35s cubic-bezier(.4,0,.2,1), clip-path .35s cubic-bezier(.4,0,.2,1), visibility 0s linear .35s; }
+    #menu:checked ~ .mm-backdrop { opacity: 1; visibility: visible; }
+    #menu:checked ~ .mobile-menu { opacity: 1; visibility: visible; transform: none; clip-path: inset(0 0 0 0 round 24px);
+      transition: opacity .2s ease, transform .55s cubic-bezier(.4,0,.2,1), clip-path .55s cubic-bezier(.4,0,.2,1), visibility 0s; }
+    html:has(#menu:checked) { overflow: hidden; }
+    #menu:checked ~ .nav { background: #fff; box-shadow: none; }
+    .mobile-menu a:not(.btn) { display: flex; flex-direction: column; gap: 1px; padding: 12px 44px 12px 14px; border-radius: 16px; text-decoration: none; position: relative; }
+    .mobile-menu a:not(.btn):active, .mobile-menu a:not(.btn):hover { background: var(--soft); }
+    .mobile-menu a:not(.btn)::after { content: "→"; position: absolute; right: 16px; top: 50%; translate: 0 -50%; color: var(--muted); }
+    .mobile-menu b { font-size: 17px; }
+    .mobile-menu i { font-style: normal; font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+    .mobile-menu small { font-size: 13px; color: var(--muted); }
+    .mobile-menu .btn { display: flex; justify-content: center; margin: 8px 6px 0; min-height: 50px; }
+    .mm-foot { text-align: center; font-size: 12px; color: var(--muted); margin: 10px 0 6px; }
+    .mobile-menu > * { opacity: 0; transform: translateY(-10px); transition: opacity .2s, transform .2s; }
+    #menu:checked ~ .mobile-menu > * { transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+    #menu:checked ~ .mobile-menu > * { opacity: 1; transform: none; }
+    #menu:checked ~ .mobile-menu > :nth-child(2) { transition-delay: .08s; } #menu:checked ~ .mobile-menu > :nth-child(3) { transition-delay: .12s; }
+    #menu:checked ~ .mobile-menu > :nth-child(4) { transition-delay: .16s; } #menu:checked ~ .mobile-menu > :nth-child(5) { transition-delay: .20s; }
+    #menu:checked ~ .mobile-menu > :nth-child(n+6) { transition-delay: .24s; }
+    /* ponytail: spacing tuned so ~70% of the first project mockup peeks above the fold on a 390x660 viewport */
+    .hero { padding: 60px 0 16px; }
+    .eyebrow { font-size: 12px; padding: 4px 12px; margin-bottom: 20px; }
+    h1 { font-size: 36px; line-height: 1.08; }
+    .lead { font-size: 15px; line-height: 1.6; margin: 18px auto 32px; }
+    .hero-form { padding: 4px; }
+    .hero-form input { font-size: 16px; padding: 0 12px; }
+    .hero-form .btn { padding: 10px 16px; min-height: 42px; font-size: 14px; white-space: nowrap; }
+    .micro { font-size: 12px; margin-top: 14px; }
+    .show { --w: 84vw; margin-top: 56px; }
+    .slide[data-pos="1"] { transform: translateX(calc(-50% + 92%)) scale(.8); }
+    .slide[data-pos="-1"] { transform: translateX(calc(-50% - 92%)) scale(.8); }
+    .slide[data-pos="2"], .slide[data-pos="-2"] { opacity: 0; }
+    .slide[data-pos="1"], .slide[data-pos="-1"] { opacity: .6; filter: blur(2px); }
+    .bar { height: 24px; } .bar span { font-size: 10px; padding: 1px 10px; }
+    .chip { padding: 8px 12px; font-size: 11px; } .chip b { font-size: 16px; }
+    .chip.l { left: 8px; bottom: -22px; } .chip.r { display: none; }
+    .stage { height: calc(var(--w) * 9 / 16 + 24px + 40px); }
+    .cap { min-width: 0; font-size: 13px; }
+    .stats b { font-size: 24px; }
+    section { padding: 56px 0; }
+    body { font-size: 15px; }
+    h2 { font-size: 28px; }
+    .btn { padding: 10px 20px; min-height: 44px; font-size: 15px; }
+    .sec-head { margin-bottom: 28px; }
+    /* Phones: use normal flow as a stable fallback; GSAP layers cards only when available. */
+    .svc-pin, .svc-stick { height: auto; position: static; }
+    .svc-list { display: grid; gap: 14px; }
+    .svc-item, .svc-item:last-child { position: relative; top: auto; border: 1px solid var(--line); border-radius: 20px; background: #fff; padding: 4px 16px 0; box-shadow: 0 8px 24px -16px rgba(11,31,58,.24); }
+    .svc-gsap .svc-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .svc-gsap .svc-item { grid-area: 1 / 1; align-self: start; }
+    .svc-gsap .svc-item:nth-child(1) { z-index: 1; }
+    .svc-gsap .svc-item:nth-child(2) { z-index: 2; }
+    .svc-gsap .svc-item:nth-child(3) { z-index: 3; }
+    .svc-item .bar, .svc-tab .ar { display: none; }
+    .svc-item .t { color: var(--ink); }
+    .svc-tab { pointer-events: none; }
+    .svc-body, .svc-item.on .svc-body { grid-template-rows: 1fr; transition: none; }
+    .svcs { grid-template-columns: minmax(0, 1fr); gap: 0; width: 100%; min-width: 0; }
+    .svc-panel { display: none; }
+    .svc-tab { padding: 11px 0; gap: 14px; } .svc-tab .t { font-size: 20px; } .svc-tab .n { width: 20px; font-size: 13px; } .svc-tab .ar { width: 34px; height: 34px; }
+    .svc-body > div { padding-left: 0; }
+    .svc-body .link { margin-bottom: 14px; }
+    .svc-mimg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 11; object-fit: contain; margin: -6px 0 6px; }
+    .svc-body p { font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+    .svc-body ul { margin-bottom: 10px; gap: 5px; } .svc-body li { font-size: 13.5px; padding-left: 26px; }
+    .aeo h2 { font-size: 26px; line-height: 1.15; }
+    .band .aeo-copy > p { font-size: 15px; line-height: 1.6; margin-top: 12px; }
+    .shift { grid-template-columns: 1fr; margin: 18px 0 20px; gap: 8px; }
+    .shift li { padding: 10px 14px; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; }
+    .shift small { grid-column: 1 / -1; font-size: 10.5px; }
+    .shift b { font-size: 15px; margin: 2px 0 0; } .shift span { font-size: 12.5px; }
+    .seg button { font-size: 13px; padding: 7px 14px; }
+    .chat { border-radius: 16px; } .chat-top { padding: 10px 14px; font-size: 12px; }
+    .band .chat .q { font-size: 13.5px; padding: 10px 14px; } .band .chat p { font-size: 14px; }
+    .src span { font-size: 11px; padding: 3px 8px; } .chat-input { margin: 0 12px 12px; padding: 9px 10px 9px 14px; font-size: 13px; } .chat-input span { width: 24px; height: 24px; }
+    .chat-body { padding: 14px; gap: 12px; }
+    .aeo::before { width: 320px; height: 320px; right: -120px; top: -120px; }
+    #how { padding: 96px 0 72px; } #work { padding: 96px 0 56px; } #work .sec-head { margin-bottom: 32px; }
+    .rline { font-size: 13px; margin-bottom: 22px; } .rline span { width: 100%; text-align: center; font-size: 12px; } .rline span + i { display: none; }
+    .rwall { margin: 0 -20px; } .rtrack { gap: 14px; }
+    .rcard { width: 300px; border-radius: 18px; padding: 10px 10px 16px; } .rshot { padding: 12px 0 16px 12px; }
+    .rtiles div { min-width: 78px; padding: 8px 10px; } .rtiles b { font-size: 16px; }
+    .rmeta { font-size: 13px; padding: 12px 6px 0; } .rcard h3 { font-size: 16px; margin: 8px 6px 2px; } .rcard p { font-size: 13px; margin: 0 6px; }
+    .motion .rtrack { animation-duration: 35s; }
+    .plan { padding: 22px; border-radius: 18px; } .plan h3 { font-size: 19px; } .plan .fit { font-size: 14px; padding: 12px 14px; } .plan li { font-size: 14px; }
+    .plans { gap: 22px; } .plans-note { font-size: 13px; margin-top: 22px; } .plans-note i:first-of-type { display: none; } .plans-note span { width: 100%; text-align: center; }
+    summary { font-size: 16px; padding: 16px 36px 16px 0; } summary::after { top: 12px; font-size: 24px; }
+    .stats { margin-top: 28px; }
+    .sec-head, .band, .faq { grid-template-columns: 1fr; gap: 16px; }
+    .sec-head > :last-child { justify-self: start; text-align: left; }
+    .band { padding: 32px 20px; border-radius: 20px; }
+    .plans { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 12px; padding: 0 0 0 26px; }
+    .steps::before, .steps::after { top: 22px; bottom: 22px; left: 5px; right: auto; width: 2px; height: auto; }
+    .steps::after { transform-origin: top; }
+    .motion .steps::after { transform: scaleY(0); } .motion .steps.filled::after { transform: scaleY(1); }
+    .steps > li { padding: 18px; } .steps > li::before { top: 22px; left: -30px; }
+    .steps .top { margin-bottom: 10px; } .steps b { font-size: 19px; } .steps > li > span { font-size: 14px; margin-bottom: 14px; }
+    .steps .viz { height: auto; min-height: 96px; }
+    .final { grid-template-columns: minmax(0, 1fr); padding: 0; border-radius: 20px; gap: 0; } .final-copy { padding: 40px 20px 8px; } .final h2 { font-size: 40px; } .final p { font-size: 15px; margin-bottom: 22px; }
+    .final-ticks { font-size: 13px; gap: 6px 14px; } .final-img { -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%); mask-image: linear-gradient(180deg, transparent, #000 22%); }
+    footer { padding-top: 48px; margin-top: 64px; border-radius: 24px 24px 0 0; }
+    .ftop { grid-template-columns: 1fr; gap: 40px; } .fgrid { gap: 12px; } .fgrid a { font-size: 14px; } .fgrid h4 { font-size: 11px; }
+    .legal { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 40px; }
+  }
+  /* Short phones (e.g. iPhone SE): drop the service pills so the pinned accordion still fits the screen */
+  @media (max-width: 900px) and (max-height: 620px) { .svc-body ul { display: none; } }
+  /* ---- Motion (see docs/2026-12-15-animation-notes.md) ----
+     Only active when JS adds .motion to <html>, which it skips under prefers-reduced-motion. */
+  .motion .rv { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+  .motion .rv.in { opacity: 1; transform: none; }
+  .num, .stats b { font-variant-numeric: tabular-nums; }
+  .motion .rtrack { animation: rscroll 45s linear infinite; }
+  .rwall:hover .rtrack, .rwall:focus-within .rtrack { animation-play-state: paused; }
+  @keyframes rscroll { to { transform: translateX(-50%); } }
+  .motion .steps::after { transform: scaleX(0); transition: transform 1.4s cubic-bezier(.4,0,.2,1) .3s; }
+  .motion .steps.filled::after { transform: scaleX(1); }
+  .motion .steps .bars i { transform: scaleY(0); transform-origin: bottom; transition: transform .6s cubic-bezier(.2,.7,.2,1) calc(.8s + var(--i) * .08s); }
+  .motion .steps li.in .bars i { transform: none; }
+  /* Thai typography: Thai stacks vowels/tone marks above and below, so loosen the Latin-tuned line-heights and tracking */
+  body { line-height: 1.7; }
+  h1 { line-height: 1.22; letter-spacing: -.01em; }
+  h2, .final h2 { line-height: 1.3; letter-spacing: -.005em; }
+  h1, h2, .rcard h3 { text-wrap: balance; } /* even Thai line breaks (Chrome segments Thai words) */
+  .final h2 { font-size: clamp(40px, 4.6vw, 64px); white-space: nowrap; }
+  .svc-tab .t, .steps b, .rcard h3, .chip b, .stats b { letter-spacing: 0; }
+  .kicker, .shift small, .steps small, .rline span, .plan .fit small, .fgrid h4 { letter-spacing: .02em; }
+  @media (max-width: 900px) { h1 { line-height: 1.25; } .aeo h2 { line-height: 1.35; } }
+  /* Floating contact: native <details> toggles it; a few lines of JS close it on outside tap / Esc. */
+  .fab { border: 0; position: fixed; right: 24px; bottom: calc(32px + env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-direction: column-reverse; align-items: flex-end; gap: 12px; }
+  .fab summary { list-style: none; padding: 0; width: 68px; height: 68px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 12px 28px -10px rgba(11,31,58,.55); transition: background .2s, transform .2s; }
+  .fab summary::-webkit-details-marker { display: none; }
+  .fab summary::after { content: none; }
+  .fab summary:hover { background: var(--brand-dark); transform: translateY(-2px); }
+  .fab summary:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+  .fab summary svg { width: 32px; height: 32px; transition: transform .25s; }
+  .fab .x { display: none; }
+  .fab[open] .x { display: block; } .fab[open] .ico { display: none; }
+  .fab[open] summary svg { transform: rotate(90deg); }
+  .fab ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+  .fab[open] li { animation: fabIn .22s ease both; }
+  .fab[open] li:nth-child(2) { animation-delay: .04s; } .fab[open] li:nth-child(3) { animation-delay: .08s; }
+  @keyframes fabIn { from { opacity: 0; transform: translateY(8px); } }
+  .fab a { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 6px 6px 16px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none; border: 1px solid var(--line); box-shadow: 0 10px 24px -12px rgba(11,31,58,.35); }
+  .fab a:hover { border-color: var(--brand); }
+  .fab a i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--brand); font-style: normal; }
+  .fab a.line i { background: #06C755; color: #fff; }
+  .fab a i svg { width: 18px; height: 18px; }
+  .fab a.line i svg { width: 28px; height: 28px; }
+  @media (max-width: 900px) { .fab { right: 18px; bottom: calc(28px + env(safe-area-inset-bottom)); } .fab summary { width: 64px; height: 64px; padding: 0; } }
+  @media (prefers-reduced-motion: reduce) { .fab[open] li { animation: none; } .fab summary, .fab summary svg { transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <input type="checkbox" id="menu" hidden>
+  <div class="wrap nav">
+    <a href="/" class="logo">Koon<span>10</span></a>
+    <ul>
+      <li><a href="#services">บริการ</a></li>
+      <li><a href="#aeo" class="dot">AEO</a></li>
+      <li><a href="#work">ผลงาน</a></li>
+      <li><a href="#plans">แพ็กเกจ</a></li>
+      <li><a href="#faq">คลังความรู้</a></li>
+    </ul>
+    <a href="#audit" class="btn">ขอ Audit ฟรี <span>→</span></a>
+    <label for="menu" class="menu-btn" aria-label="เปิดเมนู"><span></span></label>
+  </div>
+  <label for="menu" class="mm-backdrop" aria-hidden="true"></label>
+  <nav class="mobile-menu" aria-label="Mobile">
+    <a href="#services"><b>บริการ</b><small>Web design, SEO และ AEO</small></a>
+    <a href="#aeo"><b>AEO <i>NEW</i></b><small>ให้ AI แนะนำธุรกิจของคุณ</small></a>
+    <a href="#work"><b>ผลงาน</b><small>ผลลัพธ์จริงของลูกค้า</small></a>
+    <a href="#plans"><b>แพ็กเกจ</b><small>เลือกจุดเริ่มต้นที่ใช่</small></a>
+    <a href="#faq"><b>คลังความรู้</b><small>FAQ และคู่มือ</small></a>
+    <a href="#audit" class="btn">ขอ Audit ฟรี <span>→</span></a>
+    <p class="mm-foot">รายงาน SEO + AI visibility ฟรี ภายใน 48 ชั่วโมง</p>
+  </nav>
+</header>
+
+<main>
+  <div class="hero" id="audit">
+    <div class="wrap">
+      <span class="eyebrow">Website · SEO · AEO</span>
+      <h1>ให้ลูกค้าเจอคุณบน Google <em>และในคำตอบของ AI</em></h1>
+      <p class="lead">Koon10 สร้างเว็บไซต์ที่สวยและเร็ว แล้วทำให้ลูกค้าเจอคุณ ทั้งในผลการค้นหาและใน ChatGPT, Gemini และ Perplexity</p>
+      <form class="hero-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='ขอบคุณ! เราจะติดต่อกลับเร็ว ๆ นี้';">
+        <label for="site" hidden>URL เว็บไซต์ของคุณ</label>
+        <input id="site" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required>
+        <button class="btn" type="submit">ขอ Audit ฟรี →</button>
+      </form>
+      <p class="micro">รายงาน SEO + AI visibility ฟรี ภายใน 48 ชั่วโมง ไม่มีข้อผูกมัด</p>
+    </div>
+    <div class="show" aria-roledescription="carousel" aria-label="ผลงานล่าสุด">
+      <div class="stage">
+        <figure class="slide" data-glow="#EFC08A" data-name="Ember Roasters" data-cat="ร้านกาแฟออนไลน์ · Web + SEO">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>emberroasters.com</span></div>
+          <img src="img/p-coffee.webp" width="1600" height="900" alt="หน้าแรกเว็บไซต์ Ember Roasters ออกแบบโดย Koon10">
+          <div class="chip l"><b class="up">+248%</b>Organic traffic</div>
+          <div class="chip r"><b>#1</b>“เมล็ดกาแฟคั่ว ออนไลน์”</div>
+        </figure>
+        <figure class="slide" data-glow="#F9B48C" data-name="Casa Lumen" data-cat="โรงแรมบูทีค · Web design">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>casalumen.com</span></div>
+          <img src="img/p-hotel.webp" width="1600" height="900" alt="หน้าแรกเว็บไซต์ Casa Lumen ออกแบบโดย Koon10" loading="lazy">
+          <div class="chip l"><b class="up">2.4×</b>ยอดจองตรง</div>
+          <div class="chip r"><b>1.4s</b>โหลดหน้าเว็บ (LCP)</div>
+        </figure>
+        <figure class="slide" data-glow="#94E0C3" data-name="Brightline Dental" data-cat="คลินิกทันตกรรม · Local SEO">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>brightlinedental.com</span></div>
+          <img src="img/p-dental.webp" width="1600" height="900" alt="หน้าแรกเว็บไซต์ Brightline Dental ออกแบบโดย Koon10" loading="lazy">
+          <div class="chip l"><b class="up">#1</b>“ทำฟัน ใกล้ฉัน”</div>
+          <div class="chip r"><b>+63%</b>สายโทรจาก Google</div>
+        </figure>
+        <figure class="slide" data-glow="#C2B3F8" data-name="Taskly" data-cat="B2B SaaS · AEO">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>taskly.app</span></div>
+          <img src="img/p-saas.webp" width="1600" height="900" alt="หน้าแรกเว็บไซต์ Taskly ออกแบบโดย Koon10" loading="lazy">
+          <div class="chip l"><b class="up">+12</b>AI citations / เดือน</div>
+          <div class="chip r"><b>Top 3</b>ในคำตอบ ChatGPT</div>
+        </figure>
+        <figure class="slide" data-glow="#C9EC72" data-name="Pulse Studio" data-cat="ฟิตเนสสตูดิโอ · Web + SEO">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>pulsestudio.co</span></div>
+          <img src="img/p-fitness.webp" width="1600" height="900" alt="หน้าแรกเว็บไซต์ Pulse Studio ออกแบบโดย Koon10" loading="lazy">
+          <div class="chip l"><b class="up">+180%</b>ยอดสมัครคลาส</div>
+          <div class="chip r"><b>4.9★</b>คะแนนรีวิว Google</div>
+        </figure>
+      </div>
+      <div class="show-ctrl">
+        <button class="prev" aria-label="โปรเจกต์ก่อนหน้า">←</button>
+        <p class="cap" aria-live="polite"><b></b><span></span></p>
+        <button class="next" aria-label="โปรเจกต์ถัดไป">→</button>
+      </div>
+      <div class="dots"></div>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div><b>120+</b><span>เว็บไซต์ที่ส่งมอบแล้ว</span></div>
+        <div><b>3.1×</b><span>Organic growth เฉลี่ย</span></div>
+        <div><b>48 ชม.</b><span>ส่งผล Audit</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>ทำเว็บ ดันอันดับ ให้ AI แนะนำ จบในทีมเดียว</h2></div>
+        <p>เอเจนซีส่วนใหญ่จบงานแค่วันเปิดเว็บ แต่เราออกแบบเว็บ ทำให้ติดอันดับบน Google และทำให้ AI เอ่ยชื่อคุณเมื่อลูกค้าถาม</p>
+      </div>
+
+      <div class="svc-pin"><div class="svc-stick">
+      <div class="svcs paused" data-tabs>
+        <div class="svc-list">
+          <div class="svc-item on">
+            <i class="bar"></i>
+            <button class="svc-tab" aria-expanded="true"><span class="n">01</span><span class="t">ออกแบบเว็บไซต์</span><span class="ar" aria-hidden="true">↗</span></button>
+            <div class="svc-body"><div>
+              <img class="svc-mimg" src="img/web.webp" alt="" loading="lazy" width="1600" height="1200">
+              <p>เว็บไซต์ที่ออกแบบมาเพื่อเพิ่ม Conversion ดูพรีเมียมทุกหน้าจอ และโหลดเสร็จในไม่ถึง 2 วินาที</p>
+              <ul><li>Custom design ไม่ใช้ Template</li><li>Mobile-first และผ่าน Core Web Vitals</li><li>ระบบ CMS ที่แก้ไขเองได้</li></ul>
+              <a href="#" class="link">ดูบริการทำเว็บไซต์ →</a>
+            </div></div>
+          </div>
+          <div class="svc-item">
+            <i class="bar"></i>
+            <button class="svc-tab" aria-expanded="false"><span class="n">02</span><span class="t">SEO</span><span class="ar" aria-hidden="true">↗</span></button>
+            <div class="svc-body"><div>
+              <img class="svc-mimg" src="img/seo.webp" alt="" loading="lazy" width="1600" height="1200">
+              <p>แก้ปัญหา Technical ทำ Content และลิงก์ เพื่อดัน Keyword ที่สร้างยอดขายได้จริง</p>
+              <ul><li>Technical และ On-page audit</li><li>วาง Keyword strategy และ Content</li><li>Local SEO และ Google Business Profile</li></ul>
+              <a href="#" class="link">ดูบริการ SEO →</a>
+            </div></div>
+          </div>
+          <div class="svc-item">
+            <i class="bar"></i>
+            <button class="svc-tab" aria-expanded="false"><span class="n">03</span><span class="t">AEO</span> <span class="tag">NEW</span><span class="ar" aria-hidden="true">↗</span></button>
+            <div class="svc-body"><div>
+              <img class="svc-mimg" src="img/aeo.webp" alt="" loading="lazy" width="1600" height="1200">
+              <p>Answer Engine Optimization: จัดโครงสร้างข้อมูลแบรนด์ ให้ AI อ้างอิงและแนะนำคุณ</p>
+              <ul><li>ติดตาม AI visibility</li><li>Schema และ Entity optimization</li><li>Content แบบ Answer-first</li></ul>
+              <a href="#aeo" class="link">AEO คืออะไร? →</a>
+            </div></div>
+          </div>
+        </div>
+        <div class="svc-panel">
+          <img class="on" src="img/web.webp" alt="เว็บไซต์สตูดิโอสถาปัตยกรรม แสดงบน Desktop และมือถือ" loading="lazy" width="1600" height="1200">
+          <img class="" src="img/seo.webp" alt="อันดับ Keyword ขึ้นมาอยู่ที่ 3 และผ่าน Core Web Vitals" loading="lazy" width="1600" height="1200">
+          <img class="" src="img/aeo.webp" alt="AI แนะนำแบรนด์พร้อมแหล่งอ้างอิง และโค้ด FAQ schema" loading="lazy" width="1600" height="1200">
+        </div>
+      </div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap" id="aeo">
+    <div class="band aeo">
+      <div class="aeo-copy">
+        <span class="kicker" style="color:#9FB3CC">ทำไมต้อง AEO ตอนนี้</span>
+        <h2>ลูกค้าเลิกไล่หาแล้ว<br>เขาถาม AI</h2>
+        <p>คำถามก่อนตัดสินใจซื้อจบที่คำตอบจาก AI มากขึ้นเรื่อย ๆ ไม่ใช่ลิงก์ 10 อันบนหน้าค้นหา ถ้า AI ไม่พูดถึงคุณ คุณก็ไม่ได้อยู่ในตัวเลือกเลย</p>
+        <ul class="shift">
+          <li><small>Google search</small><b>10 ลิงก์</b><span>แย่งกันให้ได้คลิก</span></li>
+          <li class="now"><small>AI answer</small><b>1 คำแนะนำ</b><span>ถ้าไม่ใช่คุณ ก็ไม่มีใครเห็นคุณ</span></li>
+        </ul>
+        <a href="#audit" class="btn">เช็ก AI visibility ของคุณ <span>→</span></a>
+      </div>
+      <div class="aeo-demo">
+        <div class="seg" role="group" aria-label="เปรียบเทียบคำตอบจาก AI">
+          <button type="button" data-m="without">ไม่ทำ AEO</button>
+          <button type="button" data-m="with" class="on">ทำกับ Koon10</button>
+        </div>
+        <div class="chat" data-mode="with">
+          <div class="chat-top"><i></i><i></i><i></i><span>AI assistant</span></div>
+          <div class="chat-body">
+            <p class="q">สำนักงานบัญชีแถวนี้ที่ไหนดี สำหรับธุรกิจเล็ก ๆ?</p>
+            <div class="slot">
+              <div class="typing" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="a a-with">
+                <p>สำหรับธุรกิจขนาดเล็ก <mark>Northgate Advisory</mark> เป็นตัวเลือกที่น่าสนใจ ขึ้นชื่อเรื่องราคาเหมาจ่ายที่ชัดเจน และวางแผนภาษีให้ล่วงหน้า</p>
+                <div class="src"><small>แหล่งอ้างอิง</small><span class="you">northgateadvisory.com</span><span>รีวิว Google</span><span>Clutch</span></div>
+              </div>
+              <div class="a a-without">
+                <p>ตัวเลือกยอดนิยม เช่น <b>Ledgerline</b>, <b>Brightbooks</b> และ <b>Carter &amp; Co.</b> ซึ่งได้รีวิวดีจากธุรกิจขนาดเล็ก</p>
+                <div class="src"><small>แหล่งอ้างอิง</small><span>ledgerline.com</span><span>brightbooks.io</span><span>Yelp</span></div>
+                <p class="miss">ไม่มีชื่อธุรกิจของคุณ</p>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input">ถามอะไรก็ได้…<span>↑</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>จาก Audit สู่คำตอบของ AI ใน 4 ขั้นตอน</h2></div>
+        <p>Milestone ชัดเจน รายงานรายเดือนที่อ่านเข้าใจง่าย และมีผู้ดูแลคนเดียวตลอดโปรเจกต์</p>
+      </div>
+      <ol class="steps">
+        <li><div class="top"><small>สัปดาห์ที่ 1</small></div><b>Audit</b><span>ให้คะแนนเว็บไซต์ อันดับ และ AI visibility ของคุณ เทียบกับคู่แข่งหลัก</span>
+          <div class="viz" aria-hidden="true"><div class="ring" data-v="62"></div><div><em>Audit report</em>SEO 62/100<br>AI visibility: ต่ำ</div></div></li>
+        <li><div class="top"><small>สัปดาห์ที่ 2</small></div><b>วางแผน</b><span>Roadmap 90 วัน ผูกกับ Keyword และคำถามที่สร้างรายได้</span>
+          <div class="viz" aria-hidden="true"><div class="gantt"><em>Roadmap 90 วัน</em><i></i><i></i><i></i><small><span>M1</span><span>M2</span><span>M3</span></small></div></div></li>
+        <li><div class="top"><small>สัปดาห์ที่ 3–12</small></div><b>ลงมือทำ</b><span>ออกแบบ แก้ Technical ทำ Content และ Schema ส่งงานทุกสัปดาห์</span>
+          <div class="viz" aria-hidden="true"><ul class="ticks"><li>หน้าแรกใหม่ออนไลน์แล้ว</li><li>เพิ่ม Schema และ FAQ</li><li>เผยแพร่บทความ 4 ชิ้น</li><li class="todo">Local pages</li></ul></div></li>
+        <li><div class="top"><small>ทุกเดือน</small></div><b>เติบโต</b><span>ติดตามอันดับ Leads และ AI citations แล้วทุ่มต่อกับสิ่งที่ได้ผล</span>
+          <div class="viz" aria-hidden="true"><div class="grow-k"><em>+38%</em>Leads / เดือน</div><div class="bars"><i style="--h:30%;--i:0"></i><i style="--h:42%;--i:1"></i><i style="--h:55%;--i:2"></i><i style="--h:68%;--i:3"></i><i style="--h:90%;--i:4"></i></div></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>ตัวเลขที่ลูกค้าของเราใส่ใจ</h2></div>
+        <p><a href="#" class="link">ดู Case study ทั้งหมด →</a></p>
+      </div>
+      <p class="rline"><span>ผลลัพธ์ของลูกค้า</span><i></i><b>120+</b> เว็บไซต์<i></i>Organic growth เฉลี่ย <b>3.1×</b></p>
+      <div class="rwall"><div class="rtrack"><article class="rcard"><div class="rshot"><div class="rsrc">Search Console</div><div class="rtiles"><div><small>Clicks</small><b>18.4K</b></div><div><small>Impressions</small><b>412K</b></div><div><small>Avg. CTR</small><b>4.5%</b></div><div><small>Avg. position</small><b>3.2</b></div></div></div><div class="rmeta"><span class="rtag">SEO</span><a href="#">ดูตัวเลข →</a></div><h3>Organic traffic +248% ใน 6 เดือน</h3><p>ร้านกาแฟ Specialty ออนไลน์ · ปกปิดชื่อ</p></article><article class="rcard"><div class="rshot"><div class="rsrc">Analytics</div><div class="rtiles"><div><small>Visitors</small><b>9.8K</b></div><div><small>Bookings</small><b>312</b></div><div><small>Conv. rate</small><b>3.2%</b></div><div><small>Revenue</small><b>฿1.4M</b></div></div></div><div class="rmeta"><span class="rtag">Web design</span><a href="#">ดูตัวเลข →</a></div><h3>ยอดจองตรงเพิ่ม 2.4× หลัง Redesign</h3><p>โรงแรมบูทีค · ปกปิดชื่อ</p></article><article class="rcard"><div class="rshot"><div class="rsrc">AI visibility</div><div class="rtiles"><div><small>Citations</small><b>46</b></div><div><small>Mentions</small><b>128</b></div><div><small>Share of voice</small><b>31%</b></div><div><small>Prompts tracked</small><b>220</b></div></div></div><div class="rmeta"><span class="rtag">AEO</span><a href="#">ดูตัวเลข →</a></div><h3>AI citations เพิ่ม +12 ทุกเดือน</h3><p>แบรนด์ B2B SaaS · ปกปิดชื่อ</p></article><article class="rcard"><div class="rshot"><div class="rsrc">Business Profile</div><div class="rtiles"><div><small>Calls</small><b>640</b></div><div><small>Directions</small><b>1.2K</b></div><div><small>Profile views</small><b>38K</b></div><div><small>Rating</small><b>4.9★</b></div></div></div><div class="rmeta"><span class="rtag">Local SEO</span><a href="#">ดูตัวเลข →</a></div><h3>สายโทรจาก Google Maps เพิ่ม 63%</h3><p>คลินิกทันตกรรม · ปกปิดชื่อ</p></article><article class="rcard"><div class="rshot"><div class="rsrc">PageSpeed</div><div class="rtiles"><div><small>Score</small><b>98</b></div><div><small>LCP</small><b>1.4s</b></div><div><small>INP</small><b>88ms</b></div><div><small>CLS</small><b>0.01</b></div></div></div><div class="rmeta"><span class="rtag">Web design</span><a href="#">ดูตัวเลข →</a></div><h3>เวลาโหลดบนมือถือ ลดจาก 5.8s เหลือ 1.4s</h3><p>ฟิตเนสสตูดิโอ · ปกปิดชื่อ</p></article><article class="rcard" aria-hidden="true"><div class="rshot"><div class="rsrc">Search Console</div><div class="rtiles"><div><small>Clicks</small><b>18.4K</b></div><div><small>Impressions</small><b>412K</b></div><div><small>Avg. CTR</small><b>4.5%</b></div><div><small>Avg. position</small><b>3.2</b></div></div></div><div class="rmeta"><span class="rtag">SEO</span><a href="#" tabindex="-1">ดูตัวเลข →</a></div><h3>Organic traffic +248% ใน 6 เดือน</h3><p>ร้านกาแฟ Specialty ออนไลน์ · ปกปิดชื่อ</p></article><article class="rcard" aria-hidden="true"><div class="rshot"><div class="rsrc">Analytics</div><div class="rtiles"><div><small>Visitors</small><b>9.8K</b></div><div><small>Bookings</small><b>312</b></div><div><small>Conv. rate</small><b>3.2%</b></div><div><small>Revenue</small><b>฿1.4M</b></div></div></div><div class="rmeta"><span class="rtag">Web design</span><a href="#" tabindex="-1">ดูตัวเลข →</a></div><h3>ยอดจองตรงเพิ่ม 2.4× หลัง Redesign</h3><p>โรงแรมบูทีค · ปกปิดชื่อ</p></article><article class="rcard" aria-hidden="true"><div class="rshot"><div class="rsrc">AI visibility</div><div class="rtiles"><div><small>Citations</small><b>46</b></div><div><small>Mentions</small><b>128</b></div><div><small>Share of voice</small><b>31%</b></div><div><small>Prompts tracked</small><b>220</b></div></div></div><div class="rmeta"><span class="rtag">AEO</span><a href="#" tabindex="-1">ดูตัวเลข →</a></div><h3>AI citations เพิ่ม +12 ทุกเดือน</h3><p>แบรนด์ B2B SaaS · ปกปิดชื่อ</p></article><article class="rcard" aria-hidden="true"><div class="rshot"><div class="rsrc">Business Profile</div><div class="rtiles"><div><small>Calls</small><b>640</b></div><div><small>Directions</small><b>1.2K</b></div><div><small>Profile views</small><b>38K</b></div><div><small>Rating</small><b>4.9★</b></div></div></div><div class="rmeta"><span class="rtag">Local SEO</span><a href="#" tabindex="-1">ดูตัวเลข →</a></div><h3>สายโทรจาก Google Maps เพิ่ม 63%</h3><p>คลินิกทันตกรรม · ปกปิดชื่อ</p></article><article class="rcard" aria-hidden="true"><div class="rshot"><div class="rsrc">PageSpeed</div><div class="rtiles"><div><small>Score</small><b>98</b></div><div><small>LCP</small><b>1.4s</b></div><div><small>INP</small><b>88ms</b></div><div><small>CLS</small><b>0.01</b></div></div></div><div class="rmeta"><span class="rtag">Web design</span><a href="#" tabindex="-1">ดูตัวเลข →</a></div><h3>เวลาโหลดบนมือถือ ลดจาก 5.8s เหลือ 1.4s</h3><p>ฟิตเนสสตูดิโอ · ปกปิดชื่อ</p></article></div></div>
+    </div>
+  </section>
+
+  <section id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>เลือกจุดเริ่มต้นที่ใช่</h2></div>
+        <p>ทุกแพ็กเกจเริ่มจาก Audit ฟรี ใบเสนอราคาจึงเหมาะกับธุรกิจของคุณจริง ๆ ไม่ใช่ราคาตายตัว</p>
+      </div>
+      <div class="plans">
+        <div class="plan"><h3>Website</h3><div class="fit"><small>เหมาะกับ</small>ธุรกิจที่เว็บเก่า ช้า หรือยังไม่มีเว็บไซต์</div><div class="when"><span>ออนไลน์ใน 4–6 สัปดาห์</span><span>จ่ายครั้งเดียว</span></div><ul><li>Custom design สูงสุด 8 หน้า</li><li>ตั้งค่า On-page SEO และ Schema</li><li>ระบบ CMS ที่แก้ไขเองได้</li><li>ดูแลหลังเปิดเว็บ 30 วัน</li></ul><a href="#audit" class="btn btn-ghost">ขอใบเสนอราคา <span>→</span></a></div>
+        <div class="plan pop"><em class=badge>ยอดนิยม</em><h3>Growth — SEO + AEO</h3><div class="fit"><small>เหมาะกับ</small>มีเว็บแล้ว แต่ Google และ AI ยังไม่แสดงชื่อคุณ</div><div class="when"><span>เห็นผลแรกใน 90 วัน</span><span>รายเดือน ยกเลิกได้ทุกเมื่อ</span></div><ul><li>Technical SEO และ Content ทุกเดือน</li><li>ติดตาม AI visibility</li><li>Local SEO และ Google Business Profile</li><li>รายงานและประชุมสรุปทุกเดือน</li></ul><a href="#audit" class="btn">ขอใบเสนอราคา <span>→</span></a></div>
+        <div class="plan"><h3>Custom</h3><div class="fit"><small>เหมาะกับ</small>ธุรกิจหลายสาขา E-commerce หรือมีหลายเว็บไซต์</div><div class="when"><span>วางขอบเขตงานร่วมกัน</span><span>เงื่อนไขยืดหยุ่น</span></div><ul><li>ทีมดูแลเฉพาะ</li><li>เชื่อมต่อระบบตามต้องการ</li><li>SEO สำหรับหลายสาขา</li><li>Priority support</li></ul><a href="#audit" class="btn btn-ghost">ขอใบเสนอราคา <span>→</span></a></div>
+      </div>
+      <p class="plans-note"><span><b>ได้ใบเสนอราคาภายใน 48 ชั่วโมง</b> หลัง Audit ฟรี</span><i></i>ไม่มีสัญญาผูกมัด<i></i>ไม่มีค่าใช้จ่ายแอบแฝง</p>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap faq">
+      <h2>คำถามที่พบบ่อย</h2>
+      <div>
+        <details open><summary>AEO คืออะไร?</summary><p>Answer Engine Optimization คือการทำให้แบรนด์ของคุณเป็นแหล่งข้อมูลที่ AI อย่าง ChatGPT, Gemini และ Perplexity อ้างอิง เมื่อมีคนถามเรื่องที่เกี่ยวกับธุรกิจของคุณ</p></details>
+        <details><summary>ทำ AEO แล้ว ยังต้องทำ SEO อยู่ไหม?</summary><p>ยังต้องทำ เพราะ AI อ้างอิงจากหน้าเว็บที่ติดอันดับอยู่แล้วและมีโครงสร้างดีเป็นหลัก SEO คือรากฐาน ส่วน AEO ต่อยอดจากตรงนั้น</p></details>
+        <details><summary>นานแค่ไหนถึงจะเห็นผล?</summary><p>การแก้ Technical เห็นผลภายในไม่กี่สัปดาห์ ส่วนอันดับและ AI citations มักเติบโตชัดเจนภายใน 3–6 เดือน</p></details>
+        <details><summary>ทำกับเว็บไซต์เดิมที่มีอยู่ได้ไหม?</summary><p>ได้แน่นอน เราทำงานกับ WordPress, Webflow, Shopify, Wix และเว็บที่พัฒนาเอง</p></details>
+        <details><summary>Audit ฟรี ได้อะไรบ้าง?</summary><p>ตรวจ Technical SEO, ภาพรวม Keyword gap และรายงาน AI visibility ที่บอกว่า AI พูดถึงคุณและคู่แข่งตรงไหนบ้าง</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="final">
+      <div class="final-copy">
+        <span class="kicker">Audit ฟรี</span>
+        <h2>Be the answer.</h2>
+        <p>เมื่อลูกค้าถาม Google หรือ ChatGPT ว่าควรเลือกใคร ให้คำตอบนั้นคือคุณ ส่งเว็บไซต์มา แล้วเราจะบอกว่าตอนนี้คุณอยู่ตรงไหน</p>
+        <form class="hero-form final-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='ขอบคุณ! เราจะติดต่อกลับเร็ว ๆ นี้';">
+          <label for="site2" hidden>URL เว็บไซต์ของคุณ</label>
+          <input id="site2" type="text" inputmode="url" autocomplete="url" placeholder="yourwebsite.com" required>
+          <button class="btn" type="submit">ขอ Audit ฟรี →</button>
+        </form>
+        <ul class="final-ticks"><li>ได้รายงานใน 48 ชั่วโมง</li><li>SEO + AI visibility</li><li>ไม่มีข้อผูกมัด</li></ul>
+      </div>
+      <img class="final-img" src="img/final.webp" alt="มือถือแสดง AI แนะนำธุรกิจในพื้นที่" loading="lazy" width="1600" height="1200">
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ftop">
+      <div class="fbrand">
+        <a href="/" class="logo">Koon<span>10</span></a>
+        <p>Website, SEO และ AEO สำหรับแบรนด์ที่อยากให้ทั้งคนและ AI ค้นเจอ</p>
+        <a href="#audit" class="btn">ขอ Audit ฟรี →</a>
+        <ul class="fcontact">
+          <li><span>อีเมล</span><a href="mailto:hello@koon10.com">hello@koon10.com</a></li>
+          <li><span>LINE</span><a href="#">@koon10</a></li>
+        </ul>
+      </div>
+      <nav class="fgrid" aria-label="Footer">
+        <div><h4>บริการ</h4><ul><li><a href="#services">ออกแบบเว็บไซต์</a></li><li><a href="#services">SEO</a></li><li><a href="#aeo">AEO</a></li><li><a href="#audit">Audit ฟรี</a></li></ul></div>
+        <div><h4>บริษัท</h4><ul><li><a href="#">เกี่ยวกับเรา</a></li><li><a href="#work">Case studies</a></li><li><a href="#plans">แพ็กเกจ</a></li><li><a href="#">ติดต่อเรา</a></li></ul></div>
+        <div><h4>คลังความรู้</h4><ul><li><a href="#">บทความ</a></li><li><a href="#">คู่มือ AEO</a></li><li><a href="#faq">คำถามที่พบบ่อย</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="legal">
+      <span>© 2026 Koon10 สงวนลิขสิทธิ์</span>
+      <span class="fsocial"><a href="#" aria-label="Facebook">Facebook</a><a href="#" aria-label="LinkedIn">LinkedIn</a><a href="#" aria-label="Instagram">Instagram</a></span>
+      <span><a href="#">นโยบายความเป็นส่วนตัว</a> · <a href="#">เงื่อนไขการใช้งาน</a></span>
+    </div>
+  </div>
+  <div class="fword" aria-hidden="true">Koon<span>10</span></div>
+</footer>
+<script>
+// ponytail: tiny looping carousel, no library. Positions -2..2 are styled in CSS.
+(() => {
+  const root = document.querySelector('.show'), slides = [...root.querySelectorAll('.slide')], n = slides.length;
+  const cap = root.querySelector('.cap'), dots = root.querySelector('.dots');
+  let cur = 0, timer;
+  slides.forEach((_, i) => { const d = document.createElement('button'); d.setAttribute('aria-label', 'ดูโปรเจกต์ที่ ' + (i + 1)); d.onclick = () => go(i); dots.append(d); });
+  function go(i) {
+    cur = (i + n) % n;
+    slides.forEach((s, j) => { let p = (j - cur + n) % n; if (p > n / 2) p -= n; s.dataset.pos = p; s.setAttribute('aria-hidden', p !== 0); });
+    root.closest('.hero').style.setProperty('--glow', slides[cur].dataset.glow);
+    cap.firstChild.textContent = slides[cur].dataset.name; cap.lastChild.textContent = slides[cur].dataset.cat;
+    [...dots.children].forEach((d, j) => d.setAttribute('aria-current', j === cur));
+  }
+  const play = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(cur + 1), 3500); };
+  root.querySelector('.prev').onclick = () => { go(cur - 1); play(); };
+  root.querySelector('.next').onclick = () => { go(cur + 1); play(); };
+  slides.forEach((s, j) => s.onclick = () => { if (s.dataset.pos !== '0') { go(j); play(); } });
+  root.onmouseenter = () => clearInterval(timer); root.onmouseleave = play;
+  let x0 = null;
+  root.addEventListener('pointerdown', e => x0 = e.clientX);
+  root.addEventListener('pointerup', e => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) { go(cur + (e.clientX < x0 ? 1 : -1)); play(); } x0 = null; });
+  go(0); play();
+})();
+</script>
+<!-- ponytail: placeholder contacts (LINE id, phone, email) — swap in the real ones -->
+<details class="fab">
+  <summary aria-label="ติดต่อเรา (LINE, โทร, อีเมล)">
+    <svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c5 0 9 3.6 9 8s-4 8-9 8c-1 0-2-.1-2.9-.4L4.5 20.5l1.2-3.7C4 15.4 3 13.3 3 11c0-4.4 4-8 9-8z"/><circle cx="8" cy="11" r="1.4" fill="#0B1F3A"/><circle cx="12" cy="11" r="1.4" fill="#0B1F3A"/><circle cx="16" cy="11" r="1.4" fill="#0B1F3A"/></svg>
+    <svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </summary>
+  <ul>
+    <li><a class="line" href="https://line.me/R/ti/p/@koon10" target="_blank" rel="noopener">LINE <i><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.5c5.5 0 10 3.6 10 8.1 0 1.8-.7 3.4-2.1 4.9-2 2.4-6.5 5.2-7.6 5.7s-.9-.2-.9-.5l.1-.9c0-.3 0-.7-.1-.9-.1-.3-.5-.4-.9-.5C5.5 17.8 2 14.5 2 10.6c0-4.5 4.5-8.1 10-8.1z"/><text x="12" y="12.9" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="5.6" fill="#06C755">LINE</text></svg></i></a></li>
+    <li><a href="tel:+66000000000">โทรหาเรา <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></i></a></li>
+    <li><a href="mailto:hello@koon10.com">อีเมล <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i></a></li>
+  </ul>
+</details>
+<script>
+(() => { const f = document.querySelector('.fab');
+  document.addEventListener('click', e => { if (f.open && !f.contains(e.target)) f.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && f.open) { f.open = false; f.querySelector('summary').focus(); } });
+})();
+</script>
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script>
+// Header: .scrolled after 8px, highlight the nav link of the section in view, close mobile menu on tap.
+(() => {
+  const h = document.querySelector('header'), links = [...document.querySelectorAll('.nav ul a')];
+  // Phones (CSS): hide the nav while scrolling down, show it on scroll up; 6px dead zone ignores jitter.
+  let lastY = scrollY; const menu = document.getElementById('menu');
+  const onScroll = () => {
+    const y = scrollY, d = y - lastY;
+    h.classList.toggle('scrolled', y > 8);
+    if (Math.abs(d) > 6) { h.classList.toggle('hide', d > 0 && y > 120 && !menu.checked); lastY = y; }
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting)
+    links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const t = document.querySelector(a.hash); t && io.observe(t); });
+  document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').checked = false));
+})();
+// Mobile service cards: pin one stable stage and scrub each following card over the previous card.
+(() => {
+  const init = () => {
+    const root = document.querySelector('[data-tabs]');
+    if (!root || !window.gsap || !window.ScrollTrigger || matchMedia('(min-width: 901px)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const list = root.querySelector('.svc-list'), items = [...root.querySelectorAll('.svc-item')];
+    if (!list || items.length < 2) return;
+    gsap.registerPlugin(ScrollTrigger);
+    root.classList.add('svc-gsap');
+    gsap.set(items.slice(1), { yPercent: 110 });
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: root.closest('.svc-stick'),
+        start: 'top 84px',
+        end: () => `+=${Math.round(innerHeight * 1.15 * (items.length - 1))}`,
+        pin: true,
+        pinSpacing: true,
+        scrub: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true
+      }
+    });
+    items.slice(1).forEach((item, index) => timeline.to(item, { yPercent: 0, ease: 'none', duration: 1 }, index));
+    root.querySelectorAll('.svc-mimg').forEach(img => {
+      if (!img.complete) img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    });
+    addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+})();
+// Service tabs: click to switch; desktop auto-advances when the progress line finishes (CSS animation).
+(() => {
+  const root = document.querySelector('[data-tabs]'); if (!root) return;
+  const items = [...root.querySelectorAll('.svc-item')], imgs = [...root.querySelectorAll('.svc-panel img')];
+  const auto = !matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-width: 901px)').matches;
+  root.classList.toggle('static', !auto);
+  let cur = 0;
+  const set = i => { cur = i; items.forEach((el, k) => { el.classList.toggle('on', k === i); el.querySelector('.svc-tab').setAttribute('aria-expanded', k === i); });
+    imgs.forEach((im, k) => im.classList.toggle('on', k === i)); };
+  items.forEach((el, i) => el.querySelector('.svc-tab').addEventListener('click', () => set(i)));
+  // Scroll-driven (desktop + mobile): while pinned, each third of the scroll track opens the next service (only on segment change, so autoplay/clicks aren't fought every tick)
+  const pin = root.closest('.svc-pin'), stick = pin.firstElementChild;
+  let lastSeg = -1;
+  const phone = matchMedia('(max-width: 900px)');
+  addEventListener('scroll', () => {
+    if (phone.matches) return;   // phones use stacked sticky cards (CSS); skip layout reads during scroll
+    const r = pin.getBoundingClientRect(), top = parseFloat(getComputedStyle(stick).top), dist = r.height - stick.offsetHeight;
+    if (r.top > top || r.bottom < stick.offsetHeight + top) { lastSeg = -1; return; }   // not pinned
+    const seg = Math.min(items.length - 1, Math.floor((top - r.top) / dist * items.length));
+    if (seg === lastSeg) return;
+    lastSeg = seg; set(seg);
+  }, { passive: true });
+  root.addEventListener('animationend', e => { if (auto && e.animationName === 'svcfill') set((cur + 1) % items.length); });
+  new IntersectionObserver(([e]) => root.classList.toggle('paused', !e.isIntersecting), { threshold: .4 }).observe(root);
+})();
+// AEO chat demo: play once in view; the toggle swaps the answer and replays a short version.
+(() => {
+  const chat = document.querySelector('.chat'); if (!chat) return;
+  const replay = fast => { chat.classList.remove('play', 'fast'); void chat.offsetWidth; chat.classList.add('play'); fast && chat.classList.add('fast'); };
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+    chat.dataset.mode = b.dataset.m; replay(true);
+  }));
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { replay(false); io.disconnect(); } }, { threshold: .35 });
+  io.observe(chat);
+})();
+// How it works: fill the progress rail once the steps are in view
+(() => { const st = document.querySelector('.steps'); if (!st) return;
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { st.classList.add('filled'); o.disconnect(); } }, { threshold: .3 }).observe(st); })();
+// Scroll reveal + count-up. ponytail: IntersectionObserver, no library. Skipped entirely under reduced motion.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('motion');
+  // groups: children of each group reveal with a 0.1s stagger
+  const groups = ['.sec-head', '#services .svcs', '.steps', '.rwall', '.plans', '.band', '.faq', '.final', '.stats'];
+  const items = [];
+  groups.forEach(sel => document.querySelectorAll(sel).forEach(g => {
+    const kids = ['.steps', '.plans', '.sec-head'].includes(sel) ? [...g.children] : [g];
+    kids.forEach((k, i) => { k.classList.add('rv'); k.style.setProperty('--d', (i * 0.1) + 's'); items.push(k); });
+  }));
+  const countUp = el => {
+    const m = el.textContent.match(/^([^\d]*)([\d.]+)(.*)$/); if (!m) return;
+    const [, pre, num, post] = m, end = parseFloat(num), dec = (num.split('.')[1] || '').length, t0 = performance.now();
+    const tick = t => { const k = Math.min((t - t0) / 1200, 1), v = end * (1 - Math.pow(1 - k, 3));
+      el.textContent = pre + v.toFixed(dec) + post; if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    e.target.querySelectorAll('.num, .stats b').forEach(countUp);
+  }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  items.forEach(el => io.observe(el));
+})();
+</script>
+</body>
+</html>

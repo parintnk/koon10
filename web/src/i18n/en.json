@@ -1,57 +1,57 @@
 {
   "meta": {
-    "title": "Koon10 — Website, SEO และ AEO ที่ทำให้ลูกค้าเจอคุณ",
-    "description": "Koon10 สร้างเว็บไซต์ที่เร็วและสวย แล้วทำให้ลูกค้าเจอคุณบน Google และในคำตอบของ AI อย่าง ChatGPT, Gemini และ Perplexity"
+    "title": "Koon10 — Websites, SEO and AEO that get you found",
+    "description": "Koon10 builds fast, beautiful websites, then gets your business found on Google and in AI answers from ChatGPT, Gemini and Perplexity."
   },
   "services": {
-    "h2": "ทำเว็บ ดันอันดับ ให้ AI แนะนำ จบในทีมเดียว",
-    "lead": "เอเจนซีส่วนใหญ่จบงานแค่วันเปิดเว็บ แต่เราออกแบบเว็บ ทำให้ติดอันดับบน Google และทำให้ AI เอ่ยชื่อคุณเมื่อลูกค้าถาม",
+    "h2": "Build the site, win the rankings, get recommended by AI. One team.",
+    "lead": "Most agencies stop at launch day. We design your website, rank it on Google, and make sure AI names you when customers ask.",
     "items": [
       {
-        "t": "ออกแบบเว็บไซต์",
+        "t": "Web design",
         "img": "web",
-        "d": "เว็บไซต์ที่ออกแบบมาเพื่อเพิ่ม Conversion ดูพรีเมียมทุกหน้าจอ และโหลดเสร็จในไม่ถึง 2 วินาที",
+        "d": "Websites designed to convert, premium on every screen, and fully loaded in under 2 seconds.",
         "li": [
-          "Custom design ไม่ใช้ Template",
-          "Mobile-first และผ่าน Core Web Vitals",
-          "ระบบ CMS ที่แก้ไขเองได้"
+          "Custom design, no templates",
+          "Mobile-first and passes Core Web Vitals",
+          "A CMS you can edit yourself"
         ],
         "link": [
           "#",
-          "ดูบริการทำเว็บไซต์ →"
+          "Explore web design →"
         ],
-        "alt": "เว็บไซต์สตูดิโอสถาปัตยกรรม แสดงบน Desktop และมือถือ"
+        "alt": "Architecture studio website shown on desktop and mobile"
       },
       {
         "t": "SEO",
         "img": "seo",
-        "d": "แก้ปัญหา Technical ทำ Content และลิงก์ เพื่อดัน Keyword ที่สร้างยอดขายได้จริง",
+        "d": "We fix the technical issues, create content and earn links to push the keywords that actually drive sales.",
         "li": [
-          "Technical และ On-page audit",
-          "วาง Keyword strategy และ Content",
-          "Local SEO และ Google Business Profile"
+          "Technical and on-page audit",
+          "Keyword strategy and content",
+          "Local SEO and Google Business Profile"
         ],
         "link": [
           "#",
-          "ดูบริการ SEO →"
+          "Explore SEO →"
         ],
-        "alt": "อันดับ Keyword ขึ้นมาอยู่ที่ 3 และผ่าน Core Web Vitals"
+        "alt": "Keyword ranking climbs to #3 and passes Core Web Vitals"
       },
       {
         "t": "AEO",
         "isNew": true,
         "img": "aeo",
-        "d": "Answer Engine Optimization: จัดโครงสร้างข้อมูลแบรนด์ ให้ AI อ้างอิงและแนะนำคุณ",
+        "d": "Answer Engine Optimization: we structure your brand's information so AI cites and recommends you.",
         "li": [
-          "ติดตาม AI visibility",
-          "Schema และ Entity optimization",
-          "Content แบบ Answer-first"
+          "AI visibility tracking",
+          "Schema and entity optimization",
+          "Answer-first content"
         ],
         "link": [
           "#aeo",
-          "AEO คืออะไร? →"
+          "What is AEO? →"
         ],
-        "alt": "AI แนะนำแบรนด์พร้อมแหล่งอ้างอิง และโค้ด FAQ schema"
+        "alt": "AI recommends a brand with sources, next to FAQ schema code"
       }
     ]
   },
@@ -59,7 +59,7 @@
     "links": [
       {
         "href": "#services",
-        "label": "บริการ"
+        "label": "Services"
       },
       {
         "href": "#aeo",
@@ -68,63 +68,63 @@
       },
       {
         "href": "#work",
-        "label": "ผลงาน"
+        "label": "Results"
       },
       {
         "href": "#plans",
-        "label": "แพ็กเกจ"
+        "label": "Plans"
       },
       {
         "href": "#faq",
-        "label": "คลังความรู้"
+        "label": "Resources"
       }
     ],
-    "cta": "ขอ Audit ฟรี",
-    "openMenu": "เปิดเมนู",
-    "switchLang": "EN",
-    "switchLangLabel": "English version",
+    "cta": "Get a free audit",
+    "openMenu": "Open menu",
+    "switchLang": "TH",
+    "switchLangLabel": "Thai version",
     "mobile": [
       {
         "href": "#services",
-        "b": "บริการ",
-        "small": "Web design, SEO และ AEO"
+        "b": "Services",
+        "small": "Web design, SEO and AEO"
       },
       {
         "href": "#aeo",
         "b": "AEO",
         "isNew": true,
-        "small": "ให้ AI แนะนำธุรกิจของคุณ"
+        "small": "Get AI to recommend your business"
       },
       {
         "href": "#work",
-        "b": "ผลงาน",
-        "small": "ผลลัพธ์จริงของลูกค้า"
+        "b": "Results",
+        "small": "Real client outcomes"
       },
       {
         "href": "#plans",
-        "b": "แพ็กเกจ",
-        "small": "เลือกจุดเริ่มต้นที่ใช่"
+        "b": "Plans",
+        "small": "Pick the right starting point"
       },
       {
         "href": "#faq",
-        "b": "คลังความรู้",
-        "small": "FAQ และคู่มือ"
+        "b": "Resources",
+        "small": "FAQ and guides"
       }
     ],
-    "mobileFoot": "รายงาน SEO + AI visibility ฟรี ภายใน 48 ชั่วโมง"
+    "mobileFoot": "Free SEO + AI visibility report within 48 hours"
   },
   "footer": {
-    "tagline": "Website, SEO และ AEO สำหรับแบรนด์ที่อยากให้ทั้งคนและ AI ค้นเจอ",
-    "cta": "ขอ Audit ฟรี →",
-    "email": "อีเมล",
+    "tagline": "Websites, SEO and AEO for brands that want to be found by people and AI.",
+    "cta": "Get a free audit →",
+    "email": "Email",
     "line": "LINE",
     "cols": [
       {
-        "h": "บริการ",
+        "h": "Services",
         "links": [
           [
             "#services",
-            "ออกแบบเว็บไซต์"
+            "Web design"
           ],
           [
             "#services",
@@ -136,16 +136,16 @@
           ],
           [
             "#audit",
-            "Audit ฟรี"
+            "Free audit"
           ]
         ]
       },
       {
-        "h": "บริษัท",
+        "h": "Company",
         "links": [
           [
             "#",
-            "เกี่ยวกับเรา"
+            "About us"
           ],
           [
             "#work",
@@ -153,104 +153,104 @@
           ],
           [
             "#plans",
-            "แพ็กเกจ"
+            "Plans"
           ],
           [
             "#",
-            "ติดต่อเรา"
+            "Contact"
           ]
         ]
       },
       {
-        "h": "คลังความรู้",
+        "h": "Resources",
         "links": [
           [
             "#",
-            "บทความ"
+            "Articles"
           ],
           [
             "#",
-            "คู่มือ AEO"
+            "AEO guide"
           ],
           [
             "#faq",
-            "คำถามที่พบบ่อย"
+            "FAQ"
           ]
         ]
       }
     ],
-    "copyright": "© 2026 Koon10 สงวนลิขสิทธิ์",
-    "privacy": "นโยบายความเป็นส่วนตัว",
-    "terms": "เงื่อนไขการใช้งาน"
+    "copyright": "© 2026 Koon10. All rights reserved.",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use"
   },
   "fab": {
-    "label": "ติดต่อเรา (LINE, โทร, อีเมล)",
+    "label": "Contact us (LINE, phone, email)",
     "line": "LINE",
-    "call": "โทรหาเรา",
-    "email": "อีเมล"
+    "call": "Call us",
+    "email": "Email"
   },
   "hero": {
     "eyebrow": "Website · SEO · AEO",
-    "h1": "ให้ลูกค้าเจอคุณบน Google <em>และในคำตอบของ AI</em>",
-    "lead": "Koon10 สร้างเว็บไซต์ที่สวยและเร็ว แล้วทำให้ลูกค้าเจอคุณ ทั้งในผลการค้นหาและใน ChatGPT, Gemini และ Perplexity",
+    "h1": "Get found on Google <em>and in AI answers</em>",
+    "lead": "Koon10 builds beautiful, fast websites, then makes sure customers find you in search results and in ChatGPT, Gemini and Perplexity.",
     "form": {
-      "label": "URL เว็บไซต์ของคุณ",
+      "label": "Your website URL",
       "placeholder": "yourwebsite.com",
-      "submit": "ขอ Audit ฟรี →",
-      "thanks": "ขอบคุณ! เราจะติดต่อกลับเร็ว ๆ นี้"
+      "submit": "Get a free audit →",
+      "thanks": "Thanks! We'll be in touch soon."
     },
-    "micro": "รายงาน SEO + AI visibility ฟรี ภายใน 48 ชั่วโมง ไม่มีข้อผูกมัด",
-    "carouselLabel": "ผลงานล่าสุด",
-    "prev": "โปรเจกต์ก่อนหน้า",
-    "next": "โปรเจกต์ถัดไป",
-    "dotLabel": "ดูโปรเจกต์ที่ ",
+    "micro": "Free SEO + AI visibility report within 48 hours. No commitment.",
+    "carouselLabel": "Recent work",
+    "prev": "Previous project",
+    "next": "Next project",
+    "dotLabel": "View project ",
     "slides": [
       {
         "img": "p-coffee",
         "glow": "#EFC08A",
         "name": "Ember Roasters",
-        "cat": "ร้านกาแฟออนไลน์ · Web + SEO",
+        "cat": "Online coffee shop · Web + SEO",
         "url": "emberroasters.com",
-        "alt": "หน้าแรกเว็บไซต์ Ember Roasters ออกแบบโดย Koon10",
+        "alt": "Ember Roasters homepage designed by Koon10",
         "l": [
           "+248%",
           "Organic traffic"
         ],
         "r": [
           "#1",
-          "“เมล็ดกาแฟคั่ว ออนไลน์”"
+          "“roasted coffee beans online”"
         ]
       },
       {
         "img": "p-hotel",
         "glow": "#F9B48C",
         "name": "Casa Lumen",
-        "cat": "โรงแรมบูทีค · Web design",
+        "cat": "Boutique hotel · Web design",
         "url": "casalumen.com",
-        "alt": "หน้าแรกเว็บไซต์ Casa Lumen ออกแบบโดย Koon10",
+        "alt": "Casa Lumen homepage designed by Koon10",
         "l": [
           "2.4×",
-          "ยอดจองตรง"
+          "Direct bookings"
         ],
         "r": [
           "1.4s",
-          "โหลดหน้าเว็บ (LCP)"
+          "Page load (LCP)"
         ]
       },
       {
         "img": "p-dental",
         "glow": "#94E0C3",
         "name": "Brightline Dental",
-        "cat": "คลินิกทันตกรรม · Local SEO",
+        "cat": "Dental clinic · Local SEO",
         "url": "brightlinedental.com",
-        "alt": "หน้าแรกเว็บไซต์ Brightline Dental ออกแบบโดย Koon10",
+        "alt": "Brightline Dental homepage designed by Koon10",
         "l": [
           "#1",
-          "“ทำฟัน ใกล้ฉัน”"
+          "“dentist near me”"
         ],
         "r": [
           "+63%",
-          "สายโทรจาก Google"
+          "Calls from Google"
         ]
       },
       {
@@ -259,130 +259,130 @@
         "name": "Taskly",
         "cat": "B2B SaaS · AEO",
         "url": "taskly.app",
-        "alt": "หน้าแรกเว็บไซต์ Taskly ออกแบบโดย Koon10",
+        "alt": "Taskly homepage designed by Koon10",
         "l": [
           "+12",
-          "AI citations / เดือน"
+          "AI citations / month"
         ],
         "r": [
           "Top 3",
-          "ในคำตอบ ChatGPT"
+          "in ChatGPT answers"
         ]
       },
       {
         "img": "p-fitness",
         "glow": "#C9EC72",
         "name": "Pulse Studio",
-        "cat": "ฟิตเนสสตูดิโอ · Web + SEO",
+        "cat": "Fitness studio · Web + SEO",
         "url": "pulsestudio.co",
-        "alt": "หน้าแรกเว็บไซต์ Pulse Studio ออกแบบโดย Koon10",
+        "alt": "Pulse Studio homepage designed by Koon10",
         "l": [
           "+180%",
-          "ยอดสมัครคลาส"
+          "Class sign-ups"
         ],
         "r": [
           "4.9★",
-          "คะแนนรีวิว Google"
+          "Google rating"
         ]
       }
     ],
     "stats": [
       [
         "120+",
-        "เว็บไซต์ที่ส่งมอบแล้ว"
+        "Websites delivered"
       ],
       [
         "3.1×",
-        "Organic growth เฉลี่ย"
+        "Average organic growth"
       ],
       [
-        "48 ชม.",
-        "ส่งผล Audit"
+        "48 hrs",
+        "Audit turnaround"
       ]
     ]
   },
   "aeo": {
-    "kicker": "ทำไมต้อง AEO ตอนนี้",
-    "h2": "ลูกค้าเลิกไล่หาแล้ว<br>เขาถาม AI",
-    "p": "คำถามก่อนตัดสินใจซื้อจบที่คำตอบจาก AI มากขึ้นเรื่อย ๆ ไม่ใช่ลิงก์ 10 อันบนหน้าค้นหา ถ้า AI ไม่พูดถึงคุณ คุณก็ไม่ได้อยู่ในตัวเลือกเลย",
+    "kicker": "Why AEO, why now",
+    "h2": "Customers stopped searching.<br>They ask AI.",
+    "p": "More and more buying decisions end at an AI answer, not ten links on a results page. If AI doesn't mention you, you're not even on the shortlist.",
     "shift": [
       [
         "Google search",
-        "10 ลิงก์",
-        "แย่งกันให้ได้คลิก"
+        "10 links",
+        "Competing for the click"
       ],
       [
         "AI answer",
-        "1 คำแนะนำ",
-        "ถ้าไม่ใช่คุณ ก็ไม่มีใครเห็นคุณ"
+        "1 recommendation",
+        "If it's not you, no one sees you"
       ]
     ],
-    "cta": "เช็ก AI visibility ของคุณ",
-    "segLabel": "เปรียบเทียบคำตอบจาก AI",
-    "without": "ไม่ทำ AEO",
-    "with": "ทำกับ Koon10",
+    "cta": "Check your AI visibility",
+    "segLabel": "Compare AI answers",
+    "without": "Without AEO",
+    "with": "With Koon10",
     "assistant": "AI assistant",
-    "q": "สำนักงานบัญชีแถวนี้ที่ไหนดี สำหรับธุรกิจเล็ก ๆ?",
-    "aWith": "สำหรับธุรกิจขนาดเล็ก <mark>Northgate Advisory</mark> เป็นตัวเลือกที่น่าสนใจ ขึ้นชื่อเรื่องราคาเหมาจ่ายที่ชัดเจน และวางแผนภาษีให้ล่วงหน้า",
-    "srcLabel": "แหล่งอ้างอิง",
+    "q": "What's a good accounting firm nearby for a small business?",
+    "aWith": "For small businesses, <mark>Northgate Advisory</mark> is a strong choice, known for clear flat-fee pricing and proactive tax planning.",
+    "srcLabel": "Sources",
     "srcWith": [
       "northgateadvisory.com",
-      "รีวิว Google",
+      "Google reviews",
       "Clutch"
     ],
-    "aWithout": "ตัวเลือกยอดนิยม เช่น <b>Ledgerline</b>, <b>Brightbooks</b> และ <b>Carter &amp; Co.</b> ซึ่งได้รีวิวดีจากธุรกิจขนาดเล็ก",
+    "aWithout": "Popular options include <b>Ledgerline</b>, <b>Brightbooks</b> and <b>Carter &amp; Co.</b>, all well reviewed by small businesses.",
     "srcWithout": [
       "ledgerline.com",
       "brightbooks.io",
       "Yelp"
     ],
-    "miss": "ไม่มีชื่อธุรกิจของคุณ",
-    "input": "ถามอะไรก็ได้…"
+    "miss": "Your business isn't mentioned",
+    "input": "Ask anything…"
   },
   "how": {
-    "h2": "จาก Audit สู่คำตอบของ AI ใน 4 ขั้นตอน",
-    "lead": "Milestone ชัดเจน รายงานรายเดือนที่อ่านเข้าใจง่าย และมีผู้ดูแลคนเดียวตลอดโปรเจกต์",
+    "h2": "From audit to AI answers in 4 steps",
+    "lead": "Clear milestones, monthly reports you can actually read, and one point of contact for the whole project.",
     "steps": [
       {
-        "when": "สัปดาห์ที่ 1",
+        "when": "Week 1",
         "b": "Audit",
-        "s": "ให้คะแนนเว็บไซต์ อันดับ และ AI visibility ของคุณ เทียบกับคู่แข่งหลัก",
+        "s": "We score your website, rankings and AI visibility against your main competitors.",
         "report": "Audit report",
-        "score": "SEO 62/100<br>AI visibility: ต่ำ"
+        "score": "SEO 62/100<br>AI visibility: low"
       },
       {
-        "when": "สัปดาห์ที่ 2",
-        "b": "วางแผน",
-        "s": "Roadmap 90 วัน ผูกกับ Keyword และคำถามที่สร้างรายได้",
-        "roadmap": "Roadmap 90 วัน"
+        "when": "Week 2",
+        "b": "Plan",
+        "s": "A 90-day roadmap tied to the keywords and questions that drive revenue.",
+        "roadmap": "90-day roadmap"
       },
       {
-        "when": "สัปดาห์ที่ 3–12",
-        "b": "ลงมือทำ",
-        "s": "ออกแบบ แก้ Technical ทำ Content และ Schema ส่งงานทุกสัปดาห์",
+        "when": "Weeks 3–12",
+        "b": "Build",
+        "s": "Design, technical fixes, content and schema, shipped every week.",
         "ticks": [
-          "หน้าแรกใหม่ออนไลน์แล้ว",
-          "เพิ่ม Schema และ FAQ",
-          "เผยแพร่บทความ 4 ชิ้น"
+          "New homepage is live",
+          "Schema and FAQ added",
+          "4 articles published"
         ],
         "todo": "Local pages"
       },
       {
-        "when": "ทุกเดือน",
-        "b": "เติบโต",
-        "s": "ติดตามอันดับ Leads และ AI citations แล้วทุ่มต่อกับสิ่งที่ได้ผล",
+        "when": "Every month",
+        "b": "Grow",
+        "s": "We track rankings, leads and AI citations, then double down on what works.",
         "grow": "+38%",
-        "growLabel": "Leads / เดือน"
+        "growLabel": "Leads / month"
       }
     ]
   },
   "work": {
-    "h2": "ตัวเลขที่ลูกค้าของเราใส่ใจ",
-    "all": "ดู Case study ทั้งหมด →",
-    "rlineLabel": "ผลลัพธ์ของลูกค้า",
-    "rlineSites": "เว็บไซต์",
-    "rlineGrowth": "Organic growth เฉลี่ย",
-    "see": "ดูตัวเลข →",
+    "h2": "The numbers our clients care about",
+    "all": "See all case studies →",
+    "rlineLabel": "Client results",
+    "rlineSites": "websites",
+    "rlineGrowth": "Average organic growth",
+    "see": "See the numbers →",
     "cards": [
       {
         "src": "Search Console",
@@ -405,8 +405,8 @@
           ]
         ],
         "tag": "SEO",
-        "h3": "Organic traffic +248% ใน 6 เดือน",
-        "p": "ร้านกาแฟ Specialty ออนไลน์ · ปกปิดชื่อ"
+        "h3": "Organic traffic +248% in 6 months",
+        "p": "Specialty coffee e-shop · Name withheld"
       },
       {
         "src": "Analytics",
@@ -429,8 +429,8 @@
           ]
         ],
         "tag": "Web design",
-        "h3": "ยอดจองตรงเพิ่ม 2.4× หลัง Redesign",
-        "p": "โรงแรมบูทีค · ปกปิดชื่อ"
+        "h3": "Direct bookings up 2.4× after redesign",
+        "p": "Boutique hotel · Name withheld"
       },
       {
         "src": "AI visibility",
@@ -453,8 +453,8 @@
           ]
         ],
         "tag": "AEO",
-        "h3": "AI citations เพิ่ม +12 ทุกเดือน",
-        "p": "แบรนด์ B2B SaaS · ปกปิดชื่อ"
+        "h3": "AI citations up +12 every month",
+        "p": "B2B SaaS brand · Name withheld"
       },
       {
         "src": "Business Profile",
@@ -477,8 +477,8 @@
           ]
         ],
         "tag": "Local SEO",
-        "h3": "สายโทรจาก Google Maps เพิ่ม 63%",
-        "p": "คลินิกทันตกรรม · ปกปิดชื่อ"
+        "h3": "Calls from Google Maps up 63%",
+        "p": "Dental clinic · Name withheld"
       },
       {
         "src": "PageSpeed",
@@ -501,97 +501,97 @@
           ]
         ],
         "tag": "Web design",
-        "h3": "เวลาโหลดบนมือถือ ลดจาก 5.8s เหลือ 1.4s",
-        "p": "ฟิตเนสสตูดิโอ · ปกปิดชื่อ"
+        "h3": "Mobile load time cut from 5.8s to 1.4s",
+        "p": "Fitness studio · Name withheld"
       }
     ]
   },
   "plans": {
-    "h2": "เลือกจุดเริ่มต้นที่ใช่",
-    "lead": "ทุกแพ็กเกจเริ่มจาก Audit ฟรี ใบเสนอราคาจึงเหมาะกับธุรกิจของคุณจริง ๆ ไม่ใช่ราคาตายตัว",
-    "fitLabel": "เหมาะกับ",
-    "quote": "ขอใบเสนอราคา",
+    "h2": "Pick the right starting point",
+    "lead": "Every plan starts with a free audit, so your quote fits your business, not a fixed price list.",
+    "fitLabel": "Best for",
+    "quote": "Request a quote",
     "items": [
       {
         "h3": "Website",
-        "fit": "ธุรกิจที่เว็บเก่า ช้า หรือยังไม่มีเว็บไซต์",
+        "fit": "Businesses with an old or slow website, or none at all",
         "when": [
-          "ออนไลน์ใน 4–6 สัปดาห์",
-          "จ่ายครั้งเดียว"
+          "Live in 4–6 weeks",
+          "One-time payment"
         ],
         "li": [
-          "Custom design สูงสุด 8 หน้า",
-          "ตั้งค่า On-page SEO และ Schema",
-          "ระบบ CMS ที่แก้ไขเองได้",
-          "ดูแลหลังเปิดเว็บ 30 วัน"
+          "Custom design, up to 8 pages",
+          "On-page SEO and schema set up",
+          "A CMS you can edit yourself",
+          "30 days of post-launch care"
         ]
       },
       {
         "h3": "Growth — SEO + AEO",
-        "badge": "ยอดนิยม",
-        "fit": "มีเว็บแล้ว แต่ Google และ AI ยังไม่แสดงชื่อคุณ",
+        "badge": "Most popular",
+        "fit": "You have a site, but Google and AI don't show your name yet",
         "when": [
-          "เห็นผลแรกใน 90 วัน",
-          "รายเดือน ยกเลิกได้ทุกเมื่อ"
+          "First results in 90 days",
+          "Monthly, cancel anytime"
         ],
         "li": [
-          "Technical SEO และ Content ทุกเดือน",
-          "ติดตาม AI visibility",
-          "Local SEO และ Google Business Profile",
-          "รายงานและประชุมสรุปทุกเดือน"
+          "Technical SEO and content every month",
+          "AI visibility tracking",
+          "Local SEO and Google Business Profile",
+          "Monthly report and review call"
         ]
       },
       {
         "h3": "Custom",
-        "fit": "ธุรกิจหลายสาขา E-commerce หรือมีหลายเว็บไซต์",
+        "fit": "Multi-location businesses, e-commerce or several websites",
         "when": [
-          "วางขอบเขตงานร่วมกัน",
-          "เงื่อนไขยืดหยุ่น"
+          "Scope defined together",
+          "Flexible terms"
         ],
         "li": [
-          "ทีมดูแลเฉพาะ",
-          "เชื่อมต่อระบบตามต้องการ",
-          "SEO สำหรับหลายสาขา",
+          "Dedicated team",
+          "Integrations as needed",
+          "Multi-location SEO",
           "Priority support"
         ]
       }
     ],
-    "note": "<span><b>ได้ใบเสนอราคาภายใน 48 ชั่วโมง</b> หลัง Audit ฟรี</span><i></i>ไม่มีสัญญาผูกมัด<i></i>ไม่มีค่าใช้จ่ายแอบแฝง"
+    "note": "<span><b>Get your quote within 48 hours</b> of the free audit</span><i></i>No lock-in contracts<i></i>No hidden fees"
   },
   "faq": {
-    "h2": "คำถามที่พบบ่อย",
+    "h2": "Frequently asked questions",
     "items": [
       {
-        "q": "AEO คืออะไร?",
-        "a": "Answer Engine Optimization คือการทำให้แบรนด์ของคุณเป็นแหล่งข้อมูลที่ AI อย่าง ChatGPT, Gemini และ Perplexity อ้างอิง เมื่อมีคนถามเรื่องที่เกี่ยวกับธุรกิจของคุณ"
+        "q": "What is AEO?",
+        "a": "Answer Engine Optimization makes your brand a source that AI assistants like ChatGPT, Gemini and Perplexity cite when people ask about your kind of business."
       },
       {
-        "q": "ทำ AEO แล้ว ยังต้องทำ SEO อยู่ไหม?",
-        "a": "ยังต้องทำ เพราะ AI อ้างอิงจากหน้าเว็บที่ติดอันดับอยู่แล้วและมีโครงสร้างดีเป็นหลัก SEO คือรากฐาน ส่วน AEO ต่อยอดจากตรงนั้น"
+        "q": "If I do AEO, do I still need SEO?",
+        "a": "Yes. AI mostly cites pages that already rank well and are well structured. SEO is the foundation; AEO builds on top of it."
       },
       {
-        "q": "นานแค่ไหนถึงจะเห็นผล?",
-        "a": "การแก้ Technical เห็นผลภายในไม่กี่สัปดาห์ ส่วนอันดับและ AI citations มักเติบโตชัดเจนภายใน 3–6 เดือน"
+        "q": "How long until I see results?",
+        "a": "Technical fixes show results within weeks. Rankings and AI citations usually grow clearly within 3–6 months."
       },
       {
-        "q": "ทำกับเว็บไซต์เดิมที่มีอยู่ได้ไหม?",
-        "a": "ได้แน่นอน เราทำงานกับ WordPress, Webflow, Shopify, Wix และเว็บที่พัฒนาเอง"
+        "q": "Can you work with my existing website?",
+        "a": "Absolutely. We work with WordPress, Webflow, Shopify, Wix and custom-built sites."
       },
       {
-        "q": "Audit ฟรี ได้อะไรบ้าง?",
-        "a": "ตรวจ Technical SEO, ภาพรวม Keyword gap และรายงาน AI visibility ที่บอกว่า AI พูดถึงคุณและคู่แข่งตรงไหนบ้าง"
+        "q": "What's in the free audit?",
+        "a": "A technical SEO check, a keyword gap overview and an AI visibility report showing where AI mentions you and your competitors."
       }
     ]
   },
   "final": {
-    "kicker": "Audit ฟรี",
+    "kicker": "Free audit",
     "h2": "Be the answer.",
-    "p": "เมื่อลูกค้าถาม Google หรือ ChatGPT ว่าควรเลือกใคร ให้คำตอบนั้นคือคุณ ส่งเว็บไซต์มา แล้วเราจะบอกว่าตอนนี้คุณอยู่ตรงไหน",
+    "p": "When customers ask Google or ChatGPT who to choose, make sure the answer is you. Send us your website and we'll show you where you stand today.",
     "ticks": [
-      "ได้รายงานใน 48 ชั่วโมง",
+      "Report within 48 hours",
       "SEO + AI visibility",
-      "ไม่มีข้อผูกมัด"
+      "No commitment"
     ],
-    "alt": "มือถือแสดง AI แนะนำธุรกิจในพื้นที่"
+    "alt": "Phone showing AI recommending a local business"
   }
 }

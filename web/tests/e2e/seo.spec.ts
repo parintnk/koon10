@@ -24,3 +24,16 @@ test('llms.txt and sitemap are served', async ({ request }) => {
   const sm = await (await request.get('/sitemap.xml')).text()
   expect(sm).toContain('hreflang="en"')
 })
+
+test('/en is a real English page', async ({ page }) => {
+  await page.goto('/')
+  const thTitle = await page.title()
+  await page.goto('/en')
+  expect(await page.title()).not.toBe(thTitle)
+  const thai = await page.evaluate(() => {
+    const clone = document.body.cloneNode(true) as HTMLElement
+    clone.querySelectorAll('script, [hreflang]').forEach((e) => e.remove())
+    return clone.innerText.match(/[ก-ฺเ-๛]+/g) ?? []
+  })
+  expect(thai).toEqual([])
+})

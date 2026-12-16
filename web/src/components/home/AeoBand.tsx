@@ -1,5 +1,5 @@
 import type { Dictionary } from '@/i18n/dictionaries'
-import { html } from '@/lib/html'
+import { trustedHtml } from '@/lib/trustedHtml'
 import { ChatToggle } from './ChatToggle'
 
 export function AeoBand({ t, audit }: { t: Dictionary['aeo']; audit: string }) {
@@ -8,7 +8,7 @@ export function AeoBand({ t, audit }: { t: Dictionary['aeo']; audit: string }) {
       <div className="band aeo">
         <div className="aeo-copy">
           <span className="kicker" style={{ color: '#9FB3CC' }}>{t.kicker}</span>
-          <h2 {...html(t.h2)} />
+          <h2 {...trustedHtml(t.h2)} />
           <p>{t.p}</p>
           <ul className="shift">
             {t.shift.map(([small, b, span], i) => <li key={small} className={i === 1 ? 'now' : undefined}><small>{small}</small><b>{b}</b><span>{span}</span></li>)}
@@ -27,11 +27,11 @@ export function AeoBand({ t, audit }: { t: Dictionary['aeo']; audit: string }) {
               <div className="slot">
                 <div className="typing" aria-hidden="true"><i></i><i></i><i></i></div>
                 <div className="a a-with">
-                  <p {...html(t.aWith)} />
+                  <p {...trustedHtml(t.aWith)} />
                   <div className="src"><small>{t.srcLabel}</small>{t.srcWith.map((s, i) => <span key={s} className={i === 0 ? 'you' : undefined}>{s}</span>)}</div>
                 </div>
                 <div className="a a-without">
-                  <p {...html(t.aWithout)} />
+                  <p {...trustedHtml(t.aWithout)} />
                   <div className="src"><small>{t.srcLabel}</small>{t.srcWithout.map((s) => <span key={s}>{s}</span>)}</div>
                   <p className="miss">{t.miss}</p>
                 </div>

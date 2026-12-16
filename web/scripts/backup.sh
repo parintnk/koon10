@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Usage: scripts/backup.sh [dir]  — DB dump + media tar, keeps 7 days.
 set -euo pipefail
+umask 077  # dumps hold customer leads
 cd "$(dirname "$0")/.."
 dc() { docker compose --env-file .env.prod "$@"; }
 dir=${1:-./backups}; mkdir -p "$dir"; dir=$(cd "$dir" && pwd)

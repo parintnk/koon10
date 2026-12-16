@@ -93,7 +93,8 @@ test.describe('with NEXT_PUBLIC_GA_ID', () => {
     await dlg.getByRole('checkbox').check()
     await page.waitForTimeout(3100)
     await dlg.getByRole('button', { name: /ส่ง/ }).dblclick()
-    await expect(dlg.getByText(/ขอบคุณ/)).toBeVisible()
+    // the :3001 dev server compiles the server action on first use; slow under the full parallel suite
+    await expect(dlg.getByText(/ขอบคุณ/)).toBeVisible({ timeout: 20_000 })
     await page.waitForTimeout(500)
     const leads = await page.evaluate(() =>
       ((window as unknown as { dataLayer?: IArguments[] }).dataLayer ?? [])

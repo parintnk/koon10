@@ -1,7 +1,7 @@
 import { Img as Image } from './Img'
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries'
-import { html } from '@/lib/html'
+import { trustedHtml } from '@/lib/trustedHtml'
 import { img, type ImgKey } from './images'
 import { AuditForm } from './AuditForm'
 import { HeroSlider } from './HeroSlider'
@@ -14,7 +14,7 @@ export function Hero({ t, form, locale }: { t: Dictionary["hero"]; form: Diction
     <div className="hero" id="audit" style={{ ['--glow' as string]: first.glow }}>
       <div className="wrap">
         <span className="eyebrow">{t.eyebrow}</span>
-        <h1 {...html(t.h1)} />
+        <h1 {...trustedHtml(t.h1)} />
         <p className="lead">{t.lead}</p>
         <AuditForm id="site" className="hero-form" locale={locale} t={t.form} form={form} />
         <p className="micro">{t.micro}</p>

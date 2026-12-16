@@ -3,7 +3,6 @@ import { adminSession } from './helpers/admin'
 import { hasDb } from './helpers/db'
 
 test.skip(!hasDb, 'seeds through the local admin')
-// one project only: parallel logins of the same admin race on Payload's sessions array and drop one session
 test.skip(({ isMobile }) => isMobile, 'content checks run once')
 
 let api: APIRequestContext

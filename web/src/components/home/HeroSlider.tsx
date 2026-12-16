@@ -18,17 +18,29 @@ export function HeroSlider() {
     }
     const stop = () => clearInterval(timer)
     const play = () => { stop(); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(cur + 1), 3500) }
-    dots.forEach((d, i) => (d.onclick = () => { go(i); play() }))
-    root.querySelector<HTMLButtonElement>('.prev')!.onclick = () => { go(cur - 1); play() }
-    root.querySelector<HTMLButtonElement>('.next')!.onclick = () => { go(cur + 1); play() }
-    slides.forEach((s, j) => (s.onclick = () => { if (s.dataset.pos !== '0') { go(j); play() } }))
-    root.onmouseenter = stop; root.onmouseleave = play
+    // focus or hover pauses autoplay (WCAG 2.2.2); a click moves and keeps the pause while focus stays
+    const focused = () => root.contains(document.activeElement)
+    const resume = () => { if (!focused() && !root.matches(':hover')) play() }
+    const onClick = (e: MouseEvent) => {
+      const t = e.target as HTMLElement
+      const dot = t.closest('.dots button'), slide = t.closest<HTMLElement>('.slide')
+      if (dot) go(dots.indexOf(dot as HTMLButtonElement))
+      else if (t.closest('.prev')) go(cur - 1)
+      else if (t.closest('.next')) go(cur + 1)
+      else if (slide && slide.dataset.pos !== '0') go(slides.indexOf(slide))
+      else return
+      resume()
+    }
     let x0: number | null = null
-    const down = (e: PointerEvent) => (x0 = e.clientX)
-    const up = (e: PointerEvent) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) { go(cur + (e.clientX < x0 ? 1 : -1)); play() } x0 = null }
-    root.addEventListener('pointerdown', down); root.addEventListener('pointerup', up)
+    const down = (e: PointerEvent) => { x0 = e.clientX }
+    const up = (e: PointerEvent) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) { go(cur + (e.clientX < x0 ? 1 : -1)); resume() } x0 = null }
+    const out = (e: FocusEvent) => { if (!root.contains(e.relatedTarget as Node)) resume() }
+    const ac = new AbortController(), o = { signal: ac.signal }
+    root.addEventListener('click', onClick, o); root.addEventListener('pointerdown', down, o); root.addEventListener('pointerup', up, o)
+    root.addEventListener('mouseenter', stop, o); root.addEventListener('mouseleave', resume, o)
+    root.addEventListener('focusin', stop, o); root.addEventListener('focusout', out, o)
     play()
-    return () => { stop(); root.removeEventListener('pointerdown', down); root.removeEventListener('pointerup', up) }
+    return () => { stop(); ac.abort() }
   }, [])
   return null
 }

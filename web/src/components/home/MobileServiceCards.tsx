@@ -12,6 +12,7 @@ export function MobileServiceCards() {
     const phone = matchMedia('(max-width: 900px)')
     let ctx: { revert(): void } | null = null
     let near = false, alive = true
+    let unload: (() => void)[] = []
 
     const start = async () => {
       if (ctx || !near || !phone.matches) return
@@ -31,9 +32,14 @@ export function MobileServiceCards() {
         })
         items.slice(1).forEach((item, i) => tl.to(item, { yPercent: 0, ease: 'none', duration: 1 }, i))
       })
-      root.querySelectorAll('img').forEach((img) => { if (!img.complete) img.addEventListener('load', () => ScrollTrigger.refresh(), { once: true }) })
+      const refresh = () => ScrollTrigger.refresh()
+      root.querySelectorAll('img').forEach((img) => {
+        if (img.complete) return
+        img.addEventListener('load', refresh, { once: true })
+        unload.push(() => img.removeEventListener('load', refresh))
+      })
     }
-    const stop = () => { ctx?.revert(); ctx = null; root.classList.remove('svc-gsap') }
+    const stop = () => { unload.forEach((f) => f()); unload = []; ctx?.revert(); ctx = null; root.classList.remove('svc-gsap') }
     const onMedia = () => (phone.matches ? start() : stop())
 
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near = true; io.disconnect(); start() } }, { rootMargin: '600px' })

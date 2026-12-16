@@ -33,8 +33,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <ContactFab dict={dict} />
         <UtmCapture />
         <JsonLd data={organizationJsonLd(locale)} />
+        <Analytics />
       </body>
-      <Analytics />
     </html>
   )
 }

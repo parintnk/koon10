@@ -7,8 +7,14 @@ export function ServiceTabs() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>('[data-tabs]')!
     const items = [...root.querySelectorAll<HTMLElement>('.svc-item')], imgs = [...root.querySelectorAll('.svc-panel img')]
-    const auto = !matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(min-width: 901px)').matches
-    root.classList.toggle('static', !auto)
+    const phone = matchMedia('(max-width: 900px)')
+    let auto = false
+    const mode = () => {
+      auto = !matchMedia('(prefers-reduced-motion: reduce)').matches && !phone.matches
+      root.classList.toggle('static', !auto)
+    }
+    mode()
+    phone.addEventListener('change', mode)
     let cur = 0
     const set = (i: number) => {
       cur = i
@@ -17,7 +23,6 @@ export function ServiceTabs() {
     }
     const clicks = items.map((el, i) => { const f = () => set(i); el.querySelector('.svc-tab')!.addEventListener('click', f); return f })
     const pin = root.closest<HTMLElement>('.svc-pin')!, stick = pin.firstElementChild as HTMLElement
-    const phone = matchMedia('(max-width: 900px)')
     let lastSeg = -1
     const onScroll = () => {
       if (phone.matches) return
@@ -33,7 +38,7 @@ export function ServiceTabs() {
     const io = new IntersectionObserver(([e]) => root.classList.toggle('paused', !e.isIntersecting), { threshold: 0.4 })
     io.observe(root)
     return () => {
-      removeEventListener('scroll', onScroll); root.removeEventListener('animationend', onEnd); io.disconnect()
+      removeEventListener('scroll', onScroll); phone.removeEventListener('change', mode); root.removeEventListener('animationend', onEnd); io.disconnect()
       items.forEach((el, i) => el.querySelector('.svc-tab')!.removeEventListener('click', clicks[i]))
     }
   }, [])

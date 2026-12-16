@@ -1,5 +1,5 @@
 import type { Dictionary } from '@/i18n/dictionaries'
-import { html } from '@/lib/html'
+import { trustedHtml } from '@/lib/trustedHtml'
 
 export function Plans({ t, audit }: { t: Dictionary['plans']; audit: string }) {
   return (
@@ -24,7 +24,7 @@ export function Plans({ t, audit }: { t: Dictionary['plans']; audit: string }) {
             )
           })}
         </div>
-        <p className="plans-note" {...html(t.note)} />
+        <p className="plans-note" {...trustedHtml(t.note)} />
       </div>
     </section>
   )

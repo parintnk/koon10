@@ -11,9 +11,13 @@ import { Leads } from './collections/Leads'
 import { Posts } from './collections/Posts'
 import { CaseStudies } from './collections/CaseStudies'
 import { migrations } from './migrations'
+import { assertSecret } from './lib/secret'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+// the image is built without secrets; the check runs when the server starts
+if (process.env.NEXT_PHASE !== 'phase-production-build') assertSecret(process.env.PAYLOAD_SECRET)
 
 export default buildConfig({
   admin: {

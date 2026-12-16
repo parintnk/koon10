@@ -8,6 +8,7 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  poweredByHeader: false,
   devIndicators: false,
   distDir: process.env.NEXT_DIST_DIR || '.next',
   images: {

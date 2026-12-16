@@ -1,67 +1,57 @@
-# Payload Blank Template
+# Koon10 website
 
-This template comes configured with the bare minimum to get started on anything you need.
+Next.js 16 + Payload 3 (Postgres). Thai is served at `/` and English at `/en`. The admin panel is at `/admin`.
 
-## Quick start
+## Local development
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+```bash
+docker compose -f docker-compose.dev.yml up -d   # Postgres on port 5433, database koon10
+docker compose -f docker-compose.dev.yml exec db createdb -U koon10 koon10_test   # once, for npm run test:int
+cp .env.example .env                              # then fill in the values
+npm install
+npm run dev                                       # http://localhost:3000
+```
 
-## Quick Start - local setup
+The dev database uses Payload's push mode: schema changes apply on their own when the dev server starts.
+The first account you register at `/admin` becomes an admin. The e2e tests sign in with `LOCAL_ADMIN_EMAIL` / `LOCAL_ADMIN_PASSWORD` from `.env`.
 
-To spin up this template locally, follow these steps:
+## Tests
 
-### Clone
+| Command | What it runs |
+|---|---|
+| `npm test` | unit tests (vitest) |
+| `npm run test:int` | Payload integration tests against `DATABASE_URL_TEST` (must end in `_test`; dropped on every run) |
+| `npm run e2e` | Playwright, mobile and desktop (uses the dev server and the dev database) |
+| `npm run perf` | Lighthouse gate against the Docker stack (`PERF_URL`, default `https://localhost`) |
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+## Content
 
-### Development
+- `npm run seed:posts` upserts the launch articles in `scripts/seed-posts.json`. It is safe to run again.
+  For the Docker stack: `NODE_TLS_REJECT_UNAUTHORIZED=0 npm run seed:posts -- https://localhost`.
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+## Schema changes (migrations)
 
-3. `pnpm install && pnpm dev` to install dependencies and start the dev server
-4. open `http://localhost:3000` to open the app in your browser
+After changing a collection, create a migration and commit it. Production applies migrations at startup.
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+```bash
+npx payload migrate:create <name>
+```
 
-#### Docker (Optional)
+Read the generated file before committing it: renames come out as drop plus create, which loses data.
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+## Production (Docker)
 
-To do so, follow these steps:
+```bash
+cp .env.prod.example .env.prod   # PAYLOAD_SECRET: 32+ random characters, or the app refuses to start
+docker compose --env-file .env.prod up -d --build
+```
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+`NEXT_PUBLIC_*` values (site URL, GA id) are baked in when the image is built: change them, then rebuild.
+Caddy serves HTTPS for `SITE_HOST`. Keep `NOINDEX=1` until launch.
 
-## How it works
+## Backup and restore
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
-
-### Collections
-
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
-
-- #### Users (Authentication)
-
-  Users are auth-enabled collections that have access to the admin panel.
-
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/3.x/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
-
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+```bash
+scripts/backup.sh [dir]                        # database dump + media tar; files older than 7 days are deleted
+scripts/restore.sh <file.dump> [media.tar]     # overwrites the database (and media)
+```

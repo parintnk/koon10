@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { Dictionary } from '@/i18n/dictionaries'
-import { html } from '@/lib/html'
+import { trustedHtml } from '@/lib/trustedHtml'
 
 const BARS = [30, 42, 55, 68, 90]
 type Step = { when: string; b: string; s: string; report?: string; score?: string; roadmap?: string; ticks?: string[]; todo?: string; grow?: string; growLabel?: string }
@@ -16,7 +16,7 @@ export function How({ t }: { t: Dictionary['how'] }) {
         </div>
         <ol className="steps">
           <li><div className="top"><small>{a.when}</small></div><b>{a.b}</b><span>{a.s}</span>
-            <div className="viz" aria-hidden="true"><div className="ring" data-v="62"></div><div {...html(`<em>${a.report}</em>${a.score}`)} /></div></li>
+            <div className="viz" aria-hidden="true"><div className="ring" data-v="62"></div><div {...trustedHtml(`<em>${a.report}</em>${a.score}`)} /></div></li>
           <li><div className="top"><small>{b.when}</small></div><b>{b.b}</b><span>{b.s}</span>
             <div className="viz" aria-hidden="true"><div className="gantt"><em>{b.roadmap}</em><i></i><i></i><i></i><small><span>M1</span><span>M2</span><span>M3</span></small></div></div></li>
           <li><div className="top"><small>{c.when}</small></div><b>{c.b}</b><span>{c.s}</span>

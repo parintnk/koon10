@@ -64,6 +64,26 @@ test('/en step 2 stores locale en and shows English copy only', async ({ page })
   expect((await leadsByEmail(email))[0]).toMatchObject({ locale: 'en', source_path: '/en' })
 })
 
+test('a dropped connection keeps the typed answers and a retry stores one lead', async ({ page }) => {
+  const email = mail('net')
+  const dlg = await openStep2(page)
+  await dlg.getByLabel(/ชื่อ/).fill('E2E Net')
+  await dlg.getByLabel(/อีเมล/).fill(email)
+  await dlg.getByLabel(/บริการ/).selectOption('seo')
+  await dlg.getByRole('checkbox').check()
+  await page.waitForTimeout(3100)
+  let drop = true
+  await page.route('**/*', (r) => (drop && r.request().method() === 'POST' && r.request().headers()['next-action'] ? r.abort('internetdisconnected') : r.fallback()))
+  await dlg.getByRole('button', { name: /ส่ง/ }).click()
+  await expect(dlg.getByRole('alert')).toBeVisible()
+  await expect(dlg.getByLabel(/ชื่อ/)).toHaveValue('E2E Net')
+  await expect(dlg.getByLabel(/อีเมล/)).toHaveValue(email)
+  drop = false
+  await dlg.getByRole('button', { name: /ส่ง/ }).click()
+  await expect(dlg.getByText(/ขอบคุณ/)).toBeVisible({ timeout: 15_000 })
+  expect(await leadsByEmail(email)).toHaveLength(1)
+})
+
 test('mobile: step 2 is a bottom sheet that Esc closes', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'mobile layout')
   const dlg = await openStep2(page)

@@ -8,6 +8,9 @@ import type { Dictionary } from '@/i18n/dictionaries'
 import { UTM_KEY } from './UtmCapture'
 
 type T = Dictionary['form']
+// errors come back with what was typed: React resets the form after every action, and the inputs reset to these
+type FormState = LeadState & { values?: Record<string, string>; attempt?: number }
+const KEEP = ['name', 'email', 'phone', 'lineId', 'website', 'company', 'service', 'message', 'consent']
 const SERVICES = ['web-design', 'seo', 'aeo', 'bundle', 'unsure'] as const
 
 export function LeadForm({ variant, locale, t, defaults, autoFocus }: {
@@ -17,7 +20,16 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus }: {
   defaults?: { website?: string }
   autoFocus?: boolean
 }) {
-  const [state, formAction, isPending] = useActionState<LeadState, FormData>(submitLead, { status: 'idle' })
+  const [state, formAction, isPending] = useActionState<FormState, FormData>(async (prev, fd) => {
+    const values = Object.fromEntries(KEEP.map((k) => [k, String(fd.get(k) ?? '')]))
+    try {
+      const r = await submitLead(prev, fd)
+      return r.status === 'error' ? { ...r, values, attempt: Date.now() } : r
+    } catch {
+      return { status: 'error', formError: 'server', values, attempt: Date.now() } // dropped connection: keep the answers, allow a retry
+    }
+  }, { status: 'idle' })
+  const v = state.status === 'error' ? state.values ?? {} : {}
   const [ctx, setCtx] = useState({ sourcePath: '', startedAt: '', utmSource: '', utmMedium: '', utmCampaign: '' })
   const sending = useRef(false)
   const id = (f: string) => `lead-${variant}-${f}`
@@ -51,6 +63,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus }: {
 
   return (
     <form
+      key={state.status === 'error' ? state.attempt : 0} // remount so every field (selects too) takes the kept values
       className="lead-form"
       action={formAction}
       onSubmit={(e) => {
@@ -71,42 +84,42 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus }: {
 
       <div className="lead-field">
         <label htmlFor={id('name')}>{t.name}</label>
-        <input id={id('name')} name="name" required maxLength={100} autoComplete="name" autoFocus={autoFocus} {...aria('name')} />
+        <input id={id('name')} name="name" defaultValue={v.name} required maxLength={100} autoComplete="name" autoFocus={autoFocus} {...aria('name')} />
         {err('name')}
       </div>
       <p className="lead-hint">{t.contactHint}</p>
       <div className="lead-row">
         <div className="lead-field">
           <label htmlFor={id('email')}>{t.email}</label>
-          <input id={id('email')} name="email" type="email" autoComplete="email" maxLength={200} {...aria('email')} />
+          <input id={id('email')} name="email" defaultValue={v.email} type="email" autoComplete="email" maxLength={200} {...aria('email')} />
           {err('email')}
         </div>
         <div className="lead-field">
           <label htmlFor={id('phone')}>{t.phone}</label>
-          <input id={id('phone')} name="phone" type="tel" autoComplete="tel" maxLength={20} {...aria('phone')} />
+          <input id={id('phone')} name="phone" defaultValue={v.phone} type="tel" autoComplete="tel" maxLength={20} {...aria('phone')} />
           {err('phone')}
         </div>
       </div>
       <div className="lead-row">
         <div className="lead-field">
           <label htmlFor={id('lineId')}>{t.lineId}{opt}</label>
-          <input id={id('lineId')} name="lineId" maxLength={50} />
+          <input id={id('lineId')} name="lineId" defaultValue={v.lineId} maxLength={50} />
         </div>
         <div className="lead-field">
           <label htmlFor={id('website')}>{t.website}{opt}</label>
-          <input id={id('website')} name="website" inputMode="url" autoComplete="url" defaultValue={defaults?.website} maxLength={300} {...aria('website')} />
+          <input id={id('website')} name="website" inputMode="url" autoComplete="url" defaultValue={v.website ?? defaults?.website} maxLength={300} {...aria('website')} />
           {err('website')}
         </div>
       </div>
       {variant === 'full' && (
         <div className="lead-field">
           <label htmlFor={id('company')}>{t.company}{opt}</label>
-          <input id={id('company')} name="company" autoComplete="organization" maxLength={100} />
+          <input id={id('company')} name="company" defaultValue={v.company} autoComplete="organization" maxLength={100} />
         </div>
       )}
       <div className="lead-field">
         <label htmlFor={id('service')}>{t.service}</label>
-        <select id={id('service')} name="service" required defaultValue="" {...aria('service')}>
+        <select id={id('service')} name="service" required defaultValue={v.service ?? ''} {...aria('service')}>
           <option value="" disabled>{t.chooseService}</option>
           {SERVICES.map((s) => <option key={s} value={s}>{t.services[s]}</option>)}
         </select>
@@ -114,10 +127,10 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus }: {
       </div>
       <div className="lead-field">
         <label htmlFor={id('message')}>{t.message}{opt}</label>
-        <textarea id={id('message')} name="message" rows={3} maxLength={2000} />
+        <textarea id={id('message')} name="message" defaultValue={v.message} rows={3} maxLength={2000} />
       </div>
       <div className="lead-consent">
-        <input id={id('consent')} name="consent" type="checkbox" required {...aria('consent')} />
+        <input id={id('consent')} name="consent" type="checkbox" defaultChecked={v.consent === 'on'} required {...aria('consent')} />
         <label htmlFor={id('consent')}>
           {t.consentBefore} <a href={localizePath('/privacy', locale)} target="_blank" rel="noopener">{t.consentLink}</a>
         </label>

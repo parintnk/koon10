@@ -26,8 +26,8 @@ The first account you register at `/admin` becomes an admin. The e2e tests sign 
 
 ## Content
 
-- `npm run seed:posts` upserts the launch articles in `scripts/seed-posts.json`. It is safe to run again.
-  For the Docker stack: `NODE_TLS_REJECT_UNAUTHORIZED=0 npm run seed:posts -- https://localhost`.
+- `npm run seed:posts` upserts the launch articles in `scripts/seed-posts.json` as **drafts** (a live article keeps its published version). Add `-- --publish` to make the text live, locally or once the owner has approved the copy. Safe to run again.
+  For the Docker stack: `NODE_TLS_REJECT_UNAUTHORIZED=0 npm run seed:posts -- https://localhost --publish`.
 
 ## Schema changes (migrations)
 

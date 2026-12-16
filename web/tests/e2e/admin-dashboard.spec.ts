@@ -35,7 +35,7 @@ test('editor sees no lead widgets and cannot read leads', async ({ browser, page
   const editor = await ctx.newPage()
   await editorSession(page.request, editor.request)
   await editor.goto('/admin')
-  await expect(editor.locator('.dashboard')).toBeVisible()
+  await expect(editor.locator('.dashboard')).toBeVisible({ timeout: 20_000 }) // first /admin render compiles in dev
   for (const h of HEADINGS) await expect(editor.getByRole('heading', { name: h })).toHaveCount(0)
   expect((await editor.request.get('/api/leads')).status()).toBe(403)
   await ctx.close()

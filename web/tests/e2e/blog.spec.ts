@@ -1,8 +1,8 @@
 import { expect, request as pwRequest, test, type APIRequestContext } from '@playwright/test'
 import { adminSession } from './helpers/admin'
-import { hasDb } from './helpers/db'
 
-test.skip(!hasDb, 'seeds through the local admin')
+// seeds through the admin REST API only, so it also runs against the production stack (PLAYWRIGHT_BASE_URL)
+test.skip(!process.env.LOCAL_ADMIN_EMAIL, 'needs LOCAL_ADMIN_* in .env')
 test.skip(({ isMobile }) => isMobile, 'content checks run once')
 
 let api: APIRequestContext
@@ -92,6 +92,15 @@ test('editing a post updates the live page', async ({ page }, info) => {
     await page.goto(`/blog/${enc(thA)}`)
     return page.locator('h1').innerText()
   }, { timeout: 10_000 }).toBe(title)
+})
+
+test('publishing the English version later clears its earlier 404', async ({ page }, info) => {
+  const n = `${info.project.name}-${Date.now()}`
+  const id = await create('th', { title: `ภายหลัง ${n}`, slug: `ภายหลัง-${n}`, excerpt: 'ไทยก่อน', publishedAt: '2026-10-01T00:00:00Z', _status: 'published' })
+  ids.push(id)
+  expect((await page.goto(`/en/blog/later-${n}`))?.status()).toBe(404) // a visitor (or crawler) hits it while still Thai-only
+  await create('en', { title: 'Published later', slug: `later-${n}`, excerpt: 'Now in English', _status: 'published' }, id)
+  await expect.poll(async () => (await page.goto(`/en/blog/later-${n}`))?.status(), { timeout: 10_000 }).toBe(200)
 })
 
 test('unknown slugs and placeholder case studies 404', async ({ page }) => {

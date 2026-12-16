@@ -17,7 +17,7 @@ export function organizationJsonLd(locale: Locale) {
     telephone: contacts.phone,
     areaServed: org.areaServed,
     ...(org.foundingYear ? { foundingDate: String(org.foundingYear) } : {}),
-    sameAs: [contacts.lineUrl, ...socials.map((s) => s.url)],
+    sameAs: [contacts.lineUrl, ...socials.map((s) => s.url)].filter((u) => u.startsWith('http')),
   }
 }
 

@@ -21,5 +21,139 @@
         "d": "Answer Engine Optimization: จัดโครงสร้างข้อมูลแบรนด์ ให้ AI อ้างอิงและแนะนำคุณ"
       }
     ]
+  },
+  "nav": {
+    "links": [
+      {
+        "href": "#services",
+        "label": "บริการ"
+      },
+      {
+        "href": "#aeo",
+        "label": "AEO",
+        "dot": true
+      },
+      {
+        "href": "#work",
+        "label": "ผลงาน"
+      },
+      {
+        "href": "#plans",
+        "label": "แพ็กเกจ"
+      },
+      {
+        "href": "#faq",
+        "label": "คลังความรู้"
+      }
+    ],
+    "cta": "ขอ Audit ฟรี",
+    "openMenu": "เปิดเมนู",
+    "switchLang": "EN",
+    "switchLangLabel": "English version",
+    "mobile": [
+      {
+        "href": "#services",
+        "b": "บริการ",
+        "small": "Web design, SEO และ AEO"
+      },
+      {
+        "href": "#aeo",
+        "b": "AEO",
+        "isNew": true,
+        "small": "ให้ AI แนะนำธุรกิจของคุณ"
+      },
+      {
+        "href": "#work",
+        "b": "ผลงาน",
+        "small": "ผลลัพธ์จริงของลูกค้า"
+      },
+      {
+        "href": "#plans",
+        "b": "แพ็กเกจ",
+        "small": "เลือกจุดเริ่มต้นที่ใช่"
+      },
+      {
+        "href": "#faq",
+        "b": "คลังความรู้",
+        "small": "FAQ และคู่มือ"
+      }
+    ],
+    "mobileFoot": "รายงาน SEO + AI visibility ฟรี ภายใน 48 ชั่วโมง"
+  },
+  "footer": {
+    "tagline": "Website, SEO และ AEO สำหรับแบรนด์ที่อยากให้ทั้งคนและ AI ค้นเจอ",
+    "cta": "ขอ Audit ฟรี →",
+    "email": "อีเมล",
+    "line": "LINE",
+    "cols": [
+      {
+        "h": "บริการ",
+        "links": [
+          [
+            "#services",
+            "ออกแบบเว็บไซต์"
+          ],
+          [
+            "#services",
+            "SEO"
+          ],
+          [
+            "#aeo",
+            "AEO"
+          ],
+          [
+            "#audit",
+            "Audit ฟรี"
+          ]
+        ]
+      },
+      {
+        "h": "บริษัท",
+        "links": [
+          [
+            "#",
+            "เกี่ยวกับเรา"
+          ],
+          [
+            "#work",
+            "Case studies"
+          ],
+          [
+            "#plans",
+            "แพ็กเกจ"
+          ],
+          [
+            "#",
+            "ติดต่อเรา"
+          ]
+        ]
+      },
+      {
+        "h": "คลังความรู้",
+        "links": [
+          [
+            "#",
+            "บทความ"
+          ],
+          [
+            "#",
+            "คู่มือ AEO"
+          ],
+          [
+            "#faq",
+            "คำถามที่พบบ่อย"
+          ]
+        ]
+      }
+    ],
+    "copyright": "© 2026 Koon10 สงวนลิขสิทธิ์",
+    "privacy": "นโยบายความเป็นส่วนตัว",
+    "terms": "เงื่อนไขการใช้งาน"
+  },
+  "fab": {
+    "label": "ติดต่อเรา (LINE, โทร, อีเมล)",
+    "line": "LINE",
+    "call": "โทรหาเรา",
+    "email": "อีเมล"
   }
 }

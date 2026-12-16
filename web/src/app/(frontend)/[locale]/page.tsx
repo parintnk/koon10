@@ -14,5 +14,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Home({ params }: Props) {
   const { locale } = await params
   const dict = await getDictionary(locale)
-  return <h1>{dict.home.h1}</h1>
+  // ponytail: tall placeholder until Task 5 ports the sections
+  return <main style={{ minHeight: 3000 }}><h1>{dict.home.h1}</h1></main>
 }

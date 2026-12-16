@@ -7,7 +7,11 @@ export const siteConfig = {
     phone: '+66000000000',
     email: 'hello@koon10.com',
   },
-  socials: [] as { label: string; url: string }[],
+  socials: [
+    { label: 'Facebook', url: '#' },
+    { label: 'LinkedIn', url: '#' },
+    { label: 'Instagram', url: '#' },
+  ] as { label: string; url: string }[],
   org: {
     legalName: 'Koon10',
     foundingYear: undefined as number | undefined,

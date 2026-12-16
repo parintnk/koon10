@@ -44,3 +44,11 @@ test('seeded English article has no Thai', async ({ page }) => {
   test.skip(res?.status() === 404, 'launch articles not seeded (npm run seed:posts)')
   expect(await thaiOnPage(page)).toEqual([])
 })
+
+test('every article linked from the blog index opens', async ({ page, request }) => {
+  for (const index of ['/blog', '/en/blog']) {
+    await page.goto(index)
+    const hrefs = [...new Set(await page.locator('main a[href*="/blog/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!)))]
+    for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200)
+  }
+})

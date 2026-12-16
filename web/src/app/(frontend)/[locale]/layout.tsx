@@ -14,8 +14,6 @@ import '@/styles/global.css'
 
 const noto = Noto_Sans_Thai({ subsets: ['thai', 'latin'], display: 'swap', variable: '--font-noto' })
 
-export const dynamicParams = false
-
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))
 }

@@ -1,0 +1,13 @@
+import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
+import { revalidateTag } from 'next/cache'
+
+/** Expire the cached queries tagged `tag` so the next page view reads the edit (spec §17). */
+export function revalidateHooks(tag: string): { afterChange: CollectionAfterChangeHook[]; afterDelete: CollectionAfterDeleteHook[] } {
+  const run = ({ req }: { req: { context: Record<string, unknown> } }) => {
+    if (!req.context.disableRevalidate) revalidateTag(tag, { expire: 0 })
+  }
+  return {
+    afterChange: [({ doc, req }) => (run({ req }), doc)],
+    afterDelete: [({ doc, req }) => (run({ req }), doc)],
+  }
+}

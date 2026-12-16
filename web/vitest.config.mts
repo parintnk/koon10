@@ -12,7 +12,7 @@ export default defineConfig({
           name: 'int',
           environment: 'node',
           include: ['tests/int/**/*.int.test.ts'],
-          setupFiles: ['dotenv/config'],
+          setupFiles: ['tests/int/env.ts'],
           fileParallelism: false,
           testTimeout: 60_000,
           hookTimeout: 120_000,

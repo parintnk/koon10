@@ -8,6 +8,8 @@ import sharp from 'sharp'
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Leads } from './collections/Leads'
+import { Posts } from './collections/Posts'
+import { CaseStudies } from './collections/CaseStudies'
 import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
@@ -23,7 +25,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media, Leads],
+  collections: [Users, Media, Posts, CaseStudies, Leads],
   editor: lexicalEditor(),
   localization: {
     locales: ['th', 'en'],

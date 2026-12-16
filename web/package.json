@@ -14,7 +14,8 @@
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "perf": "node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.6",
@@ -46,6 +47,7 @@
     "eslint": "^9.16.0",
     "eslint-config-next": "16.4.6",
     "jsdom": "28.0.0",
+    "lighthouse": "^13.8.0",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
     "prettier": "^3.4.2",

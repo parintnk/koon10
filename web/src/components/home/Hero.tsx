@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Img as Image } from './Img'
 import type { Dictionary } from '@/i18n/dictionaries'
 import { html } from '@/lib/html'
 import { img, type ImgKey } from './images'

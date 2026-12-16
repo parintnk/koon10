@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { Img as Image } from './Img'
 import type { Dictionary } from '@/i18n/dictionaries'
 import { img, type ImgKey } from './images'
 import { ServiceTabs } from './ServiceTabs'

@@ -29,14 +29,14 @@ export default async function Home({ params }: Props) {
   const audit = localizePath('/', locale) + '#audit'
   return (
     <main>
-      <Hero t={d.hero} locale={locale} />
+      <Hero t={d.hero} form={d.form} locale={locale} />
       <Services t={d.services} />
       <AeoBand t={d.aeo} audit={audit} />
       <How t={d.how} />
       <Work t={d.work} />
       <Plans t={d.plans} audit={audit} />
       <Faq t={d.faq} />
-      <FinalCta t={d.final} form={d.hero.form} locale={locale} />
+      <FinalCta t={d.final} form={d.hero.form} lead={d.form} locale={locale} />
       <ScrollReveal />
       <JsonLd data={websiteJsonLd(locale)} />
       <JsonLd data={faqJsonLd(d.faq.items)} />

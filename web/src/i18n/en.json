@@ -593,5 +593,43 @@
       "No commitment"
     ],
     "alt": "Phone showing AI recommending a local business"
+  },
+  "form": {
+    "dialogTitle": "One more step: how should we reach you?",
+    "dialogIntro": "Our team will review your website and get back to you with the audit.",
+    "close": "Close",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "lineId": "LINE ID",
+    "company": "Company / brand",
+    "website": "Website",
+    "service": "Service you're interested in",
+    "message": "Anything else?",
+    "optional": "optional",
+    "contactHint": "Fill in at least one of these two.",
+    "chooseService": "Choose a service",
+    "services": {
+      "web-design": "Website design",
+      "seo": "SEO",
+      "aeo": "AEO (get recommended by AI)",
+      "bundle": "Bundle",
+      "unsure": "Not sure yet, advise me"
+    },
+    "consentBefore": "I agree that Koon10 may store and use this information to get back to me, as described in the",
+    "consentLink": "Privacy Policy",
+    "submit": "Send",
+    "sending": "Sending…",
+    "successTitle": "Thank you! We've got your details.",
+    "successBody": "The Koon10 team will be in touch soon.",
+    "errors": {
+      "required": "Please fill in this field.",
+      "contact": "Please give us an email address or a phone number.",
+      "email": "That email address doesn't look right.",
+      "consent": "Please accept the Privacy Policy before sending.",
+      "invalid": "This field doesn't look right.",
+      "rate": "Too many attempts. Please try again later, or message us on LINE.",
+      "server": "Something went wrong. Please try again, or message us on LINE."
+    }
   }
 }

@@ -21,6 +21,11 @@ export default buildConfig({
   },
   collections: [Users, Media],
   editor: lexicalEditor(),
+  localization: {
+    locales: ['th', 'en'],
+    defaultLocale: 'th',
+    fallback: false, // a page without its English version is not published in English
+  },
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

@@ -13,9 +13,10 @@
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
-    "test": "vitest run",
+    "test": "vitest run --project unit",
     "e2e": "playwright test",
-    "perf": "node scripts/lighthouse.mjs"
+    "perf": "node scripts/lighthouse.mjs",
+    "test:int": "vitest run --project int"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.6",

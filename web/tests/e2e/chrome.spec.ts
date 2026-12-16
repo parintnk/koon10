@@ -54,12 +54,7 @@ test('no Google Fonts requests', async ({ page }) => {
 })
 
 test('tailwind tokens compiled', async ({ page }) => {
+  // a utility the page really uses: production Tailwind drops unused classes
   await page.goto('/', { waitUntil: 'networkidle' })
-  const bg = await page.evaluate(() => {
-    const el = document.createElement('div')
-    el.className = 'bg-navy'
-    document.body.append(el)
-    return getComputedStyle(el).backgroundColor
-  })
-  expect(bg).toBe('rgb(11, 31, 58)')
+  await expect(page.locator('header a[hreflang="en"]').first()).toHaveCSS('color', 'rgb(91, 107, 130)') // --color-muted
 })

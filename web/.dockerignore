@@ -1,0 +1,10 @@
+node_modules
+.next
+.next-ga
+x
+media
+tests
+test-results
+playwright-report
+.env
+*.dump

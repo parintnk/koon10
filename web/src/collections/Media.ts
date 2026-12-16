@@ -12,5 +12,6 @@ export const Media: CollectionConfig = {
       required: true,
     },
   ],
-  upload: true,
+  // absolute in Docker (volume at /app/media); default relative dir in dev
+  upload: process.env.MEDIA_DIR ? { staticDir: process.env.MEDIA_DIR } : true,
 }

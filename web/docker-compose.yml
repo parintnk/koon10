@@ -1,0 +1,43 @@
+# Local production stack. Dev DB lives in docker-compose.dev.yml (port 5433).
+name: koon10-prod
+services:
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://localhost}
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://koon10:${POSTGRES_PASSWORD:-koon10}@db:5432/koon10
+    volumes:
+      - media:/app/media
+      - nextcache:/app/.next/cache
+    depends_on:
+      db: { condition: service_healthy }
+    restart: unless-stopped
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: koon10
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-koon10}
+      POSTGRES_DB: koon10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -U koon10
+      interval: 2s
+      retries: 30
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports: ['80:80', '443:443']
+    environment:
+      SITE_HOST: ${SITE_HOST:-localhost}
+      NOINDEX: ${NOINDEX:-1}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on: [app]
+    restart: unless-stopped
+volumes: { media: {}, nextcache: {}, pgdata: {}, caddydata: {} }

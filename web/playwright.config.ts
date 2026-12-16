@@ -8,6 +8,7 @@ export default defineConfig({
   use: {
     baseURL,
     trace: 'off',
+    ignoreHTTPSErrors: true, // Caddy's local CA when testing the Docker stack
     launchOptions: { executablePath: '/usr/bin/google-chrome' },
   },
   webServer: [

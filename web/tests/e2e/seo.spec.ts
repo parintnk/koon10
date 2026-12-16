@@ -46,9 +46,15 @@ test('seeded English article has no Thai', async ({ page }) => {
 })
 
 test('every article linked from the blog index opens', async ({ page, request }) => {
-  for (const index of ['/blog', '/en/blog']) {
+  const listed = async (index: string) => {
     await page.goto(index)
-    const hrefs = [...new Set(await page.locator('main a[href*="/blog/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!)))]
-    for (const href of hrefs) expect((await request.get(href)).status(), href).toBe(200)
+    return [...new Set(await page.locator('main a[href*="/blog/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!)))]
+  }
+  for (const index of ['/blog', '/en/blog']) {
+    const broken: string[] = []
+    for (const href of await listed(index)) if ((await request.get(href)).status() !== 200) broken.push(href)
+    // blog.spec deletes its fixture posts in parallel: a link only counts as broken if the index still lists it
+    const still = await listed(index)
+    expect(broken.filter((h) => still.includes(h))).toEqual([])
   }
 })

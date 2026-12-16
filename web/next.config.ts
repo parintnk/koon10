@@ -8,6 +8,7 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   images: {
     formats: ['image/webp'],
     localPatterns: [

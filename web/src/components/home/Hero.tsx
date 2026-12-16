@@ -5,7 +5,7 @@ import { img, type ImgKey } from './images'
 import { AuditForm } from './AuditForm'
 import { HeroSlider } from './HeroSlider'
 
-export function Hero({ t }: { t: Dictionary['hero'] }) {
+export function Hero({ t, locale }: { t: Dictionary['hero']; locale: string }) {
   const n = t.slides.length
   const pos = (j: number) => { let p = j % n; if (p > n / 2) p -= n; return p }
   const first = t.slides[0]
@@ -15,7 +15,7 @@ export function Hero({ t }: { t: Dictionary['hero'] }) {
         <span className="eyebrow">{t.eyebrow}</span>
         <h1 {...html(t.h1)} />
         <p className="lead">{t.lead}</p>
-        <AuditForm id="site" className="hero-form" t={t.form} />
+        <AuditForm id="site" className="hero-form" locale={locale} t={t.form} />
         <p className="micro">{t.micro}</p>
       </div>
       <div className="show" aria-roledescription="carousel" aria-label={t.carouselLabel}>

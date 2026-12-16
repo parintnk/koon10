@@ -8,6 +8,7 @@ import { organizationJsonLd } from '@/seo/jsonld'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { ContactFab } from '@/components/layout/ContactFab'
+import { Analytics } from '@/components/Analytics'
 import '@/styles/global.css'
 
 const noto = Noto_Sans_Thai({ subsets: ['thai', 'latin'], display: 'swap', variable: '--font-noto' })
@@ -31,6 +32,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <ContactFab dict={dict} />
         <JsonLd data={organizationJsonLd(locale)} />
       </body>
+      <Analytics />
     </html>
   )
 }

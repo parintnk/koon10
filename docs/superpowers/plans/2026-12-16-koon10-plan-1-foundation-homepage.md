@@ -52,7 +52,7 @@ Playwright, Tailwind CSS v4 (`@tailwindcss/postcss`), GSAP 3.15 (vendored, lazy)
 - **Performance budget:**
   - Lighthouse mobile ≥95;
   - CLS <0.05;
-  - homepage first-load JS ≤120 kB gzipped.
+  - homepage first-load JS ≤150 kB gzipped (initial-HTML scripts; lazy GSAP excluded — owner decision 2026-12-16).
 - **Content:**
   - contacts, socials, org facts, marketing numbers and plan cards are hard-coded;
   - contacts and org facts live in `web/src/site.config.ts`;
@@ -575,7 +575,7 @@ web/
     `chromePath: '/usr/bin/google-chrome'`, `--headless --no-sandbox`) in mobile
     form factor against `/` and `/en` on the production stack from Task 9;
   - prints the performance score, CLS, LCP and total first-load JS;
-  - exits 1 if score <95, CLS ≥0.05, or homepage JS >120 kB gzipped. Read the
+  - exits 1 if score <95, CLS ≥0.05, or homepage first-load JS >150 kB gzipped (scripts referenced by the initial HTML). Read the
     JS figure from the `next build` output, or sum the gzipped `script`
     transfer sizes in the Lighthouse network requests.
 - Add `npm run perf`.

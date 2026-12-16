@@ -356,7 +356,7 @@ the owner asks to edit them.
     - the mobile GSAP stacked cards.
   - GSAP is loaded with dynamic `import()` only when the viewport is 900 px or less
     and the services section is near the viewport.
-  - First-load JS budget: 120 kB or less, gzipped, on the homepage.
+  - First-load JS budget: 150 kB or less, gzipped, on the homepage (scripts in the initial HTML; lazily-imported chunks such as mobile-only GSAP excluded). Owner decision 2026-12-16: React 19 + Next 16 runtime alone is ~125 kB.
 - **Fonts:** `next/font/local` (or `next/font/google`, which self-hosts) for Noto Sans
   Thai. Load only the weights in use, with `display: swap` and an adjusted
   fallback, so there is no CLS.

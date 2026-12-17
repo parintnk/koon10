@@ -17,7 +17,7 @@
           "A CMS you can edit yourself"
         ],
         "link": [
-          "#",
+          "/services/web-design",
           "Explore web design →"
         ],
         "alt": "Architecture studio website shown on desktop and mobile"
@@ -32,7 +32,7 @@
           "Local SEO and Google Business Profile"
         ],
         "link": [
-          "#",
+          "/services/seo",
           "Explore SEO →"
         ],
         "alt": "Keyword ranking climbs to #3 and passes Core Web Vitals"
@@ -655,6 +655,247 @@
       "home": "Home",
       "services": "Services",
       "faqTitle": "Frequently asked questions"
+    }
+  },
+  "servicePages": {
+    "web-design": {
+      "metaTitle": "Website Design for Thai SMEs: Fast, Custom, SEO-Ready | Koon10",
+      "metaDescription": "Custom website design for businesses in Thailand. No templates, mobile-first, passes Core Web Vitals, SEO and Schema set up, and a CMS you can edit. Live in 4–6 weeks.",
+      "crumb": "Website design",
+      "h1": "Website Design That Looks Premium, Loads Fast and Ranks",
+      "answer": "Koon10 designs custom websites for small and medium businesses in Thailand. No templates: every site is mobile-first, passes Core Web Vitals, and launches with on-page SEO and Schema already set up. You get a CMS to edit content yourself, a live site in 4–6 weeks, and 30 days of support after launch.",
+      "sections": [
+        {
+          "h2": "A website that sells, not a brochure",
+          "p": "We design every page around one question: what does a customer need to see before they contact you? Then we place the copy, images and contact buttons to answer it on every screen size.",
+          "li": [
+            "Custom design, no templates",
+            "Designed for mobile first, then desktop",
+            "LINE, phone and email buttons that are easy to find"
+          ]
+        },
+        {
+          "h2": "Fast from launch day",
+          "p": "Speed is a requirement, not an extra. We serve WebP images at the right size for each screen and load only the scripts a page needs, so the site passes Core Web Vitals on real phones."
+        },
+        {
+          "h2": "Ready for SEO and AEO",
+          "p": "Every site we build has a correct heading structure, complete metadata, a sitemap and Schema that tell Google and AI assistants who you are, what you do and where.",
+          "li": [
+            "On-page SEO and Schema set up",
+            "Sitemap and hreflang for bilingual sites",
+            "Content structured so AI can cite it"
+          ]
+        },
+        {
+          "h2": "Edit it yourself",
+          "p": "You get a CMS to add articles, case studies and images on your own, plus 30 days of support after launch. If you want us to keep growing it, continue with the monthly SEO + AEO plan."
+        }
+      ],
+      "steps": [
+        {
+          "h3": "Audit and brief",
+          "p": "We review your current site, competitors and target customers to agree what the new site must do."
+        },
+        {
+          "h3": "Structure and design",
+          "p": "We plan the pages and key messages, and you approve the design before we build."
+        },
+        {
+          "h3": "Build and set up SEO",
+          "p": "We build the site, set up SEO and Schema, and test speed on mobile."
+        },
+        {
+          "h3": "Launch and 30 days of care",
+          "p": "We launch, show you how to use the CMS, and keep fixing things for 30 days."
+        }
+      ],
+      "faq": [
+        {
+          "q": "How long does a website take?",
+          "a": "A site in the Website plan goes live in 4–6 weeks, counted from when the brief is agreed and we have your content."
+        },
+        {
+          "q": "Do you use templates?",
+          "a": "No. We design every site from scratch for your business and your customers."
+        },
+        {
+          "q": "How many pages are included?",
+          "a": "The Website plan covers up to 8 custom-designed pages. For more pages or several branches, the Custom plan sets the scope with you."
+        },
+        {
+          "q": "Can I edit the content after launch?",
+          "a": "Yes. Every site comes with a CMS for adding and editing content, and we support you for 30 days after launch."
+        },
+        {
+          "q": "Will a new website rank on Google straight away?",
+          "a": "A new site launches with solid SEO foundations, but rankings take time and ongoing content. That work is part of the Growth — SEO + AEO plan."
+        },
+        {
+          "q": "How much does a website cost?",
+          "a": "It depends on the number of pages and the features you need. The Website plan is a one-time payment, and a quote is free with no obligation."
+        }
+      ],
+      "formTitle": "Get a website quote",
+      "formIntro": "Tell us about your business and the site you want. We will get back to you with a proposal.",
+      "plan": "Website"
+    },
+    "seo": {
+      "metaTitle": "SEO Agency in Bangkok for Thai SMEs | Koon10",
+      "metaDescription": "SEO services in Thailand: technical SEO, keyword strategy, content, local SEO and Google Business Profile. Starts with a free audit. Monthly, cancel anytime.",
+      "crumb": "SEO",
+      "h1": "An SEO Agency in Bangkok That Gets You Found on Google",
+      "answer": "Koon10 is an SEO agency in Bangkok for small and medium businesses. We fix technical SEO, target the keywords that bring sales, write content and run local SEO on Google Business Profile. Every project starts with a free audit and a 90-day roadmap, followed by monthly reports on rankings and leads.",
+      "sections": [
+        {
+          "h2": "What our SEO services include",
+          "p": "We measure SEO by the enquiries it brings, not just by traffic, so we start with the keywords that ready-to-buy customers actually search.",
+          "li": [
+            "Technical and on-page audit",
+            "Keyword strategy and content",
+            "Local SEO and Google Business Profile",
+            "Monthly report and review call"
+          ]
+        },
+        {
+          "h2": "SEO and AEO together",
+          "p": "AI assistants like ChatGPT and Gemini mostly cite pages that already rank and are well structured. That is why every piece of SEO work we do also adds Schema and answer-first content that both Google and AI can use."
+        },
+        {
+          "h2": "Who it is for",
+          "p": "Businesses with a website that Google and AI do not show yet, or with visitors who rarely get in touch. We work with your existing site, whether it runs on WordPress, Webflow, Shopify, Wix or custom code."
+        },
+        {
+          "h2": "SEO services in Thailand, without the hype",
+          "p": "Nobody controls Google rankings, so we do not guarantee positions. We tell you what we will do, when, and how we will measure it. Every month you see rankings, leads and delivered work, and you decide whether to continue."
+        }
+      ],
+      "steps": [
+        {
+          "h3": "Audit (week 1)",
+          "p": "We score your website, rankings and AI visibility against your main competitors."
+        },
+        {
+          "h3": "Plan (week 2)",
+          "p": "A 90-day roadmap tied to the keywords and questions that drive revenue."
+        },
+        {
+          "h3": "Execute (weeks 3–12)",
+          "p": "Technical fixes, content and Schema, with work delivered every week."
+        },
+        {
+          "h3": "Grow (monthly)",
+          "p": "We track rankings, leads and AI citations, then double down on what works."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is SEO?",
+          "a": "SEO (search engine optimization) is improving your website and content so Google understands them and shows your site when customers search for what you sell."
+        },
+        {
+          "q": "How long does SEO take to work?",
+          "a": "Technical fixes show results within weeks. Rankings and AI citations usually grow clearly within 3–6 months, and the monthly plan aims for first results within 90 days."
+        },
+        {
+          "q": "Can you guarantee first-page rankings?",
+          "a": "Nobody controls Google rankings. Agencies that guarantee positions often pick keywords nobody searches for. We target keywords that bring sales and report results every month."
+        },
+        {
+          "q": "Can you work on my existing website?",
+          "a": "Yes. We work with WordPress, Webflow, Shopify, Wix and custom-built sites."
+        },
+        {
+          "q": "How much do monthly SEO services cost?",
+          "a": "It depends on the size of your site and how competitive your keywords are. The Growth — SEO + AEO plan is monthly and you can cancel anytime. Quotes are free."
+        },
+        {
+          "q": "How is SEO different from AEO?",
+          "a": "SEO gets you ranked on Google. AEO gets AI assistants like ChatGPT and Gemini to cite and recommend you. AI relies on sites with good SEO, so we do both together."
+        }
+      ],
+      "formTitle": "Get a free SEO audit",
+      "formIntro": "Tell us about your website and we will get back to you with the audit results.",
+      "plan": "Growth — SEO + AEO"
+    },
+    "aeo": {
+      "metaTitle": "AEO Services: Get Recommended by ChatGPT and Gemini | Koon10",
+      "metaDescription": "AEO (answer engine optimization), also called AI SEO, gets ChatGPT, Gemini and Perplexity to cite and recommend your business. Schema, answer-first content and monthly AI visibility tracking.",
+      "crumb": "AEO",
+      "h1": "AEO Services: Get AI Assistants to Recommend Your Business",
+      "answer": "AEO (answer engine optimization), also called AI SEO, means getting AI assistants such as ChatGPT, Gemini and Perplexity to cite and recommend your business when customers ask. Koon10 does it with Schema and entity work, answer-first content, and monthly AI visibility reports.",
+      "sections": [
+        {
+          "h2": "How AI decides who to recommend",
+          "p": "When someone asks an AI assistant which provider to use, it searches the web and summarises answers from sources it trusts. Those are mostly pages that already rank well, business facts that are clear and consistent everywhere, and mentions on other reputable sites."
+        },
+        {
+          "h2": "What our AEO work includes",
+          "p": "We build on solid SEO and add what makes it easier for AI to understand and cite you.",
+          "li": [
+            "AI visibility tracking",
+            "Schema and entity optimization",
+            "Answer-first content",
+            "Consistent business facts across sources",
+            "Checks that AI crawlers can actually reach your site"
+          ]
+        },
+        {
+          "h2": "Honest measurement",
+          "p": "AI answers change every day. We ask the same questions in several phrasings, several times, across several assistants, record a baseline before we start, and compare with your competitors, so the numbers we report actually mean something."
+        },
+        {
+          "h2": "Why start now",
+          "p": "Customers are starting to ask AI instead of searching themselves, and few Thai businesses work on AEO seriously yet. Starting early is a chance to become the name AI remembers in your category."
+        }
+      ],
+      "steps": [
+        {
+          "h3": "AI visibility audit",
+          "p": "We ask several AI assistants the questions your customers really ask and see who gets recommended, and from which sources."
+        },
+        {
+          "h3": "Plan questions and content",
+          "p": "We pick the questions that drive revenue and plan the content and sources you need."
+        },
+        {
+          "h3": "Structure and write",
+          "p": "We add Schema, align your business facts, and write pages that answer questions directly."
+        },
+        {
+          "h3": "Measure monthly",
+          "p": "We report AI citations against your baseline and competitors, then adjust the plan."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is AEO?",
+          "a": "Answer engine optimization makes your brand a source that AI assistants like ChatGPT, Gemini and Perplexity cite when people ask about your type of business."
+        },
+        {
+          "q": "Is AEO the same as AI SEO?",
+          "a": "Yes. Some people call it AI SEO or GEO (generative engine optimization). They all mean getting AI assistants to recommend your business."
+        },
+        {
+          "q": "If I do AEO, do I still need SEO?",
+          "a": "Yes. AI mostly cites pages that already rank and are well structured. SEO is the foundation, and AEO builds on it."
+        },
+        {
+          "q": "How long until I see results?",
+          "a": "Technical fixes show results within weeks. Rankings and AI citations usually grow clearly within 3–6 months."
+        },
+        {
+          "q": "How do I know if AI mentions my business?",
+          "a": "We track AI visibility every month by asking a fixed set of questions in several phrasings across several assistants, and report how often you are recommended compared with competitors."
+        },
+        {
+          "q": "What does the free audit include?",
+          "a": "A technical SEO check, an overview of keyword gaps, and an AI visibility report showing where AI mentions you and your competitors."
+        }
+      ],
+      "formTitle": "Get a free AI visibility audit",
+      "formIntro": "Tell us about your business. We will check how AI talks about you and your competitors, then get back to you.",
+      "plan": "Growth — SEO + AEO"
     }
   }
 }

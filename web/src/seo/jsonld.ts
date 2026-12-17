@@ -70,3 +70,20 @@ export function articleJsonLd({ post, locale, path }: { post: ArticleSource; loc
     mainEntityOfPage: url + path,
   }
 }
+
+/** A service page's Service with the matching plan as an Offer. No price until real prices exist (spec §6). */
+export function serviceJsonLd({ locale, service, name, description, offerName }: {
+  locale: Locale; service: string; name: string; description: string; offerName: string
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    description,
+    serviceType: name,
+    url: url + localizePath(`/services/${service}`, locale),
+    provider: { '@id': `${url}/#org` },
+    areaServed: 'TH',
+    offers: { '@type': 'Offer', name: offerName, url: url + localizePath('/pricing', locale), availability: 'https://schema.org/InStock' },
+  }
+}

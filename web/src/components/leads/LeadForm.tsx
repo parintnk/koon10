@@ -17,7 +17,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus }: {
   variant: 'full' | 'audit'
   locale: Locale
   t: T
-  defaults?: { website?: string }
+  defaults?: { website?: string; service?: string }
   autoFocus?: boolean
 }) {
   const [state, formAction, isPending] = useActionState<FormState, FormData>(async (prev, fd) => {
@@ -119,7 +119,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus }: {
       )}
       <div className="lead-field">
         <label htmlFor={id('service')}>{t.service}</label>
-        <select id={id('service')} name="service" required defaultValue={v.service ?? ''} {...aria('service')}>
+        <select id={id('service')} name="service" required defaultValue={v.service ?? defaults?.service ?? ''} {...aria('service')}>
           <option value="" disabled>{t.chooseService}</option>
           {SERVICES.map((s) => <option key={s} value={s}>{t.services[s]}</option>)}
         </select>

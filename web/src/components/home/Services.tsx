@@ -3,8 +3,10 @@ import type { Dictionary } from '@/i18n/dictionaries'
 import { img, type ImgKey } from './images'
 import { ServiceTabs } from './ServiceTabs'
 import { MobileServiceCards } from './MobileServiceCards'
+import type { Locale } from '@/i18n/config'
+import { localizePath } from '@/i18n/routing'
 
-export function Services({ t }: { t: Dictionary['services'] }) {
+export function Services({ t, locale }: { t: Dictionary['services']; locale: Locale }) {
   return (
     <section id="services">
       {/* no JS = tabs can't open: show every service body (no CLS for JS users, unlike a JS-added class) */}
@@ -29,7 +31,7 @@ export function Services({ t }: { t: Dictionary['services'] }) {
                     <Image className="svc-mimg" src={img[s.img as ImgKey]} alt="" width={1600} height={1200} sizes="(max-width: 900px) 90vw, 1px" />
                     <p>{s.d}</p>
                     <ul>{s.li.map((x) => <li key={x}>{x}</li>)}</ul>
-                    <a href={s.link[0]} className="link">{s.link[1]}</a>
+                    <a href={s.link[0].startsWith('/') ? localizePath(s.link[0], locale) : s.link[0]} className="link">{s.link[1]}</a>
                   </div></div>
                 </div>
               ))}

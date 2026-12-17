@@ -15,7 +15,7 @@ export function PageHero({ crumbs, h1, intro, children }: { crumbs: Crumb[]; h1:
             </span>
           ))}
         </nav>
-        <h1 className="max-w-[900px] text-[clamp(32px,5vw,54px)] font-extrabold leading-[1.15] tracking-[-0.02em] text-navy">{h1}</h1>
+        <h1 className="mx-0 max-w-[900px] text-[clamp(32px,5vw,54px)] font-extrabold leading-[1.15] tracking-[-0.02em] text-navy">{h1}</h1>
         {intro && <p className="page-answer mt-5 max-w-[760px] text-[19px] leading-[1.7] text-ink">{intro}</p>}
         {children}
       </div>
@@ -23,15 +23,25 @@ export function PageHero({ crumbs, h1, intro, children }: { crumbs: Crumb[]; h1:
   )
 }
 
-export function Section({ h2, lead, id, children, soft }: { h2: string; lead?: string; id?: string; children?: ReactNode; soft?: boolean }) {
-  return (
-    <section id={id} className={soft ? 'bg-soft' : undefined}>
-      <div className="wrap">
-        <div className="sec-head">
-          <div><h2>{h2}</h2></div>
-          {lead && <p>{lead}</p>}
+/** With a lead: the homepage two-column section head. Without: heading left, text right (like the FAQ). */
+export function Section({ h2, lead, id, children }: { h2: string; lead?: string; id?: string; children?: ReactNode }) {
+  if (lead)
+    return (
+      <section id={id}>
+        <div className="wrap">
+          <div className="sec-head">
+            <div><h2>{h2}</h2></div>
+            <p>{lead}</p>
+          </div>
+          {children}
         </div>
-        {children}
+      </section>
+    )
+  return (
+    <section id={id} className="!py-16 max-[900px]:!py-10 [&+&]:border-t [&+&]:border-line">
+      <div className="wrap grid gap-14 md:grid-cols-[1fr_1.6fr] max-[900px]:gap-4">
+        <h2 className="!text-[clamp(26px,3vw,36px)]">{h2}</h2>
+        <div className="text-[18px] leading-[1.75] text-ink">{children}</div>
       </div>
     </section>
   )

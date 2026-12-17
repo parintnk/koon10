@@ -30,7 +30,7 @@ export default async function Home({ params }: Props) {
   return (
     <main>
       <Hero t={d.hero} form={d.form} locale={locale} />
-      <Services t={d.services} />
+      <Services t={d.services} locale={locale} />
       <AeoBand t={d.aeo} audit={audit} />
       <How t={d.how} />
       <Work t={d.work} />

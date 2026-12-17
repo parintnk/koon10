@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { siteConfig } from '@/site.config'
 import { buildMetadata } from '@/seo/metadata'
-import { articleJsonLd, faqJsonLd, organizationJsonLd } from '@/seo/jsonld'
+import { articleJsonLd, faqJsonLd, organizationJsonLd, serviceJsonLd } from '@/seo/jsonld'
 import { JsonLd } from '@/seo/JsonLd'
 import { contentEntries, sitemapEntries } from '@/seo/sitemap'
 
@@ -72,5 +72,18 @@ describe('articleJsonLd', () => {
       author: { '@type': 'Organization', name: 'ทีม Koon10' }, publisher: { '@id': `${u}/#org` },
       mainEntityOfPage: `${u}/blog/x`,
     })
+  })
+})
+
+describe('serviceJsonLd', () => {
+  it('is a Service offered by the org, with an Offer that links to pricing and has no price', () => {
+    for (const [locale, pricing] of [['th', '/pricing'], ['en', '/en/pricing']] as const) {
+      const j = serviceJsonLd({ locale, service: 'seo', name: 'SEO', description: 'D', offerName: 'Growth' }) as Record<string, any>
+      expect(j['@type']).toBe('Service')
+      expect(j.provider).toEqual({ '@id': `${u}/#org` })
+      expect(j.offers.url).toBe(u + pricing)
+      expect(j.url).toBe(u + (locale === 'th' ? '/services/seo' : '/en/services/seo'))
+      expect(JSON.stringify(j)).not.toMatch(/"price/)
+    }
   })
 })

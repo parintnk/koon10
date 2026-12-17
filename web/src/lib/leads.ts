@@ -81,10 +81,17 @@ export async function createLead(
   const hash = ipHash(ctx.ip)
   if (!(await checkRateLimit(payload, hash, ctx.now))) return { ok: false, error: 'rate' }
   const { hp: _hp, startedAt: _s, sentAt: _t, consent: _c, ...fields } = input
-  const doc = await payload.create({
-    collection: 'leads',
-    overrideAccess: true,
-    data: { ...fields, consent: true, consentAt: ctx.now.toISOString(), ipHash: hash, status: 'new' },
-  })
-  return { ok: true, id: doc.id }
+  try {
+    const doc = await payload.create({
+      collection: 'leads',
+      overrideAccess: true,
+      data: { ...fields, consent: true, consentAt: ctx.now.toISOString(), ipHash: hash, status: 'new' },
+    })
+    return { ok: true, id: doc.id }
+  } catch (e) {
+    // a concurrent submit with the same id inserted first (the unique index refused ours): that lead is stored
+    const { totalDocs } = await payload.count({ collection: 'leads', where: { submissionId: { equals: input.submissionId } } })
+    if (totalDocs) return { ok: true, id: input.submissionId }
+    throw e
+  }
 }

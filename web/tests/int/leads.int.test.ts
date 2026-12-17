@@ -1,4 +1,4 @@
-import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { randomUUID } from 'node:crypto'
 import type { Payload } from 'payload'
 import { getTestPayload, resetCollections } from './setup'
@@ -55,6 +55,16 @@ describe('createLead replay', () => {
     const b = await createLead(payload, valid({ submissionId: id }), { ip: '9.9.9.9', now })
     expect(a.ok && b.ok).toBe(true)
     expect((await payload.count({ collection: 'leads', where: { submissionId: { equals: id } } })).totalDocs).toBe(1)
+  })
+  it('a duplicate that passes the replay check before the first insert lands (concurrent submit) still reports success', async () => {
+    const input = valid()
+    await createLead(payload, input, { ip: '9.9.9.9', now })
+    // the second request counted before the first one inserted: force that interleaving
+    const count = vi.spyOn(payload, 'count').mockResolvedValueOnce({ totalDocs: 0 })
+    const r = await createLead(payload, input, { ip: '9.9.9.9', now })
+    count.mockRestore()
+    expect(r).toEqual({ ok: true, id: input.submissionId })
+    expect((await payload.count({ collection: 'leads', where: { submissionId: { equals: input.submissionId } } })).totalDocs).toBe(1)
   })
 })
 

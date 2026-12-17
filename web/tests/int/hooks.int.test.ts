@@ -37,6 +37,20 @@ describe('the last admin stays an admin', () => {
   })
 })
 
+describe('bulk actions in the Users list', () => {
+  it('a bulk delete or edit-many that would remove every admin is refused as a whole', async () => {
+    await resetCollections(payload, ['users'])
+    for (const email of ['a@k10.test', 'b@k10.test'])
+      await payload.create({ collection: 'users', data: { email, password: 'pw-123456', role: 'admin' } })
+    const admins = { role: { equals: 'admin' } } as const
+    const count = async () => (await payload.count({ collection: 'users', where: admins })).totalDocs
+    await expect(payload.delete({ collection: 'users', where: admins })).rejects.toThrow(/last admin/)
+    expect(await count()).toBe(2)
+    await expect(payload.update({ collection: 'users', where: admins, data: { role: 'editor' } })).rejects.toThrow(/last admin/)
+    expect(await count()).toBe(2)
+  })
+})
+
 describe('foundations migration', () => {
   it('down refuses before touching the database', async () => {
     const execute = vi.fn()

@@ -25,5 +25,6 @@ export function getTestPayload(): Promise<Payload> {
 
 export async function resetCollections(payload: Payload, slugs: string[]) {
   for (const collection of slugs)
-    await payload.delete({ collection: collection as 'users', where: { id: { exists: true } }, overrideAccess: true })
+    if (collection === 'users') await payload.db.deleteMany({ collection, where: { id: { exists: true } } }) // the last-admin guard rightly refuses "delete everyone"
+    else await payload.delete({ collection: collection as 'users', where: { id: { exists: true } }, overrideAccess: true })
 }

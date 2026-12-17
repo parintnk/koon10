@@ -42,6 +42,7 @@ test('seeded English article has no Thai', async ({ page }) => {
 })
 
 test('every article linked from the blog index opens', async ({ page, request }) => {
+  test.setTimeout(60_000) // two indexes, each read twice, plus one request per listed post (blog.spec adds fixtures in parallel)
   const listed = async (index: string) => {
     await page.goto(index)
     return [...new Set(await page.locator('main a[href*="/blog/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!)))]

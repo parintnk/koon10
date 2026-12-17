@@ -58,3 +58,12 @@ test('tailwind tokens compiled', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' })
   await expect(page.locator('header a[hreflang="en"]').first()).toHaveCSS('color', 'rgb(91, 107, 130)') // --color-muted
 })
+
+for (const [base, services, privacy] of [['/blog', '/#services', '/privacy'], ['/en/blog', '/en#services', '/en/privacy']]) {
+  test(`header and footer links are real pages on ${base}`, async ({ page }) => {
+    await page.goto(base)
+    await expect(page.locator('header .nav ul a').first()).toHaveAttribute('href', services)
+    await expect(page.locator('footer .legal a').filter({ hasText: /นโยบายความเป็นส่วนตัว|Privacy/ })).toHaveAttribute('href', privacy)
+    expect(await page.locator('header a[href="#"], footer a[href="#"]').count()).toBe(0)
+  })
+}

@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { thaiOnPage } from './helpers/thai'
 
 for (const path of ['/', '/en']) {
   test(`${path} has canonical, hreflang and org JSON-LD`, async ({ page }) => {
@@ -25,11 +26,6 @@ test('llms.txt and sitemap are served', async ({ request }) => {
   expect(sm).toContain('hreflang="en"')
 })
 
-const thaiOnPage = (page: Page) => page.evaluate(() => {
-  const clone = document.body.cloneNode(true) as HTMLElement
-  clone.querySelectorAll('script, [hreflang]').forEach((e) => e.remove())
-  return clone.innerText.match(/[ก-ฺเ-๛]+/g) ?? []
-})
 
 test('/en is a real English page', async ({ page }) => {
   await page.goto('/')

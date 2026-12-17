@@ -45,3 +45,11 @@ describe('review fixes', () => {
     expect(routeRequest('/logo.png', '')).toEqual({ action: 'next' })
   })
 })
+
+describe('localizePath with a fragment', () => {
+  it('keeps the fragment on the locale root without an extra slash', () => {
+    expect(localizePath('/#services', 'en')).toBe('/en#services')
+    expect(localizePath('/#services', 'th')).toBe('/#services')
+    expect(localizePath('/pricing', 'en')).toBe('/en/pricing')
+  })
+})

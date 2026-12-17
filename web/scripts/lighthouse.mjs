@@ -12,7 +12,7 @@ const chrome = await launch({
 let ok = true
 try {
   // a launch article (seeded by `npm run seed:posts`) gets the same score/CLS gate; the JS budget is a homepage rule
-  for (const path of ['/', '/en', '/blog/' + encodeURIComponent('seo-คืออะไร')]) {
+  for (const path of ['/', '/en', '/services/aeo', '/blog/' + encodeURIComponent('seo-คืออะไร')]) {
     // median of 5 runs (Lighthouse CI practice): single local runs swing on TBT from CPU noise
     const runs = []
     for (let i = 0; i < 5; i++) runs.push((await lighthouse(base + path, { port: chrome.port, onlyCategories: ['performance'], output: 'json' })).lhr)

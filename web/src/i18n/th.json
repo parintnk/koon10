@@ -58,24 +58,24 @@
   "nav": {
     "links": [
       {
-        "href": "#services",
+        "href": "/#services",
         "label": "บริการ"
       },
       {
-        "href": "#aeo",
+        "href": "/services/aeo",
         "label": "AEO",
         "dot": true
       },
       {
-        "href": "#work",
+        "href": "/work",
         "label": "ผลงาน"
       },
       {
-        "href": "#plans",
+        "href": "/pricing",
         "label": "แพ็กเกจ"
       },
       {
-        "href": "#faq",
+        "href": "/blog",
         "label": "คลังความรู้"
       }
     ],
@@ -85,28 +85,28 @@
     "switchLangLabel": "English version",
     "mobile": [
       {
-        "href": "#services",
+        "href": "/#services",
         "b": "บริการ",
         "small": "Web design, SEO และ AEO"
       },
       {
-        "href": "#aeo",
+        "href": "/services/aeo",
         "b": "AEO",
         "isNew": true,
         "small": "ให้ AI แนะนำธุรกิจของคุณ"
       },
       {
-        "href": "#work",
+        "href": "/work",
         "b": "ผลงาน",
         "small": "ผลลัพธ์จริงของลูกค้า"
       },
       {
-        "href": "#plans",
+        "href": "/pricing",
         "b": "แพ็กเกจ",
         "small": "เลือกจุดเริ่มต้นที่ใช่"
       },
       {
-        "href": "#faq",
+        "href": "/blog",
         "b": "คลังความรู้",
         "small": "FAQ และคู่มือ"
       }
@@ -123,19 +123,19 @@
         "h": "บริการ",
         "links": [
           [
-            "#services",
+            "/services/web-design",
             "ออกแบบเว็บไซต์"
           ],
           [
-            "#services",
+            "/services/seo",
             "SEO"
           ],
           [
-            "#aeo",
+            "/services/aeo",
             "AEO"
           ],
           [
-            "#audit",
+            "/#audit",
             "Audit ฟรี"
           ]
         ]
@@ -144,19 +144,19 @@
         "h": "บริษัท",
         "links": [
           [
-            "#",
+            "/about",
             "เกี่ยวกับเรา"
           ],
           [
-            "#work",
+            "/work",
             "Case studies"
           ],
           [
-            "#plans",
+            "/pricing",
             "แพ็กเกจ"
           ],
           [
-            "#",
+            "/contact",
             "ติดต่อเรา"
           ]
         ]
@@ -165,23 +165,22 @@
         "h": "คลังความรู้",
         "links": [
           [
-            "#",
+            "/blog",
             "บทความ"
           ],
           [
-            "#",
+            "/blog/aeo-คืออะไร",
             "คู่มือ AEO"
           ],
           [
-            "#faq",
+            "/#faq",
             "คำถามที่พบบ่อย"
           ]
         ]
       }
     ],
     "copyright": "© 2026 Koon10 สงวนลิขสิทธิ์",
-    "privacy": "นโยบายความเป็นส่วนตัว",
-    "terms": "เงื่อนไขการใช้งาน"
+    "privacy": "นโยบายความเป็นส่วนตัว"
   },
   "fab": {
     "label": "ติดต่อเรา (LINE, โทร, อีเมล)",
@@ -650,5 +649,12 @@
     "challenge": "โจทย์",
     "approach": "สิ่งที่เราทำ",
     "results": "ผลลัพธ์"
+  },
+  "pages": {
+    "common": {
+      "home": "หน้าแรก",
+      "services": "บริการ",
+      "faqTitle": "คำถามที่พบบ่อย"
+    }
   }
 }

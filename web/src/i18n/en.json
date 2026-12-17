@@ -58,24 +58,24 @@
   "nav": {
     "links": [
       {
-        "href": "#services",
+        "href": "/#services",
         "label": "Services"
       },
       {
-        "href": "#aeo",
+        "href": "/services/aeo",
         "label": "AEO",
         "dot": true
       },
       {
-        "href": "#work",
+        "href": "/work",
         "label": "Results"
       },
       {
-        "href": "#plans",
+        "href": "/pricing",
         "label": "Plans"
       },
       {
-        "href": "#faq",
+        "href": "/blog",
         "label": "Resources"
       }
     ],
@@ -85,28 +85,28 @@
     "switchLangLabel": "Thai version",
     "mobile": [
       {
-        "href": "#services",
+        "href": "/#services",
         "b": "Services",
         "small": "Web design, SEO and AEO"
       },
       {
-        "href": "#aeo",
+        "href": "/services/aeo",
         "b": "AEO",
         "isNew": true,
         "small": "Get AI to recommend your business"
       },
       {
-        "href": "#work",
+        "href": "/work",
         "b": "Results",
         "small": "Real client outcomes"
       },
       {
-        "href": "#plans",
+        "href": "/pricing",
         "b": "Plans",
         "small": "Pick the right starting point"
       },
       {
-        "href": "#faq",
+        "href": "/blog",
         "b": "Resources",
         "small": "FAQ and guides"
       }
@@ -123,19 +123,19 @@
         "h": "Services",
         "links": [
           [
-            "#services",
+            "/services/web-design",
             "Web design"
           ],
           [
-            "#services",
+            "/services/seo",
             "SEO"
           ],
           [
-            "#aeo",
+            "/services/aeo",
             "AEO"
           ],
           [
-            "#audit",
+            "/#audit",
             "Free audit"
           ]
         ]
@@ -144,19 +144,19 @@
         "h": "Company",
         "links": [
           [
-            "#",
+            "/about",
             "About us"
           ],
           [
-            "#work",
+            "/work",
             "Case studies"
           ],
           [
-            "#plans",
+            "/pricing",
             "Plans"
           ],
           [
-            "#",
+            "/contact",
             "Contact"
           ]
         ]
@@ -165,23 +165,22 @@
         "h": "Resources",
         "links": [
           [
-            "#",
+            "/blog",
             "Articles"
           ],
           [
-            "#",
+            "/blog/what-is-aeo",
             "AEO guide"
           ],
           [
-            "#faq",
+            "/#faq",
             "FAQ"
           ]
         ]
       }
     ],
     "copyright": "© 2026 Koon10. All rights reserved.",
-    "privacy": "Privacy policy",
-    "terms": "Terms of use"
+    "privacy": "Privacy policy"
   },
   "fab": {
     "label": "Contact us (LINE, phone, email)",
@@ -650,5 +649,12 @@
     "challenge": "The challenge",
     "approach": "What we did",
     "results": "Results"
+  },
+  "pages": {
+    "common": {
+      "home": "Home",
+      "services": "Services",
+      "faqTitle": "Frequently asked questions"
+    }
   }
 }

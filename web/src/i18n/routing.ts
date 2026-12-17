@@ -19,5 +19,6 @@ export function routeRequest(pathname: string, search: string): RouteResult {
 
 export function localizePath(path: string, locale: Locale): string {
   if (locale === 'th') return path
-  return path === '/' ? '/en' : '/en' + path
+  if (path === '/' || path.startsWith('/#')) return '/en' + path.slice(1)
+  return '/en' + path
 }

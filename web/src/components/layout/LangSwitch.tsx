@@ -13,8 +13,7 @@ export function LangSwitch({ locale, label, ariaLabel }: { locale: Locale; label
   const bare = path.replace(/^\/en(?=\/|$)/, '') || '/'
   const other: Locale = locale === 'th' ? 'en' : 'th'
   const section = bare.match(CMS_SECTION)
-  // ponytail: /work has no index until Plan 3, so a case study falls back to the homepage
-  const fallback = section ? (section[1] === 'blog' ? '/blog' : '/') : bare
+  const fallback = section ? '/' + section[1] : bare
   const [href, setHref] = useState(localizePath(fallback, other))
 
   useEffect(() => {

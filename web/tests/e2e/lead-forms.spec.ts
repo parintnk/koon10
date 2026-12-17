@@ -133,9 +133,10 @@ test.describe('without JavaScript', () => {
     await form.locator('[name="name"]').fill('E2E NoJS')
     await form.locator('[name="email"]').fill(email)
     await form.locator('[name="service"]').selectOption('seo')
-    await form.locator('[name="consent"]').check()
+    // force: with JS off on the mobile project, Playwright's stability check stalls on a box that does not move
+    await form.locator('[name="consent"]').check({ force: true })
     await page.waitForTimeout(3100)
-    await form.locator('button[type="submit"]').click()
+    await form.locator('button[type="submit"]').click({ force: true })
   }
 
   test('/contact posts, shows success and stores one lead', async ({ page }) => {

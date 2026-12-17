@@ -8,5 +8,7 @@ import pSaas from '@/assets/img/p-saas.webp'
 import seo from '@/assets/img/seo.webp'
 import web from '@/assets/img/web.webp'
 
-export const img = { aeo, final, seo, web, 'p-coffee': pCoffee, 'p-dental': pDental, 'p-fitness': pFitness, 'p-hotel': pHotel, 'p-saas': pSaas }
+import about from '@/assets/img/web.webp' // ponytail: placeholder until the generated about image lands
+
+export const img = { about, aeo, final, seo, web, 'p-coffee': pCoffee, 'p-dental': pDental, 'p-fitness': pFitness, 'p-hotel': pHotel, 'p-saas': pSaas }
 export type ImgKey = keyof typeof img

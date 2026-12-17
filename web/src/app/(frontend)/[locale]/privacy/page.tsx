@@ -20,7 +20,7 @@ export default async function Privacy({ params }: { params: Promise<{ locale: Lo
   return (
     <main>
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: c.home, path: '/' }, { name: p.crumb, path: '/privacy' }])} />
-      <PageHero crumbs={[{ name: c.home, href: localizePath('/', locale) }, { name: p.crumb }]} h1={p.h1} intro={p.updated} />
+      <PageHero crumbs={[{ name: c.home, href: localizePath('/', locale) }, { name: p.crumb }]} h1={p.h1} intro={p.updated} kicker={p.crumb} />
       {p.sections.map((s, i) => (
         <Section key={s.h2} h2={s.h2}>
           <p className="m-0">{s.p}</p>

@@ -4,7 +4,8 @@ import { localizePath } from '@/i18n/routing'
 import { siteConfig } from '@/site.config'
 import { JsonLd } from '@/seo/JsonLd'
 import { breadcrumbJsonLd } from '@/seo/jsonld'
-import { PageHero } from '@/components/page/parts'
+import { LeadBand, PageHero } from '@/components/page/parts'
+import { Icon } from '@/components/page/icons'
 import { pageMetadata } from '@/components/page/meta'
 import { LeadForm } from '@/components/leads/LeadForm'
 
@@ -27,33 +28,27 @@ export default async function Contact({ params, searchParams }: Props) {
   return (
     <main>
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: c.home, path: '/' }, { name: p.crumb, path: '/contact' }])} />
-      <PageHero crumbs={[{ name: c.home, href: localizePath('/', locale) }, { name: p.crumb }]} h1={p.h1} intro={p.intro} />
-      <section className="!pt-14">
-        <div className="wrap grid gap-14 md:grid-cols-[1fr_1.6fr]">
-          <div>
-            <h2 className="!text-[clamp(24px,2.6vw,32px)]">{p.channelsTitle}</h2>
-            <ul className="mt-6 grid list-none gap-4 p-0 text-[18px]">
-              <li><small className="block text-muted">LINE</small><a href={contacts.lineUrl}>{contacts.lineId}</a></li>
-              <li><small className="block text-muted">{d.form.phone}</small><a href={`tel:${contacts.phone}`}>{contacts.phone}</a></li>
-              <li><small className="block text-muted">{d.footer.email}</small><a href={`mailto:${contacts.email}`}>{contacts.email}</a></li>
-            </ul>
-          </div>
-          <div id="lead">
-            {sp.sent ? (
-              <div className="lead-done" role="status">
-                <p className="lead-done-title">{d.form.successTitle}</p>
-                <p>{d.form.successBody}</p>
-              </div>
-            ) : (
-              <>
-                <h2 className="mb-6 !text-[clamp(24px,2.6vw,32px)]">{p.formTitle}</h2>
-                {formError && <p className="lead-err mb-4" role="alert">{formError}</p>}
-                <LeadForm variant="full" locale={locale} t={d.form} defaults={{ website }} renderedAt={Date.now()} />
-              </>
-            )}
-          </div>
-        </div>
+      <PageHero crumbs={[{ name: c.home, href: localizePath('/', locale) }, { name: p.crumb }]} h1={p.h1} intro={p.intro} kicker={p.crumb} />
+      <section className="!pt-14 !pb-6">
+        <ul className="wrap grid list-none gap-4 p-0 md:grid-cols-3" aria-label={p.channelsTitle}>
+          <li><a className="channel" href={contacts.lineUrl}><span className="feat-icon"><Icon name="chat" /></span><span><small>LINE</small><b>{contacts.lineId}</b></span></a></li>
+          <li><a className="channel" href={`tel:${contacts.phone}`}><span className="feat-icon"><Icon name="phone" /></span><span><small>{d.form.phone}</small><b>{contacts.phone}</b></span></a></li>
+          <li><a className="channel" href={`mailto:${contacts.email}`}><span className="feat-icon"><Icon name="mail" /></span><span><small>{d.footer.email}</small><b>{contacts.email}</b></span></a></li>
+        </ul>
       </section>
+      <LeadBand h2={p.formTitle} p={d.final.p} ticks={d.final.ticks}>
+        {sp.sent ? (
+          <div className="lead-done" role="status">
+            <p className="lead-done-title">{d.form.successTitle}</p>
+            <p>{d.form.successBody}</p>
+          </div>
+        ) : (
+          <>
+            {formError && <p className="lead-err mb-4" role="alert">{formError}</p>}
+            <LeadForm variant="full" locale={locale} t={d.form} defaults={{ website }} renderedAt={Date.now()} />
+          </>
+        )}
+      </LeadBand>
     </main>
   )
 }

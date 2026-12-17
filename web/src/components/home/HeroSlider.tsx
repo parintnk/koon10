@@ -39,7 +39,7 @@ export function HeroSlider() {
     root.addEventListener('click', onClick, o); root.addEventListener('pointerdown', down, o); root.addEventListener('pointerup', up, o)
     root.addEventListener('mouseenter', stop, o); root.addEventListener('mouseleave', resume, o)
     root.addEventListener('focusin', stop, o); root.addEventListener('focusout', out, o)
-    play()
+    resume() // not play(): a keyboard user may already be on a control when the script arrives
     return () => { stop(); ac.abort() }
   }, [])
   return null

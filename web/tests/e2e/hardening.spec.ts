@@ -24,6 +24,25 @@ test('service tabs start auto-advancing after growing from phone to desktop', as
   expect(await page.locator('.svc-item.on .bar').evaluate((e) => getComputedStyle(e).animationName)).toBe('svcfill')
 })
 
+test('hero autoplay stays paused when a control was focused before the script ran', async ({ page }) => {
+  // hold the scripts back so the keyboard focus lands first, as on a slow phone
+  let release!: () => void
+  const gate = new Promise<void>((r) => (release = r))
+  await page.route('**/_next/static/chunks/**', async (route) => {
+    await gate
+    await route.continue()
+  })
+  await page.goto('/', { waitUntil: 'commit' }) // the scripts are held, so DOMContentLoaded waits; the HTML is enough
+  await page.locator('.show .next').waitFor()
+  const active = () => page.locator('.show .dots button').evaluateAll((bs) => bs.findIndex((b) => b.getAttribute('aria-current') === 'true'))
+  await page.locator('.show .next').focus()
+  const before = await active()
+  release()
+  await page.waitForLoadState('networkidle')
+  await page.waitForTimeout(4000)
+  expect(await active()).toBe(before)
+})
+
 test('hero autoplay pauses while a slider control has keyboard focus', async ({ page }) => {
   await page.goto('/')
   const active = () => page.locator('.show .dots button').evaluateAll((bs) => bs.findIndex((b) => b.getAttribute('aria-current') === 'true'))

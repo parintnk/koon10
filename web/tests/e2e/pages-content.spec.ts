@@ -45,7 +45,8 @@ test('/work hides placeholder case studies and falls back to the homepage result
     await expect(page.locator(`main a[href$="${slug}"]`)).toHaveCount(0)
     await expect(page.locator('#work')).toHaveCount(1) // homepage results section as the fallback
   } finally {
-    await request.delete(`/api/case-studies/${id}`)
+    // the API connection sat idle during page.goto; Node may have closed it (keep-alive 5 s): retry once on a reset
+    await request.delete(`/api/case-studies/${id}`).catch(() => request.delete(`/api/case-studies/${id}`))
   }
 })
 

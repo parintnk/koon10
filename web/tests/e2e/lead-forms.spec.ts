@@ -133,10 +133,13 @@ test.describe('without JavaScript', () => {
     await form.locator('[name="name"]').fill('E2E NoJS')
     await form.locator('[name="email"]').fill(email)
     await form.locator('[name="service"]').selectOption('seo')
-    // force: with JS off on the mobile project, Playwright's stability check stalls on a box that does not move
-    await form.locator('[name="consent"]').check({ force: true })
+    // keyboard, not clicks: on the mobile project floating UI can sit over the box, and JS is off
+    const consent = form.locator('[name="consent"]')
+    await consent.focus()
+    await page.keyboard.press('Space')
+    await expect(consent).toBeChecked()
     await page.waitForTimeout(3100)
-    await form.locator('button[type="submit"]').click({ force: true })
+    await form.locator('[name="name"]').press('Enter')
   }
 
   test('/contact posts, shows success and stores one lead', async ({ page }) => {

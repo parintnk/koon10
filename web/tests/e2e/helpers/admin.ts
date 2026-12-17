@@ -1,5 +1,5 @@
 import 'dotenv/config'
-import { mkdirSync, rmdirSync } from 'node:fs'
+import { mkdirSync, rmdirSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { APIRequestContext } from '@playwright/test'
@@ -7,10 +7,13 @@ import type { APIRequestContext } from '@playwright/test'
 // Payload keeps a user's sessions in one array: two workers logging in as the same user at once can drop a
 // session (later requests then get 403). Logins therefore take turns across workers through a lock directory.
 const LOCK = join(tmpdir(), 'k10-e2e-login.lock')
+const STALE_MS = 60_000
 async function oneAtATime<T>(f: () => Promise<T>): Promise<T> {
   for (let i = 0; ; i++) {
     try { mkdirSync(LOCK); break } catch {
-      if (i === 200) { rmdirSync(LOCK); continue } // ponytail: a crashed worker's lock is taken over after ~10 s
+      // a crashed worker's lock is taken over only once it is clearly stale (a login takes well under a second)
+      try { if (Date.now() - statSync(LOCK).mtimeMs > STALE_MS) { rmdirSync(LOCK); continue } } catch { continue }
+      if (i > 2400) throw new Error('e2e login lock: still held after 2 minutes')
       await new Promise((r) => setTimeout(r, 50))
     }
   }
@@ -32,8 +35,9 @@ async function ok(res: Awaited<ReturnType<APIRequestContext['get']>>, what: stri
 /** Logs `request` in as the local admin (registering it as the first user on an empty DB). Cookies stay on the context. */
 export async function adminSession(request: APIRequestContext) {
   const { email, password } = creds()
-  const init = await (await request.get('/api/users/init')).json()
   await oneAtATime(async () => {
+    // read inside the lock: two workers on an empty DB must not both register the first user
+    const init = await (await request.get('/api/users/init')).json()
     if (!init.initialized) await ok(await request.post('/api/users/first-register', { data: { email, password } }), 'first-register')
     await ok(await request.post('/api/users/login', { data: { email, password } }), 'admin login')
   })

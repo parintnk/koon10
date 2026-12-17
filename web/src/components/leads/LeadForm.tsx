@@ -17,7 +17,8 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt, 
   variant: 'full' | 'audit'
   locale: Locale
   t: T
-  defaults?: { website?: string; service?: string }
+  /** Prefill: ?website= from the homepage, or a no-JS draft the server refused (with the page it came from). */
+  defaults?: Partial<Record<'name' | 'email' | 'phone' | 'lineId' | 'company' | 'website' | 'service' | 'message' | 'sourcePath', string>>
   autoFocus?: boolean
   /** Server render time, so a post made before hydration (no JS) carries a fill-time start. */
   renderedAt?: number
@@ -36,7 +37,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt, 
   }, { status: 'idle' })
   const v = state.status === 'error' ? state.values ?? {} : {}
   const [hydrated, setHydrated] = useState(false)
-  const [ctx, setCtx] = useState({ sourcePath: '', startedAt: renderedAt ? String(renderedAt) : '', utmSource: '', utmMedium: '', utmCampaign: '' })
+  const [ctx, setCtx] = useState({ sourcePath: defaults?.sourcePath ?? '', startedAt: renderedAt ? String(renderedAt) : '', utmSource: '', utmMedium: '', utmCampaign: '' })
   const [sid, setSid] = useState(submissionId ?? '')
   const sending = useRef(false)
   const id = (f: string) => `lead-${variant}-${f}`
@@ -47,7 +48,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt, 
     setSid(crypto.randomUUID())
     // a page form counts from page load (a slow phone may be typed into before JS arrives); the dialog from opening
     const startedAt = renderedAt ? Math.round(Date.now() - performance.now()) : Date.now()
-    setCtx({ sourcePath: location.pathname, startedAt: String(startedAt), utmSource: '', utmMedium: '', utmCampaign: '', ...utm })
+    setCtx({ sourcePath: defaults?.sourcePath ?? location.pathname, startedAt: String(startedAt), utmSource: '', utmMedium: '', utmCampaign: '', ...utm })
   }, [])
 
   useEffect(() => {
@@ -94,26 +95,26 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt, 
 
       <div className="lead-field">
         <label htmlFor={id('name')}>{t.name}</label>
-        <input id={id('name')} name="name" defaultValue={v.name} required maxLength={100} autoComplete="name" autoFocus={autoFocus} {...aria('name')} />
+        <input id={id('name')} name="name" defaultValue={v.name ?? defaults?.name} required maxLength={100} autoComplete="name" autoFocus={autoFocus} {...aria('name')} />
         {err('name')}
       </div>
       <p className="lead-hint">{t.contactHint}</p>
       <div className="lead-row">
         <div className="lead-field">
           <label htmlFor={id('email')}>{t.email}</label>
-          <input id={id('email')} name="email" defaultValue={v.email} type="email" autoComplete="email" maxLength={200} {...aria('email')} />
+          <input id={id('email')} name="email" defaultValue={v.email ?? defaults?.email} type="email" autoComplete="email" maxLength={200} {...aria('email')} />
           {err('email')}
         </div>
         <div className="lead-field">
           <label htmlFor={id('phone')}>{t.phone}</label>
-          <input id={id('phone')} name="phone" defaultValue={v.phone} type="tel" autoComplete="tel" maxLength={20} {...aria('phone')} />
+          <input id={id('phone')} name="phone" defaultValue={v.phone ?? defaults?.phone} type="tel" autoComplete="tel" maxLength={20} {...aria('phone')} />
           {err('phone')}
         </div>
       </div>
       <div className="lead-row">
         <div className="lead-field">
           <label htmlFor={id('lineId')}>{t.lineId}{opt}</label>
-          <input id={id('lineId')} name="lineId" defaultValue={v.lineId} maxLength={50} />
+          <input id={id('lineId')} name="lineId" defaultValue={v.lineId ?? defaults?.lineId} maxLength={50} />
         </div>
         <div className="lead-field">
           <label htmlFor={id('website')}>{t.website}{opt}</label>
@@ -124,7 +125,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt, 
       {variant === 'full' && (
         <div className="lead-field">
           <label htmlFor={id('company')}>{t.company}{opt}</label>
-          <input id={id('company')} name="company" defaultValue={v.company} autoComplete="organization" maxLength={100} />
+          <input id={id('company')} name="company" defaultValue={v.company ?? defaults?.company} autoComplete="organization" maxLength={100} />
         </div>
       )}
       <div className="lead-field">
@@ -137,7 +138,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt, 
       </div>
       <div className="lead-field">
         <label htmlFor={id('message')}>{t.message}{opt}</label>
-        <textarea id={id('message')} name="message" defaultValue={v.message} rows={3} maxLength={2000} />
+        <textarea id={id('message')} name="message" defaultValue={v.message ?? defaults?.message} rows={3} maxLength={2000} />
       </div>
       <div className="lead-consent">
         <input id={id('consent')} name="consent" type="checkbox" defaultChecked={v.consent === 'on'} required {...aria('consent')} />

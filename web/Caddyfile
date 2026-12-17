@@ -9,8 +9,11 @@
 	@static path /_next/static/*
 	header @static Cache-Control "public, max-age=31536000, immutable"
 	# Media keeps its filename when an editor replaces a file: one day, never immutable.
+	# Successful files only: a 404/500 must not stick in browsers for a day.
 	@media path /api/media/file/*
-	header @media Cache-Control "public, max-age=86400"
+	header @media Cache-Control "public, max-age=86400" {
+		match status 2xx
+	}
 	# Staging stays out of search until NOINDEX=0 at launch.
 	@noindex expression {env.NOINDEX} == "1"
 	header @noindex X-Robots-Tag "noindex"

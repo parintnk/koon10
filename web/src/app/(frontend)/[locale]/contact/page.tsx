@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto'
+import { cookies } from 'next/headers'
+import { DRAFT_COOKIE, decodeDraft } from '@/lib/leadDraft'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { localizePath } from '@/i18n/routing'
@@ -26,6 +28,7 @@ export default async function Contact({ params, searchParams }: Props) {
   // ?website= comes from the homepage step-1 form without JS: only ever an input value, never markup or a link
   const website = one(sp.website).trim().slice(0, 300)
   const error = one(sp.error)
+  const draft = decodeDraft((await cookies()).get(DRAFT_COOKIE)?.value) // a no-JS post the server refused: refill it
   const formError = error === 'rate' || error === 'server' ? d.form.errors[error] : error ? p.fieldsError : null
   return (
     <main>
@@ -48,7 +51,7 @@ export default async function Contact({ params, searchParams }: Props) {
         ) : (
           <>
             {formError && <p className="lead-err mb-4" role="alert">{formError}</p>}
-            <LeadForm variant="full" locale={locale} t={d.form} defaults={{ website }} renderedAt={Date.now()} submissionId={randomUUID()} />
+            <LeadForm variant="full" locale={locale} t={d.form} defaults={{ ...draft.values, website: website || draft.values.website, sourcePath: draft.from }} renderedAt={Date.now()} submissionId={randomUUID()} />
           </>
         )}
       </LeadBand>

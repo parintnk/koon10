@@ -31,3 +31,10 @@ test('canonical origin is the served origin (production stack)', async ({ page, 
   await page.goto('/')
   expect(await page.locator('link[rel=canonical]').getAttribute('href')).toMatch(new RegExp('^' + new URL(baseURL!).origin))
 })
+
+test('a missing media file is not cached for a day (Caddy only caches successful files)', async ({ request }) => {
+  test.skip(!process.env.PLAYWRIGHT_BASE_URL?.startsWith('https'), 'Caddy (production stack) only')
+  const r = await request.get('/api/media/file/e2e-does-not-exist.webp')
+  expect(r.status()).toBeGreaterThanOrEqual(400)
+  expect(r.headers()['cache-control'] ?? '').not.toContain('max-age=86400')
+})

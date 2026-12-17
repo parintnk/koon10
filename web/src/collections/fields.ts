@@ -1,8 +1,7 @@
 import type { Field } from 'payload'
 import { HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 
-/** Lowercase latin, digits, Thai letters and hyphens: `seo-คืออะไร`, `what-is-seo`. */
-export const SLUG_RE = /^[a-z0-9฀-๿]+(?:-[a-z0-9฀-๿]+)*$/
+import { isSlug, SLUG_MAX } from '@/lib/slug'
 
 export const slugField = (localized: boolean): Field => ({
   name: 'slug',
@@ -10,9 +9,10 @@ export const slugField = (localized: boolean): Field => ({
   required: true,
   unique: true,
   index: true,
+  maxLength: SLUG_MAX,
   localized,
   admin: { position: 'sidebar', description: 'a-z, 0-9, ภาษาไทย, ขีดกลาง เช่น seo-คืออะไร' },
-  validate: (v: unknown) => (typeof v === 'string' && SLUG_RE.test(v) ? true : 'slug: a-z 0-9 ไทย และ - เท่านั้น'),
+  validate: (v: unknown) => (typeof v === 'string' && isSlug(v) ? true : `slug: a-z 0-9 ไทย และ - เท่านั้น, ไม่เกิน ${SLUG_MAX} ตัว`),
 })
 
 /** Body editor: the page owns the h1, so headings start at h2. */

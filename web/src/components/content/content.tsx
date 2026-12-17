@@ -3,7 +3,7 @@ import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical
 import type { Media } from '@/payload-types'
 import type { Locale } from '@/i18n/config'
 import { localizePath } from '@/i18n/routing'
-import { SLUG_RE } from '@/collections/fields'
+import { isSlug } from '@/lib/slug' // not collections/fields: that pulls the CMS editor into the page bundle
 import { Img } from '@/components/home/Img'
 
 /** The decoded slug if it could be one of ours, else null: junk 404s without a CMS lookup or a new cache entry. */
@@ -14,7 +14,7 @@ export function validSlug(raw: string): string | null {
   } catch {
     return null
   }
-  return s.length <= 200 && SLUG_RE.test(s) ? s : null
+  return isSlug(s) ? s : null
 }
 
 export const formatDate = (iso: string, locale: Locale) =>

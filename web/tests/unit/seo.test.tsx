@@ -64,8 +64,8 @@ describe('articleJsonLd', () => {
   it('a named author is a Person', () => {
     expect(articleJsonLd({ post: { ...post, author: 'Somchai' }, locale: 'en', path: '/en/blog/x' }).author).toEqual({ '@type': 'Person', name: 'Somchai' })
   })
-  it('no author points at the Organization node', () => {
-    expect(articleJsonLd({ post: { ...post, author: null }, locale: 'en', path: '/en/blog/x' }).author).toEqual({ '@id': `${u}/#org` })
+  it('no author is the Organization, named inline (Rich Results needs author.name)', () => {
+    expect(articleJsonLd({ post: { ...post, author: null }, locale: 'en', path: '/en/blog/x' }).author).toEqual({ '@type': 'Organization', '@id': `${u}/#org`, name: 'Koon10', url: `${u}/en` })
   })
 
   it('describes a post', () => {
@@ -77,7 +77,7 @@ describe('articleJsonLd', () => {
     expect(a).toMatchObject({
       '@type': 'Article', headline: 'SEO คืออะไร', description: 'E', inLanguage: 'th',
       datePublished: '2026-12-01T00:00:00.000Z', dateModified: '2026-12-02T00:00:00.000Z',
-      author: { '@id': `${u}/#org` }, publisher: { '@id': `${u}/#org` },
+      author: { '@type': 'Organization', '@id': `${u}/#org`, name: 'Koon10', url: `${u}/` }, publisher: { '@id': `${u}/#org` },
       mainEntityOfPage: `${u}/blog/x`,
     })
   })

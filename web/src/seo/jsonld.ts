@@ -64,7 +64,7 @@ export function articleJsonLd({ post, locale, path }: { post: ArticleSource; loc
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     inLanguage: locale,
-    author: post.author ? { '@type': 'Person', name: post.author } : { '@id': `${url}/#org` },
+    author: post.author ? { '@type': 'Person', name: post.author } : { '@type': 'Organization', '@id': `${url}/#org`, name, url: url + localizePath('/', locale) },
     publisher: { '@id': `${url}/#org` },
     image,
     mainEntityOfPage: url + path,

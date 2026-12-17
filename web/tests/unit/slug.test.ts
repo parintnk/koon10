@@ -13,3 +13,13 @@ describe('validSlug (guard before any CMS lookup)', () => {
     expect(validSlug('a'.repeat(201))).toBeNull() // longer than any real slug
   })
 })
+
+describe('slug field (CMS)', () => {
+  it('refuses a slug longer than the site serves, so an editor cannot publish a page that 404s', async () => {
+    const { slugField } = await import('@/collections/fields')
+    const validate = (slugField(false) as { validate: (v: unknown) => true | string }).validate
+    expect(validate('a'.repeat(200))).toBe(true)
+    expect(validate('a'.repeat(201))).not.toBe(true)
+    expect(slugField(false)).toMatchObject({ maxLength: 200 })
+  })
+})

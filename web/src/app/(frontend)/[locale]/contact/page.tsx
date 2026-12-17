@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import type { Locale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { localizePath } from '@/i18n/routing'
@@ -47,7 +48,7 @@ export default async function Contact({ params, searchParams }: Props) {
         ) : (
           <>
             {formError && <p className="lead-err mb-4" role="alert">{formError}</p>}
-            <LeadForm variant="full" locale={locale} t={d.form} defaults={{ website }} renderedAt={Date.now()} />
+            <LeadForm variant="full" locale={locale} t={d.form} defaults={{ website }} renderedAt={Date.now()} submissionId={randomUUID()} />
           </>
         )}
       </LeadBand>

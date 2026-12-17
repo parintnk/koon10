@@ -1,4 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
+import { randomUUID } from 'node:crypto'
 import type { Payload } from 'payload'
 import { getTestPayload, resetCollections } from './setup'
 import { createLead, leadSchema, type LeadInput } from '@/lib/leads'
@@ -8,7 +9,7 @@ const now = new Date('2026-12-16T05:00:00Z')
 const valid = (over: Record<string, unknown> = {}): LeadInput =>
   leadSchema.parse({
     name: 'Pat', email: 'pat@k10.test', service: 'seo', consent: 'on', locale: 'en',
-    sourcePath: '/en/services/seo', utmSource: 'fb', startedAt: String(now.getTime() - 10_000), hp: '', ...over,
+    sourcePath: '/en/services/seo', utmSource: 'fb', startedAt: String(now.getTime() - 10_000), hp: '', submissionId: randomUUID(), ...over,
   })
 
 beforeAll(async () => {
@@ -38,6 +39,16 @@ describe('createLead', () => {
     for (let i = 0; i < 5; i++) expect((await createLead(payload, valid(), { ip: '9.9.9.9', now })).ok).toBe(true)
     expect(await createLead(payload, valid(), { ip: '9.9.9.9', now })).toEqual({ ok: false, error: 'rate' })
     expect((await createLead(payload, valid(), { ip: '8.8.8.8', now })).ok).toBe(true)
+  })
+})
+
+describe('createLead replay', () => {
+  it('a replayed submissionId stores one row and both calls succeed', async () => {
+    const id = randomUUID()
+    const a = await createLead(payload, valid({ submissionId: id }), { ip: '9.9.9.9', now })
+    const b = await createLead(payload, valid({ submissionId: id }), { ip: '9.9.9.9', now })
+    expect(a.ok && b.ok).toBe(true)
+    expect((await payload.count({ collection: 'leads', where: { submissionId: { equals: id } } })).totalDocs).toBe(1)
   })
 })
 

@@ -335,6 +335,7 @@ export interface Lead {
   consent: boolean;
   consentAt?: string | null;
   ipHash?: string | null;
+  submissionId?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -605,6 +606,7 @@ export interface LeadsSelect<T extends boolean = true> {
   consent?: T;
   consentAt?: T;
   ipHash?: T;
+  submissionId?: T;
   updatedAt?: T;
   createdAt?: T;
 }

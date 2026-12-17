@@ -36,6 +36,7 @@ export const Leads: CollectionConfig = {
         { name: 'consent', type: 'checkbox', required: true },
         { name: 'consentAt', type: 'date', admin: { date: { pickerAppearance: 'dayAndTime' } } },
         { name: 'ipHash', type: 'text', index: true, admin: { hidden: true } },
+        { name: 'submissionId', type: 'text', unique: true, index: true, admin: { readOnly: true } },
       ],
     },
   ],

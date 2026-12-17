@@ -1,6 +1,7 @@
 'use server'
 
 import config from '@payload-config'
+import { randomUUID } from 'node:crypto'
 import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { localizePath } from '@/i18n/routing'
@@ -36,6 +37,10 @@ async function runLead(formData: FormData): Promise<LeadState> {
       raw.sourcePath = '/'
     }
   }
+  // no-JS post from a static page carries no id: this submit gets its own (no replay guard for it)
+  if (!raw.submissionId) raw.submissionId = randomUUID()
+  // no render time means the form was not rendered by us: answer like success, as for the honeypot
+  if (!Number(raw.startedAt)) return { status: 'ok', service: String(raw.service ?? ''), locale: raw.locale === 'en' ? 'en' : 'th' }
   const parsed = leadSchema.safeParse(raw)
   if (!parsed.success) {
     const fieldErrors: Record<string, string> = {}

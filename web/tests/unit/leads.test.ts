@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { clientIp, ipHash, leadSchema } from '@/lib/leads'
 
-const base = { name: 'Pat', service: 'seo', consent: 'on', locale: 'th', sourcePath: '/', startedAt: '0', hp: '' }
+const base = { name: 'Pat', service: 'seo', consent: 'on', locale: 'th', sourcePath: '/', startedAt: '1700000000000', hp: '', submissionId: '6f1c2b4e-8a3d-4c2e-9b7a-1d2e3f4a5b6c' }
 const ok = { ...base, email: 'pat@example.com' }
 
 describe('leadSchema', () => {
@@ -44,5 +44,16 @@ describe('client ip', () => {
   it('hashes, never stores the raw address', () => {
     expect(ipHash('9.9.9.9')).toMatch(/^[0-9a-f]{64}$/)
     expect(ipHash('9.9.9.9')).not.toBe(ipHash('9.9.9.8'))
+  })
+})
+
+describe('leadSchema: spam guards (Plan 3)', () => {
+  it('rejects an empty or zero startedAt', () => {
+    expect(leadSchema.safeParse({ ...base, email: 'a@b.co', startedAt: '' }).success).toBe(false)
+    expect(leadSchema.safeParse({ ...base, email: 'a@b.co', startedAt: '0' }).success).toBe(false)
+  })
+  it('requires a UUID submissionId', () => {
+    expect(leadSchema.safeParse({ ...base, email: 'a@b.co', submissionId: 'x' }).success).toBe(false)
+    expect(leadSchema.safeParse({ ...base, email: 'a@b.co' }).success).toBe(true)
   })
 })

@@ -13,7 +13,7 @@ type FormState = LeadState & { values?: Record<string, string>; attempt?: number
 const KEEP = ['name', 'email', 'phone', 'lineId', 'website', 'company', 'service', 'message', 'consent']
 const SERVICES = ['web-design', 'seo', 'aeo', 'bundle', 'unsure'] as const
 
-export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt }: {
+export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt, submissionId }: {
   variant: 'full' | 'audit'
   locale: Locale
   t: T
@@ -21,6 +21,8 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt }
   autoFocus?: boolean
   /** Server render time, so a post made before hydration (no JS) carries a fill-time start. */
   renderedAt?: number
+  /** Per-request pages only (a static page would hand every no-JS visitor the same id). */
+  submissionId?: string
 }) {
   const [state, formAction, isPending] = useActionState<FormState, FormData>(async (prev, fd) => {
     const values = Object.fromEntries(KEEP.map((k) => [k, String(fd.get(k) ?? '')]))
@@ -34,6 +36,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt }
   const v = state.status === 'error' ? state.values ?? {} : {}
   const [hydrated, setHydrated] = useState(false)
   const [ctx, setCtx] = useState({ sourcePath: '', startedAt: renderedAt ? String(renderedAt) : '', utmSource: '', utmMedium: '', utmCampaign: '' })
+  const [sid, setSid] = useState(submissionId ?? '')
   const sending = useRef(false)
   const id = (f: string) => `lead-${variant}-${f}`
 
@@ -43,11 +46,13 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt }
       utm = JSON.parse(sessionStorage.getItem(UTM_KEY) ?? '{}')
     } catch {}
     setHydrated(true)
+    setSid(crypto.randomUUID())
     setCtx({ sourcePath: location.pathname, startedAt: String(Date.now()), utmSource: '', utmMedium: '', utmCampaign: '', ...utm })
   }, [])
 
   useEffect(() => {
     sending.current = false
+    if (state.status === 'ok') setSid(crypto.randomUUID()) // the next submit is a new lead
     if (state.status === 'ok') track('generate_lead', { service: state.service, locale: state.locale })
   }, [state])
 
@@ -79,6 +84,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt }
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="sourcePath" value={ctx.sourcePath} />
       <input type="hidden" name="startedAt" value={ctx.startedAt} />
+      <input type="hidden" name="submissionId" value={sid} />
       <input type="hidden" name="utmSource" value={ctx.utmSource} />
       <input type="hidden" name="utmMedium" value={ctx.utmMedium} />
       <input type="hidden" name="utmCampaign" value={ctx.utmCampaign} />

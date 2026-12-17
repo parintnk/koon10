@@ -59,7 +59,7 @@ export default async function ServicePage({ params }: Props) {
       </Section>
       <FaqList title={c.faqTitle} items={p.faq} />
       <LeadBand h2={p.formTitle} p={p.formIntro} ticks={d.final.ticks}>
-        <LeadForm variant="full" locale={locale} t={d.form} defaults={{ service }} />
+        <LeadForm variant="full" locale={locale} t={d.form} defaults={{ service }} renderedAt={Date.now()} />
       </LeadBand>
     </main>
   )

@@ -35,7 +35,8 @@ export const leadSchema = z
     utmSource: text(100),
     utmMedium: text(100),
     utmCampaign: text(100),
-    startedAt: z.coerce.number(),
+    startedAt: z.coerce.number().positive(), // '' and '0' (no render time) are refused; submitLead treats them as bots
+    submissionId: z.uuid(),
     hp: z.string().max(500).optional().default(''), // honeypot: checked in createLead so bots see success
   })
   .refine((d) => d.email || d.phone, { path: ['email'], message: 'contact' })
@@ -70,6 +71,9 @@ export async function createLead(
   ctx: { ip: string; now: Date },
 ): Promise<{ ok: true; id: string | number } | { ok: false; error: 'spam' | 'rate' }> {
   if (input.hp || ctx.now.getTime() - input.startedAt < MIN_FILL_MS) return { ok: false, error: 'spam' }
+  // a replayed submit (double click, back + resend) is already stored: report success, store nothing
+  const { totalDocs: seen } = await payload.count({ collection: 'leads', where: { submissionId: { equals: input.submissionId } } })
+  if (seen) return { ok: true, id: input.submissionId }
   const hash = ipHash(ctx.ip)
   if (!(await checkRateLimit(payload, hash, ctx.now))) return { ok: false, error: 'rate' }
   const { hp: _hp, startedAt: _s, consent: _c, ...fields } = input

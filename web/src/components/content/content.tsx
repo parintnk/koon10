@@ -3,14 +3,18 @@ import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical
 import type { Media } from '@/payload-types'
 import type { Locale } from '@/i18n/config'
 import { localizePath } from '@/i18n/routing'
+import { SLUG_RE } from '@/collections/fields'
 import { Img } from '@/components/home/Img'
 
-export const decodeSlug = (s: string) => {
+/** The decoded slug if it could be one of ours, else null: junk 404s without a CMS lookup or a new cache entry. */
+export function validSlug(raw: string): string | null {
+  let s: string
   try {
-    return decodeURIComponent(s)
+    s = decodeURIComponent(raw)
   } catch {
-    return s
+    return null
   }
+  return s.length <= 200 && SLUG_RE.test(s) ? s : null
 }
 
 export const formatDate = (iso: string, locale: Locale) =>

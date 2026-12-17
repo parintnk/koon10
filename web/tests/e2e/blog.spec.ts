@@ -117,6 +117,12 @@ test('publishing the English version later clears its earlier 404', async ({ pag
   await expect.poll(async () => (await page.goto(`/en/blog/later-${n}`))?.status(), { timeout: 10_000 }).toBe(200)
 })
 
+test('a long random slug 404s on blog and work', async ({ request }) => {
+  const junk = Array.from({ length: 200 }, (_, i) => 'abcdefghij_~.'[i % 13]).join('')
+  expect((await request.get(`/blog/${junk}`)).status()).toBe(404)
+  expect((await request.get(`/work/${junk}`)).status()).toBe(404)
+})
+
 test('unknown slugs and placeholder case studies 404', async ({ page }) => {
   expect((await page.goto('/blog/no-such-post'))?.status()).toBe(404)
   expect((await page.goto('/work/no-such-case'))?.status()).toBe(404)

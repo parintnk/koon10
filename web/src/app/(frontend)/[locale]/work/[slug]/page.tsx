@@ -7,7 +7,7 @@ import { caseStudyPaths, getCaseStudy } from '@/lib/cms'
 import { buildMetadata } from '@/seo/metadata'
 import { JsonLd } from '@/seo/JsonLd'
 import { breadcrumbJsonLd } from '@/seo/jsonld'
-import { Cover, Cta, PostBody, decodeSlug } from '@/components/content/content'
+import { Cover, Cta, PostBody, validSlug } from '@/components/content/content'
 import { PageHero } from '@/components/page/parts'
 
 export const dynamicParams = true
@@ -18,8 +18,10 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
 
 async function load(params: Props['params']) {
-  const { locale, slug } = await params
-  const cs = await getCaseStudy(locale, decodeSlug(slug)) // placeholders are never returned
+  const { locale, slug: raw } = await params
+  const slug = validSlug(raw)
+  if (!slug) notFound()
+  const cs = await getCaseStudy(locale, slug) // placeholders are never returned
   if (!cs) notFound()
   return { locale, cs, paths: await caseStudyPaths(cs.slug) }
 }

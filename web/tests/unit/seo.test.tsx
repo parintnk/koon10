@@ -60,6 +60,14 @@ describe('per-document alternates', () => {
 })
 
 describe('articleJsonLd', () => {
+  const post = { title: 'T', excerpt: 'E', publishedAt: '2026-12-01T00:00:00.000Z', updatedAt: '2026-12-01T00:00:00.000Z', cover: null }
+  it('a named author is a Person', () => {
+    expect(articleJsonLd({ post: { ...post, author: 'Somchai' }, locale: 'en', path: '/en/blog/x' }).author).toEqual({ '@type': 'Person', name: 'Somchai' })
+  })
+  it('no author points at the Organization node', () => {
+    expect(articleJsonLd({ post: { ...post, author: null }, locale: 'en', path: '/en/blog/x' }).author).toEqual({ '@id': `${u}/#org` })
+  })
+
   it('describes a post', () => {
     const a = articleJsonLd({
       post: { title: 'SEO คืออะไร', excerpt: 'E', publishedAt: '2026-12-01T00:00:00.000Z', updatedAt: '2026-12-02T00:00:00.000Z', author: null, cover: null },
@@ -69,7 +77,7 @@ describe('articleJsonLd', () => {
     expect(a).toMatchObject({
       '@type': 'Article', headline: 'SEO คืออะไร', description: 'E', inLanguage: 'th',
       datePublished: '2026-12-01T00:00:00.000Z', dateModified: '2026-12-02T00:00:00.000Z',
-      author: { '@type': 'Organization', name: 'ทีม Koon10' }, publisher: { '@id': `${u}/#org` },
+      author: { '@id': `${u}/#org` }, publisher: { '@id': `${u}/#org` },
       mainEntityOfPage: `${u}/blog/x`,
     })
   })

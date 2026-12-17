@@ -7,7 +7,7 @@ import { getPost, postPaths } from '@/lib/cms'
 import { buildMetadata } from '@/seo/metadata'
 import { JsonLd } from '@/seo/JsonLd'
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/seo/jsonld'
-import { Cover, Cta, PostBody, decodeSlug, formatDate } from '@/components/content/content'
+import { Cover, Cta, PostBody, validSlug, formatDate } from '@/components/content/content'
 import { FaqList, PageHero } from '@/components/page/parts'
 
 // rendered on request from cached CMS data (the Docker build has no database)
@@ -19,8 +19,10 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
 
 async function load(params: Props['params']) {
-  const { locale, slug } = await params
-  const post = await getPost(locale, decodeSlug(slug))
+  const { locale, slug: raw } = await params
+  const slug = validSlug(raw)
+  if (!slug) notFound()
+  const post = await getPost(locale, slug)
   if (!post) notFound()
   return { locale, post, paths: await postPaths(post.id) }
 }

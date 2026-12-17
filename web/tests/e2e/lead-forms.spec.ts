@@ -123,6 +123,19 @@ test.describe('with NEXT_PUBLIC_GA_ID', () => {
   })
 })
 
+test('a form already on the landing page keeps the UTM of that first visit', async ({ page }) => {
+  const email = mail('utm-landing')
+  await page.goto('/en/services/seo?utm_source=x&utm_medium=y&utm_campaign=z', { waitUntil: 'networkidle' })
+  const form = page.locator('main form.lead-form')
+  await form.locator('[name="name"]').fill('E2E UTM')
+  await form.locator('[name="email"]').fill(email)
+  await form.locator('[name="consent"]').check()
+  await page.waitForTimeout(3100)
+  await form.locator('button[type="submit"]').click()
+  await expect(page.getByRole('status')).toBeVisible()
+  expect((await leadsByEmail(email))[0]).toMatchObject({ locale: 'en', source_path: '/en/services/seo', utm_source: 'x', utm_medium: 'y', utm_campaign: 'z' })
+})
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 

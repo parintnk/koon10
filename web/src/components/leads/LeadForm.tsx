@@ -5,7 +5,7 @@ import { track } from '@/lib/analytics'
 import { localizePath } from '@/i18n/routing'
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries'
-import { UTM_KEY } from './UtmCapture'
+import { readUtm } from './UtmCapture'
 
 type T = Dictionary['form']
 // errors come back with what was typed: React resets the form after every action, and the inputs reset to these
@@ -41,10 +41,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt, 
   const id = (f: string) => `lead-${variant}-${f}`
 
   useEffect(() => {
-    let utm = {}
-    try {
-      utm = JSON.parse(sessionStorage.getItem(UTM_KEY) ?? '{}')
-    } catch {}
+    const utm = readUtm()
     setHydrated(true)
     setSid(crypto.randomUUID())
     setCtx({ sourcePath: location.pathname, startedAt: String(Date.now()), utmSource: '', utmMedium: '', utmCampaign: '', ...utm })

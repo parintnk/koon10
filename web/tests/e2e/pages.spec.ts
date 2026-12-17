@@ -4,7 +4,7 @@ import { STATIC_PATHS } from '../../src/i18n/pages'
 import { thaiOnPage } from './helpers/thai'
 
 // every static page, both locales; each Plan 3 task appends its paths
-const PAGES = ['/blog', '/services/web-design', '/services/seo', '/services/aeo']
+const PAGES = ['/blog', '/services/web-design', '/services/seo', '/services/aeo', '/pricing', '/about', '/contact', '/work', '/privacy']
 const origin = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '')
 
 for (const path of PAGES) {

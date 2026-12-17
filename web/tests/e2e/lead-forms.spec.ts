@@ -122,3 +122,46 @@ test.describe('with NEXT_PUBLIC_GA_ID', () => {
     expect(leads).toEqual([{ service: 'seo', locale: 'th' }])
   })
 })
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  async function fillFull(page: Page, email: string) {
+    const form = page.locator('main form.lead-form')
+    await form.scrollIntoViewIfNeeded() // html has smooth scrolling: let it settle before clicking
+    await page.waitForTimeout(800)
+    await form.locator('[name="name"]').fill('E2E NoJS')
+    await form.locator('[name="email"]').fill(email)
+    await form.locator('[name="service"]').selectOption('seo')
+    await form.locator('[name="consent"]').check()
+    await page.waitForTimeout(3100)
+    await form.locator('button[type="submit"]').click()
+  }
+
+  test('/contact posts, shows success and stores one lead', async ({ page }) => {
+    const email = mail('nojs-contact')
+    await page.goto('/contact')
+    await fillFull(page, email)
+    await expect(page).toHaveURL(/\/contact\?sent=1$/)
+    await expect(page.getByRole('status')).toBeVisible()
+    expect(await leadsByEmail(email)).toHaveLength(1)
+  })
+
+  test('/services/seo posts and stores the page it came from', async ({ page }) => {
+    const email = mail('nojs-seo')
+    await page.goto('/services/seo')
+    await fillFull(page, email)
+    await expect(page).toHaveURL(/\/contact\?sent=1$/)
+    const rows = await leadsByEmail(email)
+    expect(rows).toHaveLength(1)
+    expect(rows[0].source_path).toBe('/services/seo')
+  })
+
+  test('homepage step 1 lands on /contact with the URL prefilled', async ({ page }) => {
+    await page.goto('/')
+    await page.locator('#site').fill('example.com')
+    await page.locator('.hero-form button').first().click()
+    await expect(page).toHaveURL(/\/contact\?website=example\.com/)
+    await expect(page.locator('main form [name="website"]')).toHaveValue('example.com')
+  })
+})

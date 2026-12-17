@@ -33,7 +33,7 @@ export default async function Home({ params }: Props) {
       <Services t={d.services} locale={locale} />
       <AeoBand t={d.aeo} audit={audit} />
       <How t={d.how} />
-      <Work t={d.work} />
+      <Work t={d.work} href={localizePath('/work', locale)} />
       <Plans t={d.plans} audit={audit} />
       <Faq t={d.faq} />
       <FinalCta t={d.final} form={d.hero.form} lead={d.form} locale={locale} />

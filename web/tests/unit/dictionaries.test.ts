@@ -49,3 +49,10 @@ describe('service pages copy (spec §3, §10)', () => {
     }
   }
 })
+
+describe('pricing page keywords (spec §3)', () => {
+  it('Thai title and h1 contain "รับทำ SEO รายเดือน", English "SEO Pricing"', () => {
+    for (const s of [th.pages.pricing.metaTitle, th.pages.pricing.h1]) expect(s).toContain('รับทำ SEO รายเดือน')
+    for (const s of [en.pages.pricing.metaTitle, en.pages.pricing.h1]) expect(s).toContain('SEO Pricing')
+  })
+})

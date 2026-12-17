@@ -1,6 +1,6 @@
 'use client'
 import { useActionState, useEffect, useRef, useState } from 'react'
-import { submitLead, type LeadState } from '@/app/(frontend)/actions/submitLead'
+import { submitLead, submitLeadNoJs, type LeadState } from '@/app/(frontend)/actions/submitLead'
 import { track } from '@/lib/analytics'
 import { localizePath } from '@/i18n/routing'
 import type { Locale } from '@/i18n/config'
@@ -13,12 +13,14 @@ type FormState = LeadState & { values?: Record<string, string>; attempt?: number
 const KEEP = ['name', 'email', 'phone', 'lineId', 'website', 'company', 'service', 'message', 'consent']
 const SERVICES = ['web-design', 'seo', 'aeo', 'bundle', 'unsure'] as const
 
-export function LeadForm({ variant, locale, t, defaults, autoFocus }: {
+export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt }: {
   variant: 'full' | 'audit'
   locale: Locale
   t: T
   defaults?: { website?: string; service?: string }
   autoFocus?: boolean
+  /** Server render time, so a post made before hydration (no JS) carries a fill-time start. */
+  renderedAt?: number
 }) {
   const [state, formAction, isPending] = useActionState<FormState, FormData>(async (prev, fd) => {
     const values = Object.fromEntries(KEEP.map((k) => [k, String(fd.get(k) ?? '')]))
@@ -30,7 +32,8 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus }: {
     }
   }, { status: 'idle' })
   const v = state.status === 'error' ? state.values ?? {} : {}
-  const [ctx, setCtx] = useState({ sourcePath: '', startedAt: '', utmSource: '', utmMedium: '', utmCampaign: '' })
+  const [hydrated, setHydrated] = useState(false)
+  const [ctx, setCtx] = useState({ sourcePath: '', startedAt: renderedAt ? String(renderedAt) : '', utmSource: '', utmMedium: '', utmCampaign: '' })
   const sending = useRef(false)
   const id = (f: string) => `lead-${variant}-${f}`
 
@@ -39,6 +42,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus }: {
     try {
       utm = JSON.parse(sessionStorage.getItem(UTM_KEY) ?? '{}')
     } catch {}
+    setHydrated(true)
     setCtx({ sourcePath: location.pathname, startedAt: String(Date.now()), utmSource: '', utmMedium: '', utmCampaign: '', ...utm })
   }, [])
 
@@ -65,7 +69,8 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus }: {
     <form
       key={state.status === 'error' ? state.attempt : 0} // remount so every field (selects too) takes the kept values
       className="lead-form"
-      action={formAction}
+      // before hydration the browser posts to the server action itself; sourcePath then comes from the Referer
+      action={hydrated ? formAction : submitLeadNoJs}
       onSubmit={(e) => {
         if (sending.current) e.preventDefault() // a double click must not send twice
         sending.current = true

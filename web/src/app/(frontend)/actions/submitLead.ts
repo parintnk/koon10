@@ -2,6 +2,8 @@
 
 import config from '@payload-config'
 import { headers } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { localizePath } from '@/i18n/routing'
 import { getPayload } from 'payload'
 import { clientIp, createLead, leadSchema } from '@/lib/leads'
 
@@ -20,6 +22,10 @@ function errorKey(field: string, code: string): string {
 }
 
 export async function submitLead(_prev: LeadState, formData: FormData): Promise<LeadState> {
+  return runLead(formData)
+}
+
+async function runLead(formData: FormData): Promise<LeadState> {
   const h = await headers()
   const raw = Object.fromEntries(formData.entries())
   if (!raw.sourcePath) {
@@ -49,4 +55,19 @@ export async function submitLead(_prev: LeadState, formData: FormData): Promise<
     console.error('submitLead failed', err)
     return { status: 'error', formError: 'server' }
   }
+}
+
+/**
+ * The form's action before hydration (no JavaScript): same pipeline, then a 303 to /contact,
+ * which shows the success panel or the error with the website kept.
+ */
+export async function submitLeadNoJs(formData: FormData): Promise<never> {
+  const r = await runLead(formData)
+  const locale = formData.get('locale') === 'en' ? 'en' : 'th'
+  const contact = localizePath('/contact', locale)
+  if (r.status === 'ok') redirect(contact + '?sent=1')
+  const q = new URLSearchParams({ error: r.status === 'error' && r.formError ? r.formError : 'fields' })
+  const website = String(formData.get('website') ?? '').slice(0, 300)
+  if (website) q.set('website', website)
+  redirect(contact + '?' + q)
 }

@@ -655,6 +655,121 @@
       "home": "Home",
       "services": "Services",
       "faqTitle": "Frequently asked questions"
+    },
+    "pricing": {
+      "metaTitle": "SEO Pricing and Website Design Plans | Koon10",
+      "metaDescription": "Choose your starting point: a one-time website build, or monthly SEO with AEO that you can cancel anytime. Free quote, no obligation.",
+      "crumb": "Plans",
+      "h1": "SEO Pricing and Website Plans",
+      "intro": "Every plan starts with a free audit, and we quote for the actual size of your project. No hidden costs, and the monthly plan can be cancelled anytime.",
+      "faq": [
+        {
+          "q": "Why are there no prices on the site?",
+          "a": "Prices depend on the size of your site, the number of pages and how competitive your keywords are. We quote after the audit so you only pay for the work you need."
+        },
+        {
+          "q": "Is there a minimum contract for the monthly plan?",
+          "a": "The Growth — SEO + AEO plan is monthly and you can cancel anytime. We suggest reviewing results after the first 90 days."
+        },
+        {
+          "q": "Do I need SEO after a new website?",
+          "a": "It is not required. Sites we build launch with solid SEO foundations, but ongoing content and SEO make a big difference if you want to rank and be recommended by AI."
+        },
+        {
+          "q": "Which plan suits several branches or websites?",
+          "a": "The Custom plan fits multi-branch businesses, e-commerce and companies with several websites. We set the scope together with you."
+        },
+        {
+          "q": "Does a quote cost anything?",
+          "a": "No. The audit and quote are free, with no obligation."
+        }
+      ]
+    },
+    "about": {
+      "metaTitle": "About Koon10: Website, SEO and AEO for Thai SMEs | Koon10",
+      "metaDescription": "Koon10 designs websites and runs SEO and AEO for businesses in Thailand, in one team, from launch day until Google and AI recommend your name.",
+      "crumb": "About",
+      "h1": "We help customers find your business, on Google and in AI answers",
+      "intro": "Koon10 designs websites and runs SEO and AEO for small and medium businesses in Thailand, all in one team. Most agencies stop on launch day; that is when we start measuring.",
+      "sections": [
+        {
+          "h2": "Why one team",
+          "p": "A beautiful site nobody finds, and SEO on a slow site, both waste money. So we look after design, speed, Google rankings and AI citations together."
+        },
+        {
+          "h2": "How we work",
+          "p": "We measure results in enquiries, not visits. We tell you what we will do, when and how we will measure it, then report every month.",
+          "li": [
+            "Start with an audit based on real data",
+            "A 90-day roadmap tied to revenue",
+            "Work delivered weekly, reports monthly",
+            "No guarantees on things nobody controls"
+          ]
+        },
+        {
+          "h2": "Why we focus on AEO",
+          "p": "Customers are starting to ask ChatGPT and Gemini instead of searching themselves. Every site we look after is built so AI can understand and cite it, and this site is built the same way."
+        }
+      ]
+    },
+    "contact": {
+      "metaTitle": "Contact Koon10: Free Audit or Quote | Koon10",
+      "metaDescription": "Contact Koon10 for a free website, SEO and AI visibility audit, or a website quote, by LINE, phone, email or the form.",
+      "crumb": "Contact",
+      "h1": "Contact us",
+      "intro": "Request a free audit or a quote with the form below, or reach us on the channel that suits you.",
+      "channelsTitle": "Reach us",
+      "formTitle": "Get a free audit",
+      "fieldsError": "Please enter your name, at least one way to contact you, the service you are interested in, and agree to the privacy policy, then send again."
+    },
+    "work": {
+      "metaTitle": "Our Work and Case Studies | Koon10",
+      "metaDescription": "Website, SEO and AEO case studies from Koon10: the challenge, the approach and the results for each client.",
+      "crumb": "Work",
+      "h1": "Our work",
+      "intro": "The challenge, the approach and the results from our website, SEO and AEO projects.",
+      "empty": "Full case studies are coming soon. In the meantime, here are some example results."
+    },
+    "privacy": {
+      "metaTitle": "Privacy Policy | Koon10",
+      "metaDescription": "How Koon10 collects and uses personal data under Thailand's Personal Data Protection Act (PDPA), including Google Analytics cookies.",
+      "crumb": "Privacy policy",
+      "h1": "Privacy policy",
+      "updated": "Last updated 17 December 2026",
+      "sections": [
+        {
+          "h2": "What we collect",
+          "p": "When you send the audit or quote form, we store what you enter and some context the system records.",
+          "li": [
+            "Name, email, phone, LINE ID, company, website, service of interest and message",
+            "The page language, the page you sent the form from, and link source (UTM) values",
+            "A hash of your IP address to stop spam; we never store the IP address itself",
+            "The date and time you gave consent"
+          ]
+        },
+        {
+          "h2": "How we use it",
+          "p": "To contact you, run the audit and prepare the quote you asked for, and to prevent duplicate or spam submissions. We do not sell your data or pass it to others for marketing."
+        },
+        {
+          "h2": "Legal basis",
+          "p": "We process form data on the basis of your consent, which you give by ticking the consent box before sending. You can withdraw it at any time."
+        },
+        {
+          "h2": "How long we keep it",
+          "p": "We keep form data for no more than 24 months from your last contact with us, then delete it, unless you become a client and a contract or the law requires us to keep it."
+        },
+        {
+          "h2": "Cookies and Google Analytics",
+          "p": "This site uses Google Analytics 4, which sets cookies to count visitors and see which pages are useful. This data does not identify you directly. You can stop it by blocking cookies in your browser or by installing the Google Analytics opt-out add-on."
+        },
+        {
+          "h2": "Your rights",
+          "p": "You can ask to access, copy, correct or delete your data, to restrict its use, or object to its processing, and you can complain to Thailand's Personal Data Protection Committee. Contact us by email below to use these rights."
+        }
+      ],
+      "optOut": "Google Analytics opt-out add-on",
+      "contact": "Personal data enquiries"
     }
   },
   "servicePages": {

@@ -34,6 +34,12 @@ describe('createLead', () => {
     expect(await createLead(payload, valid({ startedAt: String(now.getTime() - 1000) }), { ip: '9.9.9.9', now })).toEqual({ ok: false, error: 'spam' })
     expect((await payload.count({ collection: 'leads' })).totalDocs).toBe(0)
   })
+  it('measures fill time on the client clock when the browser sends sentAt (a fast or slow clock still stores the lead)', async () => {
+    const fast = now.getTime() + 10 * 60_000 // visitor's clock is 10 minutes ahead of the server
+    const r = await createLead(payload, valid({ startedAt: String(fast - 5000), sentAt: String(fast) }), { ip: '9.9.9.9', now })
+    expect(r.ok).toBe(true)
+    expect(await createLead(payload, valid({ startedAt: String(fast - 1000), sentAt: String(fast) }), { ip: '9.9.9.9', now })).toEqual({ ok: false, error: 'spam' })
+  })
   it('allows 5 per hour per IP, then refuses', async () => {
     process.env.LEAD_RATE_LIMIT = '5'
     for (let i = 0; i < 5; i++) expect((await createLead(payload, valid(), { ip: '9.9.9.9', now })).ok).toBe(true)

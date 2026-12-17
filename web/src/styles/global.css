@@ -586,7 +586,7 @@
   .lead-band::before { content: ""; position: absolute; width: 640px; height: 640px; left: -240px; bottom: -340px; border-radius: 50%; background: radial-gradient(closest-side, rgba(18,160,107,.3), transparent); pointer-events: none; }
   .lead-band-copy { position: relative; padding-top: 8px; }
   .lead-band h2 { color: #fff; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.15; margin-bottom: 16px; }
-  .lead-band p { color: #C3CEDD; font-size: 18px; margin: 0 0 24px; }
+  .lead-band-copy p { color: #C3CEDD; font-size: 18px; margin: 0 0 24px; } /* the copy column only: the form card is white */
   .lead-band ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
   .lead-band li { display: flex; gap: 10px; align-items: center; color: #E3EAF3; }
   .lead-band li svg { color: #6FDDB0; flex: none; }

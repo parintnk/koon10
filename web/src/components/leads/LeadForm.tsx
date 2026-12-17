@@ -26,6 +26,7 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt, 
 }) {
   const [state, formAction, isPending] = useActionState<FormState, FormData>(async (prev, fd) => {
     const values = Object.fromEntries(KEEP.map((k) => [k, String(fd.get(k) ?? '')]))
+    fd.set('sentAt', String(Date.now())) // fill time is measured on this clock, which can be minutes off the server's
     try {
       const r = await submitLead(prev, fd)
       return r.status === 'error' ? { ...r, values, attempt: Date.now() } : r
@@ -44,7 +45,9 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt, 
     const utm = readUtm()
     setHydrated(true)
     setSid(crypto.randomUUID())
-    setCtx({ sourcePath: location.pathname, startedAt: String(Date.now()), utmSource: '', utmMedium: '', utmCampaign: '', ...utm })
+    // a page form counts from page load (a slow phone may be typed into before JS arrives); the dialog from opening
+    const startedAt = renderedAt ? Math.round(Date.now() - performance.now()) : Date.now()
+    setCtx({ sourcePath: location.pathname, startedAt: String(startedAt), utmSource: '', utmMedium: '', utmCampaign: '', ...utm })
   }, [])
 
   useEffect(() => {

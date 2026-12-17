@@ -57,3 +57,10 @@ for (const path of ['/privacy', '/en/privacy']) {
     await expect(page.locator('main a[href="https://tools.google.com/dlpage/gaoptout"]')).toHaveCount(1)
   })
 }
+
+test('the lead band keeps the form readable: success title green, hint muted', async ({ page }) => {
+  await page.goto('/contact?sent=1')
+  await expect(page.locator('#lead .lead-done-title')).toHaveCSS('color', 'rgb(18, 160, 107)')
+  await page.goto('/services/seo')
+  await expect(page.locator('#lead .lead-hint')).toHaveCSS('color', 'rgb(91, 107, 130)')
+})

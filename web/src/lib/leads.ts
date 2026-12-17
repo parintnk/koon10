@@ -6,6 +6,8 @@ import { SERVICES } from '../collections/Leads'
 /** '' from an empty form input means "not given". */
 const optional = <T extends z.ZodTypeAny>(schema: T) => z.preprocess((v) => (v === '' || v == null ? undefined : v), schema.optional())
 const text = (max: number) => optional(z.string().trim().max(max))
+/** Hidden values the visitor cannot see or fix (campaign names): cut to size instead of refusing the lead. */
+const cut = (max: number) => optional(z.string().trim().transform((v) => v.slice(0, max)))
 
 const website = z
   .string()
@@ -32,10 +34,11 @@ export const leadSchema = z
     consent: z.literal('on'),
     locale: z.enum(['th', 'en']),
     sourcePath: z.string().startsWith('/').max(300),
-    utmSource: text(100),
-    utmMedium: text(100),
-    utmCampaign: text(100),
+    utmSource: cut(100),
+    utmMedium: cut(100),
+    utmCampaign: cut(100),
     startedAt: z.coerce.number().positive(), // '' and '0' (no render time) are refused; submitLead treats them as bots
+    sentAt: optional(z.coerce.number().positive()), // JS only: the browser's submit time, on the same clock as its startedAt
     submissionId: z.uuid(),
     hp: z.string().max(500).optional().default(''), // honeypot: checked in createLead so bots see success
   })
@@ -70,13 +73,14 @@ export async function createLead(
   input: LeadInput,
   ctx: { ip: string; now: Date },
 ): Promise<{ ok: true; id: string | number } | { ok: false; error: 'spam' | 'rate' }> {
-  if (input.hp || ctx.now.getTime() - input.startedAt < MIN_FILL_MS) return { ok: false, error: 'spam' }
+  // with JS both times come from the visitor's clock (it may be minutes off ours); without JS both are ours
+  if (input.hp || (input.sentAt ?? ctx.now.getTime()) - input.startedAt < MIN_FILL_MS) return { ok: false, error: 'spam' }
   // a replayed submit (double click, back + resend) is already stored: report success, store nothing
   const { totalDocs: seen } = await payload.count({ collection: 'leads', where: { submissionId: { equals: input.submissionId } } })
   if (seen) return { ok: true, id: input.submissionId }
   const hash = ipHash(ctx.ip)
   if (!(await checkRateLimit(payload, hash, ctx.now))) return { ok: false, error: 'rate' }
-  const { hp: _hp, startedAt: _s, consent: _c, ...fields } = input
+  const { hp: _hp, startedAt: _s, sentAt: _t, consent: _c, ...fields } = input
   const doc = await payload.create({
     collection: 'leads',
     overrideAccess: true,

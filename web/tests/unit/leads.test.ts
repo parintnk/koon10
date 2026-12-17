@@ -57,3 +57,11 @@ describe('leadSchema: spam guards (Plan 3)', () => {
     expect(leadSchema.safeParse({ ...base, email: 'a@b.co' }).success).toBe(true)
   })
 })
+
+describe('leadSchema: final review fixes', () => {
+  it('cuts a long campaign value to 100 characters instead of refusing the lead', () => {
+    const r = leadSchema.safeParse({ ...ok, utmCampaign: 'c'.repeat(150), utmSource: ' s ', utmMedium: 'm'.repeat(101) })
+    expect(r.success).toBe(true)
+    expect(r.data).toMatchObject({ utmCampaign: 'c'.repeat(100), utmSource: 's', utmMedium: 'm'.repeat(100) })
+  })
+})

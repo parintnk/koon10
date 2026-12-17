@@ -2,6 +2,9 @@
 
 Next.js 16 + Payload 3 (Postgres). Thai is served at `/` and English at `/en`. The admin panel is at `/admin`.
 
+Pages: home, `/services/{web-design,seo,aeo}`, `/pricing`, `/about`, `/contact`, `/work` (+ case studies), `/blog` (+ articles), `/privacy`. Page copy lives in `src/i18n/th.json` and `en.json` (same keys in both); articles and case studies live in the CMS.
+`/contact` works without JavaScript: the form posts to the server and comes back to `/contact?sent=1`.
+
 ## Local development
 
 ```bash
@@ -31,13 +34,15 @@ The first account you register at `/admin` becomes an admin. The e2e tests sign 
 
 ## Schema changes (migrations)
 
-After changing a collection, create a migration and commit it. Production applies migrations at startup.
+After changing a collection, create a migration and commit it. Production applies pending migrations when Payload first starts (the first request that reaches the CMS or API, not the homepage). After a deploy, open `/blog` or `/api/leads` once and check the app log for `Migrated:`.
 
 ```bash
 npx payload migrate:create <name>
 ```
 
 Read the generated file before committing it: renames come out as drop plus create, which loses data.
+The first schema migration (`foundations`) has no way back: its `down` refuses, because it would drop every user and media record. To undo it, restore a backup.
+The admin panel refuses to delete or demote the last admin: make another user an admin first.
 
 ## Production (Docker)
 

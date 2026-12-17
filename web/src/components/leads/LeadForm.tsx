@@ -52,7 +52,6 @@ export function LeadForm({ variant, locale, t, defaults, autoFocus, renderedAt, 
 
   useEffect(() => {
     sending.current = false
-    if (state.status === 'ok') setSid(crypto.randomUUID()) // the next submit is a new lead
     if (state.status === 'ok') track('generate_lead', { service: state.service, locale: state.locale })
   }, [state])
 

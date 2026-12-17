@@ -5,8 +5,6 @@ import type { Locale } from '@/i18n/config'
 import { localizePath } from '@/i18n/routing'
 import { Img } from '@/components/home/Img'
 
-// ponytail: functional article layout; Plan 3 restyles it after the prototype review.
-
 export const decodeSlug = (s: string) => {
   try {
     return decodeURIComponent(s)
@@ -17,19 +15,6 @@ export const decodeSlug = (s: string) => {
 
 export const formatDate = (iso: string, locale: Locale) =>
   new Date(iso).toLocaleDateString(locale === 'th' ? 'th-TH' : 'en-GB', { timeZone: 'Asia/Bangkok', dateStyle: 'long' })
-
-export function Breadcrumbs({ items }: { items: { name: string; href?: string }[] }) {
-  return (
-    <nav aria-label="breadcrumb" className="mb-4 text-sm text-muted">
-      {items.map((c, i) => (
-        <span key={c.name}>
-          {i > 0 && <span aria-hidden="true"> › </span>}
-          {c.href ? <a href={c.href} className="text-muted hover:text-ink">{c.name}</a> : <span aria-current="page">{c.name}</span>}
-        </span>
-      ))}
-    </nav>
-  )
-}
 
 export function Cover({ media, preload, sizes = '(max-width: 900px) 92vw, 880px' }: { media?: Media | number | null; preload?: boolean; sizes?: string }) {
   if (!media || typeof media !== 'object' || !media.url || !media.width || !media.height) return null
@@ -48,26 +33,13 @@ export function PostBody({ data }: { data?: unknown }) {
   )
 }
 
-export function Faq({ title, items }: { title: string; items: { question: string; answer: string }[] }) {
-  if (!items.length) return null
-  return (
-    <section className="mt-12">
-      <h2 className="mb-4 text-[26px] font-extrabold">{title}</h2>
-      {items.map((f) => (
-        <details key={f.question} className="border-b border-line py-3">
-          <summary className="cursor-pointer font-bold">{f.question}</summary>
-          <p className="mt-2 text-muted">{f.answer}</p>
-        </details>
-      ))}
-    </section>
-  )
-}
-
 export function Cta({ locale, title, button }: { locale: Locale; title: string; button: string }) {
   return (
-    <aside className="mt-14 rounded-3xl bg-navy p-8 text-white">
-      <p className="mb-4 text-[22px] font-extrabold leading-snug">{title}</p>
-      <a href={localizePath('/', locale) + '#audit'} className="btn bg-green">{button} →</a>
+    <aside className="wrap my-16">
+      <div className="rounded-3xl bg-navy p-8 text-white md:p-12">
+        <p className="mb-5 max-w-[640px] text-[24px] font-extrabold leading-snug">{title}</p>
+        <a href={localizePath('/contact', locale)} className="btn bg-green">{button} <span>→</span></a>
+      </div>
     </aside>
   )
 }

@@ -85,6 +85,20 @@ test('Thai blog index lists both posts newest first', async ({ page }) => {
   await expect(page.locator('h1')).toHaveCount(1)
 })
 
+test('blog index shows each post as a card with date and excerpt', async ({ page }) => {
+  await page.goto('/blog')
+  const card = page.locator('main ul > li').filter({ has: page.locator(`a[href="/blog/${enc(thA)}"]`) })
+  await expect(card).toHaveCount(1)
+  await expect(card.locator('time')).toHaveCount(1)
+  await expect(card.locator('p')).not.toHaveCount(0)
+})
+
+test('the post CTA leads to /contact', async ({ page }) => {
+  await page.goto(`/blog/${enc(thA)}`)
+  await expect(page.locator('main aside a[href="/contact"]')).toHaveCount(1)
+  await expect(page.locator('main a[href="/#audit"]')).toHaveCount(0)
+})
+
 test('editing a post updates the live page', async ({ page }, info) => {
   const title = `แก้แล้ว ${info.project.name} ${Date.now()}`
   await create('th', { title }, ids[0])

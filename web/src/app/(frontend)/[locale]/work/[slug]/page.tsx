@@ -7,7 +7,8 @@ import { caseStudyPaths, getCaseStudy } from '@/lib/cms'
 import { buildMetadata } from '@/seo/metadata'
 import { JsonLd } from '@/seo/JsonLd'
 import { breadcrumbJsonLd } from '@/seo/jsonld'
-import { Breadcrumbs, Cover, Cta, PostBody, decodeSlug } from '@/components/content/content'
+import { Cover, Cta, PostBody, decodeSlug } from '@/components/content/content'
+import { PageHero } from '@/components/page/parts'
 
 export const dynamicParams = true
 export function generateStaticParams() {
@@ -33,11 +34,10 @@ export default async function CaseStudyPage({ params }: Props) {
   const { blog } = await getDictionary(locale)
   const path = paths[locale]!
   return (
-    <main className="mx-auto max-w-[880px] px-5 pt-12 pb-20">
-      {/* ponytail: /work index arrives with Plan 3; the crumb points at the homepage work section until then */}
-      <Breadcrumbs items={[{ name: blog.home, href: localizePath('/', locale) }, { name: blog.work, href: localizePath('/', locale) + '#work' }, { name: cs.title }]} />
-      <h1 className="mb-2 text-[38px] font-extrabold leading-tight">{cs.title}</h1>
-      <p className="text-muted">{cs.client}{cs.industry ? ` · ${cs.industry}` : ''}</p>
+    <main>
+      <PageHero crumbs={[{ name: blog.home, href: localizePath('/', locale) }, { name: blog.work, href: localizePath('/work', locale) }, { name: cs.title }]} h1={cs.title}
+        intro={[cs.client, cs.industry].filter(Boolean).join(' · ')} />
+      <div className="mx-auto max-w-[880px] px-5 pt-6">
       <Cover media={cs.cover} preload />
       {cs.results && cs.results.length > 0 && (
         <section className="my-8">
@@ -60,8 +60,9 @@ export default async function CaseStudyPage({ params }: Props) {
           {cs.testimonial.name && <footer className="mt-2 text-sm not-italic text-muted">{cs.testimonial.name}{cs.testimonial.role ? `, ${cs.testimonial.role}` : ''}</footer>}
         </blockquote>
       )}
+      </div>
       <Cta locale={locale} title={blog.ctaTitle} button={blog.ctaButton} />
-      <JsonLd data={breadcrumbJsonLd(locale, [{ name: blog.home, path: '/' }, { name: blog.work, path: '/#work' }, { name: cs.title, path: path.replace(/^\/en/, '') }])} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: blog.home, path: '/' }, { name: blog.work, path: '/work' }, { name: cs.title, path: path.replace(/^\/en/, '') }])} />
     </main>
   )
 }

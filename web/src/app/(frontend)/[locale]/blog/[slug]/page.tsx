@@ -7,7 +7,8 @@ import { getPost, postPaths } from '@/lib/cms'
 import { buildMetadata } from '@/seo/metadata'
 import { JsonLd } from '@/seo/JsonLd'
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '@/seo/jsonld'
-import { Breadcrumbs, Cover, Cta, Faq, PostBody, decodeSlug, formatDate } from '@/components/content/content'
+import { Cover, Cta, PostBody, decodeSlug, formatDate } from '@/components/content/content'
+import { FaqList, PageHero } from '@/components/page/parts'
 
 // rendered on request from cached CMS data (the Docker build has no database)
 export const dynamicParams = true
@@ -41,18 +42,19 @@ export default async function PostPage({ params }: Props) {
   const path = paths[locale]!
   const faq = post.faq ?? []
   return (
-    <main className="mx-auto max-w-[760px] px-5 pt-12 pb-20">
-      <Breadcrumbs items={[{ name: blog.home, href: localizePath('/', locale) }, { name: blog.title, href: localizePath('/blog', locale) }, { name: post.title }]} />
+    <main>
       <article>
-        <h1 className="mb-3 text-[38px] font-extrabold leading-tight">{post.title}</h1>
-        <p className="text-sm text-muted">
-          {blog.by} {post.author || blog.defaultAuthor} · {blog.published} {formatDate(post.publishedAt, locale)}
-          {post.updatedAt.slice(0, 10) > post.publishedAt.slice(0, 10) && <> · {blog.updated} {formatDate(post.updatedAt, locale)}</>}
-        </p>
-        <Cover media={post.cover} preload />
-        <p className="my-6 text-[19px] font-semibold leading-relaxed">{post.excerpt}</p>
-        <PostBody data={post.body} />
-        <Faq title={blog.faqTitle} items={faq} />
+        <PageHero crumbs={[{ name: blog.home, href: localizePath('/', locale) }, { name: blog.title, href: localizePath('/blog', locale) }, { name: post.title }]} h1={post.title} intro={post.excerpt}>
+          <p className="mt-5 text-sm text-muted">
+            {blog.by} {post.author || blog.defaultAuthor} · {blog.published} <time dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>
+            {post.updatedAt.slice(0, 10) > post.publishedAt.slice(0, 10) && <> · {blog.updated} {formatDate(post.updatedAt, locale)}</>}
+          </p>
+        </PageHero>
+        <div className="mx-auto max-w-[760px] px-5 pt-6">
+          <Cover media={post.cover} preload />
+          <PostBody data={post.body} />
+        </div>
+        {faq.length > 0 && <FaqList title={blog.faqTitle} items={faq.map((f) => ({ q: f.question, a: f.answer }))} />}
       </article>
       <Cta locale={locale} title={blog.ctaTitle} button={blog.ctaButton} />
       <JsonLd data={articleJsonLd({ post, locale, path })} />

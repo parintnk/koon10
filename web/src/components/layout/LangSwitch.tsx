@@ -10,7 +10,8 @@ const CMS_SECTION = /^\/(blog|work)\/[^/]+/
 
 export function LangSwitch({ locale, label, ariaLabel }: { locale: Locale; label: string; ariaLabel: string }) {
   const path = usePathname() ?? '/'
-  const bare = path.replace(/^\/en(?=\/|$)/, '') || '/'
+  // a page built ahead of time renders at its internal route (/th/...): strip either locale prefix
+  const bare = path.replace(/^\/(en|th)(?=\/|$)/, '') || '/'
   const other: Locale = locale === 'th' ? 'en' : 'th'
   const section = bare.match(CMS_SECTION)
   const fallback = section ? '/' + section[1] : bare

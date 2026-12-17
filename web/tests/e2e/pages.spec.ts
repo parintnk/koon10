@@ -5,7 +5,8 @@ import { thaiOnPage } from './helpers/thai'
 
 // every static page, both locales; each Plan 3 task appends its paths
 const PAGES = ['/blog', '/services/web-design', '/services/seo', '/services/aeo', '/pricing', '/about', '/contact', '/work', '/privacy']
-const origin = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '')
+// the site's own URL: the stack serves at its base URL; dev uses .env's NEXT_PUBLIC_SITE_URL
+const origin = (process.env.PLAYWRIGHT_BASE_URL ?? process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '')
 
 for (const path of PAGES) {
   for (const locale of ['th', 'en'] as const) {

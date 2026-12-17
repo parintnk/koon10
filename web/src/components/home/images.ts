@@ -9,6 +9,7 @@ import seo from '@/assets/img/seo.webp'
 import web from '@/assets/img/web.webp'
 
 import about from '@/assets/img/about.webp'
+import contact from '@/assets/img/contact.webp'
 
-export const img = { about, aeo, final, seo, web, 'p-coffee': pCoffee, 'p-dental': pDental, 'p-fitness': pFitness, 'p-hotel': pHotel, 'p-saas': pSaas }
+export const img = { about, contact, aeo, final, seo, web, 'p-coffee': pCoffee, 'p-dental': pDental, 'p-fitness': pFitness, 'p-hotel': pHotel, 'p-saas': pSaas }
 export type ImgKey = keyof typeof img

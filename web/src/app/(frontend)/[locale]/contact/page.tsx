@@ -6,6 +6,7 @@ import { JsonLd } from '@/seo/JsonLd'
 import { breadcrumbJsonLd } from '@/seo/jsonld'
 import { LeadBand, PageHero } from '@/components/page/parts'
 import { Icon } from '@/components/page/icons'
+import { img } from '@/components/home/images'
 import { pageMetadata } from '@/components/page/meta'
 import { LeadForm } from '@/components/leads/LeadForm'
 
@@ -28,7 +29,8 @@ export default async function Contact({ params, searchParams }: Props) {
   return (
     <main>
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: c.home, path: '/' }, { name: p.crumb, path: '/contact' }])} />
-      <PageHero crumbs={[{ name: c.home, href: localizePath('/', locale) }, { name: p.crumb }]} h1={p.h1} intro={p.intro} kicker={p.crumb} />
+      <PageHero crumbs={[{ name: c.home, href: localizePath('/', locale) }, { name: p.crumb }]} h1={p.h1} intro={p.intro} kicker={p.crumb}
+        image={{ src: img.contact, alt: p.imageAlt }} />
       <section className="!pt-14 !pb-6">
         <ul className="wrap grid list-none gap-4 p-0 md:grid-cols-3" aria-label={p.channelsTitle}>
           <li><a className="channel" href={contacts.lineUrl}><span className="feat-icon"><Icon name="chat" /></span><span><small>LINE</small><b>{contacts.lineId}</b></span></a></li>

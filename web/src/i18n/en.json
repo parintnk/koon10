@@ -721,7 +721,8 @@
       "intro": "Request a free audit or a quote with the form below, or reach us on the channel that suits you.",
       "channelsTitle": "Reach us",
       "formTitle": "Get a free audit",
-      "fieldsError": "Please enter your name, at least one way to contact you, the service you are interested in, and agree to the privacy policy, then send again."
+      "fieldsError": "Please enter your name, at least one way to contact you, the service you are interested in, and agree to the privacy policy, then send again.",
+      "imageAlt": "A phone chatting with Koon10 next to a free audit report"
     },
     "work": {
       "metaTitle": "Our Work and Case Studies | Koon10",

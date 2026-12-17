@@ -35,7 +35,7 @@ describe('media', () => {
   })
   it('stores webp renditions without upscaling', async () => {
     await resetCollections(payload, ['media'])
-    const doc = await payload.create({ collection: 'media', data: { alt: 'test' }, filePath: 'public/og-default.webp' })
+    const doc = await payload.create({ collection: 'media', data: { alt: 'test' }, filePath: 'public/og-default.webp', context: { disableRevalidate: true } })
     expect(doc.mimeType).toBe('image/webp')
     const widths = Object.values(doc.sizes ?? {}).map((s) => s?.width).filter(Boolean).sort((x, y) => x! - y!)
     expect(widths).toEqual([480, 960])

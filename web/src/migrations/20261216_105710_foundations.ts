@@ -50,6 +50,8 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
+  // Dropping these tables would delete every user and media record. Restore from a backup instead (README).
+  throw new Error('foundations migration is irreversible: restore the database from a backup instead')
   await db.execute(sql`
    ALTER TABLE "media_locales" DISABLE ROW LEVEL SECURITY;
   DROP TABLE "media_locales" CASCADE;

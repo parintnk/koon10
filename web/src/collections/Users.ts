@@ -1,5 +1,11 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig, type PayloadRequest } from 'payload'
 import { isAdmin, isAdminField, isAdminOrSelf } from '../access'
+
+/** Refuse to remove the only admin: nobody could manage users or leads afterwards. */
+async function keepOneAdmin(req: PayloadRequest, id: string | number) {
+  const others = await req.payload.count({ collection: 'users', req, where: { and: [{ role: { equals: 'admin' } }, { id: { not_equals: id } }] } })
+  if (!others.totalDocs) throw new APIError('The last admin cannot be removed or demoted. Make another user an admin first.', 400, undefined, true)
+}
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -13,10 +19,17 @@ export const Users: CollectionConfig = {
   },
   hooks: {
     beforeChange: [
-      async ({ data, operation, req }) => {
+      async ({ data, operation, originalDoc, req }) => {
         if (operation === 'create' && (await req.payload.count({ collection: 'users', req })).totalDocs === 0)
           data.role = 'admin'
+        if (operation === 'update' && originalDoc?.role === 'admin' && data.role && data.role !== 'admin') await keepOneAdmin(req, originalDoc.id)
         return data
+      },
+    ],
+    beforeDelete: [
+      async ({ id, req }) => {
+        const u = await req.payload.findByID({ collection: 'users', id, req, depth: 0 })
+        if (u.role === 'admin') await keepOneAdmin(req, id)
       },
     ],
   },
